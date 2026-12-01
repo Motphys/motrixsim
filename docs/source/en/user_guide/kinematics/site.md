@@ -47,7 +47,8 @@ Below is an example of a `Site` definition from `site_and_sensor.xml`:
 ```{literalinclude} ../../../../examples/assets/site_and_sensor.xml
 :language: xml
 :dedent:
-:lines: 9-19
+:start-after: "<!-- tag::site_definition[] -->"
+:end-before:  "<!-- end::site_definition[] -->"
 ```
 
 For the complete XML file, see: [`examples/assets/site_and_sensor.xml`](../../../../examples/assets/site_and_sensor.xml)

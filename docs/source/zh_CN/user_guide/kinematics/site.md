@@ -47,7 +47,8 @@
 ```{literalinclude} ../../../../examples/assets/site_and_sensor.xml
 :language: xml
 :dedent:
-:lines: 9-19
+:start-after: "<!-- tag::site_definition[] -->"
+:end-before:  "<!-- end::site_definition[] -->"
 ```
 
 完整的 XML 文件参见：[`examples/assets/site_and_sensor.xml`](../../../../examples/assets/site_and_sensor.xml)
