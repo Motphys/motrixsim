@@ -9,7 +9,6 @@
     <map zfar="1000" />
     <tonemapping method="aces" />
     <ssgi active="true" resolutionscale="2" raycount="4" stepcount="6" thickness="1" intensity="1" gidenoiseoffset="3" rraycount="256" rdenoiseoffset="3" />
-    <ssao active="true" />
   </visual>
   <asset>
     <material name="yellow" rgba="0.9068561 0.8431176 0.0452435 1.0" reflectance="0.5" roughness="0.5" metallic="0.0" />

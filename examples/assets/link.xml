@@ -9,7 +9,6 @@
     <map zfar="1000" />
     <tonemapping method="aces" />
     <ssgi active="true" resolutionscale="2" raycount="4" stepcount="6" thickness="1" intensity="1" gidenoiseoffset="3" rraycount="256" rdenoiseoffset="3" />
-    <ssao active="true" />
   </visual>
   <asset>
     <material name="MI_silvery_metal" rgba="0.735357 0.735357 0.735357 1.0" reflectance="0.7" roughness="0.1" metallic="0.7" />

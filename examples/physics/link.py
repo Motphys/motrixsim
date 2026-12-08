@@ -60,7 +60,6 @@ def main():
         model = load_model(path)
         # Create the render instance of the model with high-quality GI enabled.
         render_settings = RenderSettings.quality()
-        render_settings.enable_ssgi = True
         render.launch(model, render_settings=render_settings)
         # Create the physics data of the model
         data = SceneData(model)
