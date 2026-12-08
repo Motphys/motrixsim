@@ -1,0 +1,44 @@
+<mujoco model="external_force">
+  <include file="./common/flat_ground.xml" />
+  <compiler />
+  <option timestep="0.01" />
+  <visual>
+    <quality shadowsize="4096" />
+    <global _disable_near_clip="true" />
+    <headlight diffuse="0.0 0.0 0.0" ambient="0.0 0.0 0.0" specular="0 0 0" />
+    <map zfar="1000" />
+    <tonemapping method="aces" />
+    <ssgi active="true" resolutionscale="2" raycount="4" stepcount="6" thickness="1" intensity="1" gidenoiseoffset="3" rraycount="256" rdenoiseoffset="3" />
+  </visual>
+  <asset>
+    <material name="MI_silvery_metal" rgba="0.735357 0.735357 0.735357 1.0" reflectance="0.7" roughness="0.1" metallic="0.7" />
+    <material name="MI_black_metal" rgba="0.4845292 0.4845292 0.4845292 1.0" reflectance="0.7" roughness="0.1" metallic="0.7" />
+    <material name="MI_red" rgba="0.9064818 0.0 0.0286454 1.0" reflectance="0.5" roughness="0.5" metallic="0.0" />
+    <texture type="skybox" builtin="gradient" rgb1="0.0 0.0 0.0" rgb2="0.0 0.0 0.0" width="256" height="1024" />
+  </asset>
+  <worldbody>
+    <camera name="fixed" pos="0.0 -5.2 3.2" quat="0.9238796 0.3826834 0.0 0.0" fovy="26.9914664" mode="fixed" />
+    <light name="LIT_Key" pos="0.0 -2.0 8.0" dir="0.0 0.2425356 -0.9701424" type="spot" diffuse="1.0 0.744 0.536" intensity="203025.0000782" range="26.0" cutoff="80" innerangle="15" attenuation="0.0 0.5 0.01" bulbradius="10" castshadow="true" mode="fixed" />
+    <light name="LIT_Fill_1" pos="0.0 -2.0 8.0" dir="0.0 0.2425356 -0.9701424" type="spot" diffuse="1.0 0.744 0.536" intensity="150300.0162372" range="16.25" cutoff="32" innerangle="27" attenuation="0.0 0.5 0.01" bulbradius="1" castshadow="false" mode="fixed" />
+    <light name="LIT_Fill_2" pos="1.0 -1.0 6.0" dir="-0.1794892 0.1794892 -0.9672472" type="spot" diffuse="0.52 0.66 1.0" intensity="100440.0012809" range="26.0" cutoff="40" innerangle="8.0000017" attenuation="0.0 0.5 0.01" bulbradius="1" castshadow="false" mode="fixed" />
+
+    <!-- Static base: a thin plate on the floor marking the box's start column,
+         so the three phases read as motion relative to a fixed reference. -->
+    <!-- Static pedestal: the box rests on its top face at the start of every
+         cycle. Wide enough that the phase-3 drift stays over it. -->
+    <body name="pedestal" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <geom name="GEO_pedestal_top" pos="0.0 0.0 0.05" quat="1.0 0.0 0.0 0.0" type="box" size="1.6 1.6 0.05" material="MI_silvery_metal" group="2" contype="1" conaffinity="1" />
+      <geom name="GEO_pedestal_mark_x" pos="0.0 0.0 0.101" quat="1.0 0.0 0.0 0.0" type="box" size="1.6 0.012 0.001" material="MI_black_metal" group="2" contype="0" conaffinity="0" />
+      <geom name="GEO_pedestal_mark_y" pos="0.0 0.0 0.101" quat="1.0 0.0 0.0 0.0" type="box" size="0.012 1.6 0.001" material="MI_black_metal" group="2" contype="0" conaffinity="0" />
+    </body>
+
+    <!-- The rigid body that receives every force and torque in the demo.
+          Starts at rest on the pedestal (top face at z = 0.1, box half-size 0.25). -->
+    <body name="box" pos="0.0 0.0 0.35" quat="1.0 0.0 0.0 0.0">
+      <freejoint />
+      <geom name="GEO_box" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="box" size="0.25 0.25 0.25" material="MI_red" group="2" contype="1" conaffinity="1" />
+      <!-- Offset application point for phase 3: centre of the +Y side face. -->
+      <site name="push_point" type="sphere" size="0.03" rgba="1.0 0.9 0.2 1.0" pos="0.0 0.25 0.0" />
+    </body>
+  </worldbody>
+</mujoco>
