@@ -13,26 +13,38 @@
 # limitations under the License.
 # ==============================================================================
 
+from pathlib import Path
+
 import numpy as np
 
-from motrixsim import SceneData, load_model, run, step
-from motrixsim.render import Color, RenderApp
+from motrixsim import SceneData, forward_kinematic, load_model, run, step
+from motrixsim.render import Color, RenderApp, RenderClosedError, RenderSettings
+
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+
+SLIDE_AMPLITUDE = 1.5  # car stroke amplitude (m)
+HINGE_RATE = 3.6  # constant disc spin rate (rad/s)
+CUBE_DROP_OFFSET = np.array([0.35, 0.0, 0.6])  # cube drop point relative to the car
+CUBE_DROP_HEIGHT = 0.5  # cube drop height above the disc
+CAR_RESET_X = -1.35  # car position at which the cube is re-dropped
+PRINT_INTERVAL = 60  # frames between console sensor summaries
+VEL_SCALE = 0.15  # velocimeter arrow scale (m per m/s)
 
 
-# Mouse controls:
-# - Press and hold left button then drag to rotate the camera/view
-# - Press and hold right button then drag to pan/translate the view
 def main():
     # Create render window for visualization
     with RenderApp() as render:
         # The scene description file
-        path = "examples/assets/site_and_sensor.xml"
+        path = ASSETS / "site_and_sensor.xml"
         # Load the scene model
         model = load_model(path)
-        # Create the render instance of the model
-        render.launch(model)
+        # Create the render instance of the model with high-quality GI enabled.
+        render_settings = RenderSettings.quality()
+        render.launch(model, render_settings=render_settings)
         # Create the physics data of the model
         data = SceneData(model)
+
+        render.system_camera.set_view(lookat=[0.0, 0.2, 0.6], distance=6.5, elevation=-25.0, azimuth=90.0)
 
         # tag::site_access[]
         # ----------Try to access site----------
@@ -42,13 +54,12 @@ def main():
         sites = model.sites
         # Site names
         site_names = model.site_names
-        print(f"num_sites : {num_sites}, sites : {sites}, site_names : {site_names}")
+        print(f"num_sites : {num_sites}, site_names : {site_names}")
 
         # Get site by name
         car_imu = model.get_site("car_imu")
         print(f"car_imu's site index : {car_imu.index}")
         print(f"The car_imu site is on : [{car_imu.parent_link.name}] link")
-        print(f"site_name of car_imu : {car_imu.name}")
         print(f"car_imu's local position : {car_imu.local_pos}")
         print(f"car_imu's local rotation : {car_imu.local_quat}")
         print(f"car_imu's world pose : {car_imu.get_pose(data)}")
@@ -58,39 +69,75 @@ def main():
         num_sensors = model.num_sensors
         print(f"num_sensors : {num_sensors}")
 
-        # Set slide actuator control
         act = model.get_actuator("actuator_slider")
-        act.set_ctrl(data, 1.0)
+        spin = model.get_actuator("actuator_hinge")
+        bar_sites = [model.get_site(name) for name in ("imu_0", "imu_1", "imu_2")]
+        car_link = model.get_link("car")
+        cube_fb = model.get_body("free_cube").floatingbase
 
-        # Set hinge joint velocity
-        hinge = model.get_joint("hinge")
-        hinge.set_dof_vel(data, np.array([3]))
+        def reset_cube():
+            # Drop the cube at a fixed offset from the car so every cycle starts alike.
+            drop_pos = np.asarray(car_link.get_position(data)) + CUBE_DROP_OFFSET
+            drop_pos[2] += CUBE_DROP_HEIGHT
+            cube_fb.set_translation(data, drop_pos)
+            cube_fb.set_rotation(data, [0.0, 0.0, 0.0, 1.0])
+            cube_fb.set_global_linear_velocity(data, np.zeros(3))
+            cube_fb.set_global_angular_velocity(data, np.zeros(3))
+
+        # Start at the stroke end and place the cube through the same reset path.
+        model.get_joint("slider").set_dof_pos(data, np.array([CAR_RESET_X]))
+        act.set_ctrl(data, -SLIDE_AMPLITUDE)
+        forward_kinematic(model, data)
+        reset_cube()
+
+        frame = 0
+        armed = False
+
+        def phys_step():
+            # The car sweeps back and forth and the disc spins at a constant rate.
+            nonlocal armed
+            act.set_ctrl(data, -SLIDE_AMPLITUDE * np.cos(0.6 * frame * model.options.timestep))
+            spin.set_ctrl(data, HINGE_RATE)
+            step(model, data)
+            # Re-drop the cube each time the car reaches the reset end of its stroke.
+            if float(np.asarray(car_link.get_position(data))[0]) <= CAR_RESET_X:
+                if armed:
+                    reset_cube()
+                    armed = False
+            else:
+                armed = True
 
         def render_step():
+            nonlocal frame
             # tag::get_sensor_value[]
-            # Get sensor value directly
-            v0 = (model.get_sensor_value("vel_0", data),)
-            v1 = (model.get_sensor_value("vel_1", data),)
-            v2 = (model.get_sensor_value("vel_2", data),)
-            v3 = (model.get_sensor_value("vel_3", data),)
-            (print(f"velocimeter values are : {v0}, {v1}, {v2}, {v3}"),)
-
-            acc_0 = (model.get_sensor_value("acc_0", data),)
-            acc_1 = (model.get_sensor_value("acc_1", data),)
-            acc_2 = (model.get_sensor_value("acc_2", data),)
-            acc_3 = (model.get_sensor_value("acc_3", data),)
-            (print(f"accelerometer values are : {acc_0}, {acc_1}, {acc_2}, {acc_3}"),)
-
-            gyro_0 = (model.get_sensor_value("gyro_0", data),)
-            gyro_1 = (model.get_sensor_value("gyro_1", data),)
-            gyro_2 = (model.get_sensor_value("gyro_2", data),)
-            gyro_3 = (model.get_sensor_value("gyro_3", data),)
-            (print(f"gyro values are : {gyro_0}, {gyro_1}, {gyro_2}, {gyro_3}"),)
+            # Read all IMU sensors in one batched call, then split by 3-value rows.
+            imu = np.asarray(model.get_sensor_values(
+                ["vel_0", "vel_1", "vel_2", "acc_0", "acc_1", "acc_2", "gyro_0", "gyro_1", "gyro_2"], data
+            )).reshape(3, 3, 3)
+            car_imu_values = np.asarray(model.get_sensor_values(["vel_3", "acc_3", "gyro_3"], data)).reshape(3, 3)
             # end::get_sensor_value[]
+
+            # Summarize the sensor readings every PRINT_INTERVAL frames.
+            if frame % PRINT_INTERVAL == 0 and frame > 0:
+                print(f"t = {frame * model.options.timestep:5.1f}s")
+                for i, name in enumerate(("imu_0", "imu_1", "imu_2")):
+                    v, a, w = imu[i]
+                    print(f"  {name}: v [{v[0]:+.2f} {v[1]:+.2f} {v[2]:+.2f}]"
+                          f" |a| {np.linalg.norm(a):6.2f} |w| {np.linalg.norm(w):4.2f}")
+                v, a, w = car_imu_values
+                print(f"  car_imu: v [{v[0]:+.2f} {v[1]:+.2f} {v[2]:+.2f}]"
+                      f" |a| {np.linalg.norm(a):6.2f} |w| {np.linalg.norm(w):4.2f}")
+
+            # Draw each site's velocimeter reading as an arrow anchored at the site.
+            for site, row in zip(bar_sites, imu):
+                v = row[0]
+                if np.linalg.norm(v) > 1e-3:
+                    site_pos = np.asarray(site.get_position(data))
+                    render.gizmos.draw_arrow(site_pos, site_pos + v * VEL_SCALE, color=Color.rgb(1, 0.9, 0.2))
 
             # tag::contact_sensor_gizmos[]
             # Get contact sensor data: [found, then 12 values per contact point]
-            contact_data = model.get_sensor_value("box_floor_contact", data)
+            contact_data = np.asarray(model.get_sensor_value("box_floor_contact", data))
             num_contacts = int(contact_data[0])
 
             # Process each contact point
@@ -112,20 +159,15 @@ def main():
                 # Extract first tangent vector
                 tangent0 = contact_data[offset + 9 : offset + 12]
 
-                # Compute second tangent vector: tangent1 = normal × tangent0
+                # Compute second tangent vector: tangent1 = normal x tangent0
                 tangent1 = np.cross(normal, tangent0)
 
                 # Scale force magnitudes for visualization
                 force_scale = 0.01
 
                 # Compute force vectors for visualization
-                # Normal force vector (green arrow)
                 normal_force_end = contact_pos + normal * force_normal_mag * force_scale
-
-                # Tangent 0 force vector (red arrow)
                 tangent0_force_end = contact_pos + tangent0 * force_tangent0_mag * force_scale
-
-                # Tangent 1 force vector (blue arrow)
                 tangent1_force_end = contact_pos + tangent1 * force_tangent1_mag * force_scale
 
                 # Draw contact point (small white sphere)
@@ -141,10 +183,14 @@ def main():
                 render.gizmos.draw_arrow(contact_pos + normal * 0.01, tangent1_force_end, color=Color.rgb(0, 0, 1))
             # end::contact_sensor_gizmos[]
 
-            (print("-----------------------------------------"),)
+            frame += 1
+            # Sync render objects from physic world
             render.sync(data)
 
-        run.render_loop(model.options.timestep, 30, lambda: step(model, data), render_step)
+        try:
+            run.render_loop(model.options.timestep, 30, phys_step, render_step)
+        except RenderClosedError:
+            pass
 
 
 if __name__ == "__main__":
