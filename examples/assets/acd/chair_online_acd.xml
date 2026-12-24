@@ -1,4 +1,4 @@
-<mujoco>
+<motrix>
   <statistic center="0 0 0.43" extent="1.1" />
   <visual>
     <global fovy="55" azimuth="125" elevation="-25" />
@@ -22,4 +22,4 @@
     </body>
   </worldbody>
   <option gravity="0 0 -9.81" />
-</mujoco>
+</motrix>

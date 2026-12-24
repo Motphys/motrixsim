@@ -148,18 +148,18 @@ def test_bev_new_frames_and_cached_recoloring():
         get_lidar_status=lambda name, data: status,
         get_sensor_value=lambda name, data: reads.append(name) or np.array([2, 2, 1, 1, 0.01, 0, 0, 1]),
     )
-    image = SimpleNamespace(pixels=None)
+    texture = SimpleNamespace(pixels=None)
     preview = LidarBevPreview()
-    assert not preview.update(model, None, image, "Distance")
-    assert not reads and image.pixels is None
+    assert not preview.update(model, None, texture, "Distance")
+    assert not reads and texture.pixels is None
     status.ready = np.array(True)
     status.scan_seq = np.array(1)
-    assert preview.update(model, None, image, "Distance")
+    assert preview.update(model, None, texture, "Distance")
     assert len(reads) == 1
-    first = image.pixels
-    assert not preview.update(model, None, image, "Distance") and image.pixels is first
-    assert not preview.update(model, None, image, "Height")
-    assert image.pixels is not first and len(reads) == 1
+    first = texture.pixels
+    assert not preview.update(model, None, texture, "Distance") and texture.pixels is first
+    assert not preview.update(model, None, texture, "Height")
+    assert texture.pixels is not first and len(reads) == 1
     assert "FullScan #1" in preview.status and "acquisition=" in preview.status
 
 
@@ -180,13 +180,13 @@ def test_bev_motion_reprojects_cached_copy_without_payload_read():
         get_sensor_value=lambda name, data: reads.append(name) or values,
     )
     preview = LidarBevPreview("go2_lidar")
-    image = SimpleNamespace(pixels=None)
-    preview.update(model, None, image, "Distance")
-    first = image.pixels.copy()
+    texture = SimpleNamespace(pixels=None)
+    preview.update(model, None, texture, "Distance")
+    first = texture.pixels.copy()
     values[:] = 0  # Stored frame must not alias live sensor data.
-    assert not preview.update(model, None, image, "Distance", origin=(1, 0, 0))
+    assert not preview.update(model, None, texture, "Distance", origin=(1, 0, 0))
     assert reads == ["go2_lidar"]
-    assert not np.array_equal(first, image.pixels)
+    assert not np.array_equal(first, texture.pixels)
     assert preview.values[0] == 2
 
 

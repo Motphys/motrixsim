@@ -1,0 +1,105 @@
+<mujoco>
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+
+  <asset>
+
+    <!-- Textures -->
+
+    <!-- Materials -->
+    <material name="Material" rgba="0.9 0.9 0.9 1.0" reflectance="0.5" metallic="0.0" roughness="0.3"/>
+
+    <!-- Visual meshes -->
+    <mesh class="visual" name="V_wire_book_rack" file="V_wire_book_rack.glb"/>
+
+    <!-- Collision meshes -->
+  </asset>
+
+  <default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" rgba="1 1 1 1" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <default class="V_wire_book_rack_000">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0915" quat="0.707107 0 0.707107 0" pos="0 0.072496 -0.072126" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_001">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0915" quat="0.707107 0 0.707107 0" pos="0 -0.072504 -0.072126" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_002">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0734" quat="0.5 -0.5 0.5 0.5" pos="0.090007 0 -0.072126" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_003">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0734" quat="0.5 -0.5 0.5 0.5" pos="-0.089993 0 -0.072126" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_004">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.687856 -0.163871 0.163870 0.687856" pos="-0.079993 -0.038814 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_005">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.687856 -0.163871 0.163870 0.687856" pos="-0.047993 -0.038814 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_006">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.687856 -0.163871 0.163870 0.687856" pos="-0.015993 -0.038814 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_007">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.687856 -0.163871 0.163870 0.687856" pos="0.016007 -0.038814 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_008">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.687856 -0.163871 0.163870 0.687856" pos="0.048007 -0.038814 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_009">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.687856 -0.163871 0.163870 0.687856" pos="0.080007 -0.038814 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_010">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.163871 -0.687856 0.687856 0.163871" pos="-0.079993 0.038802 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_011">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.163871 -0.687856 0.687856 0.163871" pos="-0.047993 0.038802 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_012">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.163871 -0.687856 0.687856 0.163871" pos="-0.015993 0.038802 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_013">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.163871 -0.687856 0.687856 0.163871" pos="0.016007 0.038802 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_014">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.163871 -0.687856 0.687856 0.163871" pos="0.048007 0.038802 0.001118" density="1000.0"/>
+          </default>
+          <default class="V_wire_book_rack_015">
+            <geom type="cylinder" rgba="1 1 1 1" size="0.00165 0.0839" quat="0.163871 -0.687856 0.687856 0.163871" pos="0.080007 0.038802 0.001118" density="1000.0"/>
+          </default>
+      </default>
+  </default>
+
+  <worldbody>
+
+    <body name="B_wire_book_rack" pos="0 0 0" quat="1.0 0.0 0.0 0.0">
+      <freejoint name="JNT_wire_book_rack_free"/>
+      <geom class="V_wire_book_rack_000" name="C_wire_book_rack_000" group="3"/>
+      <geom class="V_wire_book_rack_001" name="C_wire_book_rack_001" group="3"/>
+      <geom class="V_wire_book_rack_002" name="C_wire_book_rack_002" group="3"/>
+      <geom class="V_wire_book_rack_003" name="C_wire_book_rack_003" group="3"/>
+      <geom class="V_wire_book_rack_004" name="C_wire_book_rack_004" group="3"/>
+      <geom class="V_wire_book_rack_005" name="C_wire_book_rack_005" group="3"/>
+      <geom class="V_wire_book_rack_006" name="C_wire_book_rack_006" group="3"/>
+      <geom class="V_wire_book_rack_007" name="C_wire_book_rack_007" group="3"/>
+      <geom class="V_wire_book_rack_008" name="C_wire_book_rack_008" group="3"/>
+      <geom class="V_wire_book_rack_009" name="C_wire_book_rack_009" group="3"/>
+      <geom class="V_wire_book_rack_010" name="C_wire_book_rack_010" group="3"/>
+      <geom class="V_wire_book_rack_011" name="C_wire_book_rack_011" group="3"/>
+      <geom class="V_wire_book_rack_012" name="C_wire_book_rack_012" group="3"/>
+      <geom class="V_wire_book_rack_013" name="C_wire_book_rack_013" group="3"/>
+      <geom class="V_wire_book_rack_014" name="C_wire_book_rack_014" group="3"/>
+      <geom class="V_wire_book_rack_015" name="C_wire_book_rack_015" group="3"/>
+      <geom class="visual" name="V_wire_book_rack" mesh="V_wire_book_rack" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" material="Material"/>
+    </body>
+  </worldbody>
+  <contact>
+  </contact>
+  <equality>
+  </equality>
+  <tendon>
+  </tendon>
+  <actuator>
+  </actuator>
+</mujoco>

@@ -19,7 +19,7 @@ Image Presentation Demo - Display Random Images
 This example demonstrates ImageWidget and custom ui.Image with dynamically generated images.
 
 Features demonstrated:
-- Creating images from numpy arrays using render.create_image()
+- Creating textures from numpy arrays using render.create_texture()
 - Displaying multiple image widgets with different layouts
 - Displaying the same images in embedded and standalone custom UI Views
 - Updating image content efficiently using the pixels property setter
@@ -154,20 +154,20 @@ def main():
         data = SceneData(model)
 
         # ====================================================================
-        # Create Images using render.create_image()
+        # Create textures using render.create_texture()
         # ====================================================================
 
         # Image 1: Random noise
         pixels1 = create_random_image(320, 240, seed=42)
-        img1 = render.create_image(pixels1)
+        tex1 = render.create_texture(pixels1)
 
         # Image 2: Gradient pattern
         pixels2 = create_gradient_image(320, 240)
-        img2 = render.create_image(pixels2)
+        tex2 = render.create_texture(pixels2)
 
         # Image 3: Checkerboard pattern
         pixels3 = create_checkerboard_image(320, 240)
-        img3 = render.create_image(pixels3)
+        tex3 = render.create_texture(pixels3)
 
         # Store for regeneration
         image_creators = [
@@ -176,17 +176,17 @@ def main():
             lambda: create_checkerboard_image(320, 240),
         ]
 
-        print("Images created:")
-        print("  img1: Random noise (320x240)")
-        print("  img2: Gradient (320x240)")
-        print("  img3: Checkerboard (320x240)")
+        print("Textures created:")
+        print("  tex1: Random noise (320x240)")
+        print("  tex2: Gradient (320x240)")
+        print("  tex3: Checkerboard (320x240)")
         print()
 
-        # The same render.Image can be shared by ImageWidget, embedded ui.Image nodes, and
+        # The same Texture can be shared by ImageWidget, embedded ui.Image nodes, and
         # standalone Image Views. Pixel updates below are reflected by every consumer after sync.
-        random_preview.set_image(img1)
-        gradient_preview.set_image(img2)
-        checkerboard_view.set_image(img3)
+        random_preview.set_image(tex1)
+        gradient_preview.set_image(tex2)
+        checkerboard_view.set_image(tex3)
 
         # ====================================================================
         # Create Image Widgets
@@ -194,17 +194,17 @@ def main():
 
         # Widget 1: Top-left
         widget1 = render.widgets.create_image_widget(
-            img1, layout=Layout(left=10, top=10, width=240, height=180), target_camera=model.cameras.system_camera
+            tex1, layout=Layout(left=10, top=10, width=240, height=180), target_camera=model.cameras.system_camera
         )
 
         # Widget 2: Top-right
         widget2 = render.widgets.create_image_widget(
-            img2, layout=Layout(left="50%", top=10, width=240, height=180), target_camera=model.cameras.system_camera
+            tex2, layout=Layout(left="50%", top=10, width=240, height=180), target_camera=model.cameras.system_camera
         )
 
         # Widget 3: Bottom-left
         widget3 = render.widgets.create_image_widget(
-            img3, layout=Layout(left=10, top="50%", width=240, height=180), target_camera=model.cameras.system_camera
+            tex3, layout=Layout(left=10, top="50%", width=240, height=180), target_camera=model.cameras.system_camera
         )
 
         # Store initial layouts
@@ -240,37 +240,37 @@ def main():
             # Interactive Controls
             # ====================================================================
 
-            # Regenerate all images
+            # Regenerate all textures
             if render.input.is_key_just_pressed("space"):
-                print("Regenerating all images...")
-                # Update img1 pixels
+                print("Regenerating all textures...")
+                # Update tex1 pixels
                 pixels = image_creators[0]()
-                img1.pixels = pixels
+                tex1.pixels = pixels
 
-                # Update img2 pixels
+                # Update tex2 pixels
                 pixels = image_creators[1]()
-                img2.pixels = pixels
+                tex2.pixels = pixels
 
-                # Update img3 pixels
+                # Update tex3 pixels
                 pixels = image_creators[2]()
-                img3.pixels = pixels
+                tex3.pixels = pixels
 
-                print("All images regenerated")
+                print("All textures regenerated")
 
             # Change widget1 pattern type
             if render.input.is_key_just_pressed("1"):
                 pixels = image_creators[0]()
-                img1.pixels = pixels
+                tex1.pixels = pixels
                 print("widget1: Changed to random noise")
 
             if render.input.is_key_just_pressed("2"):
                 pixels = image_creators[1]()
-                img1.pixels = pixels
+                tex1.pixels = pixels
                 print("widget1: Changed to gradient")
 
             if render.input.is_key_just_pressed("3"):
                 pixels = image_creators[2]()
-                img1.pixels = pixels
+                tex1.pixels = pixels
                 print("widget1: Changed to checkerboard")
 
             # Move widget1 (10 pixels per keypress)

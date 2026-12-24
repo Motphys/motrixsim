@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<motrix model="piper_test4">
+  <compiler angle="radian" meshdir="." />
+  <option gravity="0 0 -9.81" timestep="0.0005" />
+  <asset>
+    <material name="white_table_surface_material" rgba="0.92 0.92 0.92 1" reflectance="0.10" roughness="0.55" metallic="0" />
+    <material name="white_table_leg_material" rgba="0.08 0.08 0.08 1" reflectance="0" roughness="0.82" metallic="0" />
+    <texture name="sponge_diffuse" type="2d" colorspace="sRGB" file="sponge/sponge_diffuse.jpg" />
+    <texture name="sponge_normal" type="2d" colorspace="linear" file="sponge/sponge_normal.jpg" />
+    <texture name="sponge_orm" type="2d" colorspace="linear" file="sponge/sponge_orm.jpg" />
+    <material name="sponge_surface_material" rgba="1 1 1 1" reflectance=".5" metallic="1" roughness="1">
+      <layer texture="sponge_diffuse" role="rgb" />
+      <layer texture="sponge_normal" role="normal" />
+      <layer texture="sponge_orm" role="orm" />
+    </material>
+    <mesh name="sponge_visual_mesh" file="sponge/V_sponge.obj" scale="1.0 1.0 0.927213722763097" />
+  </asset>
+  <visual>
+    <headlight diffuse="0 0 0" ambient=".4 .4 .4" specular="0 0 0" />
+    <global azimuth="30" elevation="-30" _disable_near_clip="true" />
+    <map envmapintensity="800" />
+  </visual>
+  <worldbody>
+    <light name="key_light" pos="1.5 2.0 2.5" directional="true" diffuse="0.095 0.095 0.095" specular="0.025 0.025 0.025" />
+    <light name="fill_light" pos="-1.5 -1.0 1.8" directional="false" diffuse="0.045 0.045 0.045" specular="0.01 0.01 0.01" />
+    <geom name="table_surface_collision" type="box" size="0.50 0.75 0.02" pos="0.0161 -0.2631 0.8730" euler="0 0 2.1593" rgba="0 0 0 0" group="3" />
+    <geom name="ground" type="plane" size="2 2 0.1" pos="0 0 0.057" rgba="0 0 0 0" group="3" />
+    <body name="white_table_body" pos="0.72 -0.51 -0.01" euler="0 0 0.06">
+      <geom name="white_table_surface" type="box" size="0.315 0.75 0.01" pos="0 0 0.8730" material="white_table_surface_material" friction="1 0.1 0.1" group="2" />
+      <geom name="white_table_leg_front_left" type="box" size="0.03 0.03 0.398" pos="0.23 0.42 0.455" material="white_table_leg_material" />
+      <geom name="white_table_leg_front_right" type="box" size="0.03 0.03 0.398" pos="0.23 -0.42 0.455" material="white_table_leg_material" />
+      <geom name="white_table_leg_back_left" type="box" size="0.03 0.03 0.398" pos="-0.23 0.42 0.455" material="white_table_leg_material" />
+      <geom name="white_table_leg_back_right" type="box" size="0.03 0.03 0.398" pos="-0.23 -0.42 0.455" material="white_table_leg_material" />
+    </body>
+    <camera name="front-cam" pos="1.671279174406831 -1.114480202929054 1.4883095229937349" xyaxes="0.2026784274815684 0.964278516227835 0.17055321215105634 -0.5963173528670046 -0.016614901028977003 0.8025768248170921" fovy="33.69608990044284" />
+    <body name="sponge_reference" pos="0.7586562845989492 -0.7816991173785983 0.883" euler="0 0 .06">
+      <geom name="sponge_reference" type="mesh" mesh="sponge_visual_mesh" material="sponge_surface_material" pos="-0.0 -0.0 -0.0002382939267501162" contype="0" conaffinity="0" density="0" />
+    </body>
+  </worldbody>
+  <include file="piper.xml" />
+</motrix>

@@ -425,41 +425,38 @@ wheels = [
 
 [[package]]
 name = "motrixsim"
-version = "1.0.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "motrixsim-core" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ce/83/2d758b96f925433314c449babd6c44e3ae16e92f524a72a10c4cb59b30f0/motrixsim-1.0.0-py3-none-any.whl", hash = "sha256:57597088b4dccb91428d5f052ed46510347e032182371b85647e573031c020bf", size = 2043, upload-time = "2026-11-19T07:55:46.873Z" },
+    { url = "https://files.pythonhosted.org/packages/37/14/d8eef7540e4c186259985c5862a29ae5e642dc12dccd38f338e38011cb4e/motrixsim-1.1.0-py3-none-any.whl", hash = "sha256:197c1f1b8a56e21e5532c943097ff693534a66b5b4c92d00bb6fff08bfae6498", size = 2026, upload-time = "2026-12-24T02:45:08.978Z" },
 ]
 
 [package.optional-dependencies]
 gpu = [
     { name = "motrixsim-gpu", marker = "sys_platform != 'darwin'" },
 ]
-usd = [
-    { name = "usd2msd" },
-]
 
 [[package]]
 name = "motrixsim-core"
-version = "1.0.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "absl-py" },
     { name = "numpy" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fb/a5/172e620faec2a915127ac96a303dc308f220933202a18da81b9b7ace5040/motrixsim_core-1.0.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:82fd6dfe1a7ef78922d1d47491b9ac4da407066ff03d2dd3ca70cb4adaef8584", size = 81848572, upload-time = "2026-11-19T04:53:45.841Z" },
-    { url = "https://files.pythonhosted.org/packages/54/6d/43ad2575cbfd4aba11d1ba57ffc68dfc6d0ed470f0ca5b8fdc40a950de85/motrixsim_core-1.0.0-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:33d801b3ff815a3185a0a9d960385dbea425a54e57889162026e6cf294d08247", size = 95273015, upload-time = "2026-11-19T04:55:47.909Z" },
-    { url = "https://files.pythonhosted.org/packages/db/16/288228c6c92ee9e6e46f70f6ccbdf6e6742f3f7294329567ef8b00e4800b/motrixsim_core-1.0.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e28e9f85a93e88b2179ddb70cb598c0f5ab6b6b714e521f7f44b8a2e6115cadf", size = 92136790, upload-time = "2026-11-19T05:01:40.292Z" },
-    { url = "https://files.pythonhosted.org/packages/ac/9c/8de1ff6bee9587d1dac325aa8087d3258d662c2724f318d125af3e4dda75/motrixsim_core-1.0.0-cp313-cp313-win_amd64.whl", hash = "sha256:fb2cff1d11ee46b73831e9005993bf892806fc76d546b859736a3a352e2092df", size = 71778061, upload-time = "2026-11-19T04:54:27.452Z" },
+    { url = "https://files.pythonhosted.org/packages/57/d2/8457b8d4eaf2a5b879dc90f686c2a715caf50edabbbbcd2b0f3e8a1a85bb/motrixsim_core-1.1.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:d2672bcf0a0d54ec672221eedb3527d8914b7196af62008a954a114e77da8c31", size = 85801262, upload-time = "2026-12-23T15:22:22.749Z" },
+    { url = "https://files.pythonhosted.org/packages/85/19/e4f90b33c06d8b208b9cd04acf0fa55d1b00a88193c4238218f02badaab9/motrixsim_core-1.1.0-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:46b0ee8908c7913b9836f96e99bd375cea696b8246f298834749b8d534db0f4c", size = 109570911, upload-time = "2026-12-23T15:25:59.59Z" },
+    { url = "https://files.pythonhosted.org/packages/91/ab/56b2611a014d397ddedfaf1c7288861fa8ba47af4e1d42a80173426b00fd/motrixsim_core-1.1.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:2bb7dad3e050b0360c095892e4f090e68b4f455b60261f408c0db02f7e1c3083", size = 97130775, upload-time = "2026-12-23T15:23:37.845Z" },
+    { url = "https://files.pythonhosted.org/packages/a1/60/f3c07677957898019fbddd6165f85a0719734cb0a9c29b33481c528960e5/motrixsim_core-1.1.0-cp313-cp313-win_amd64.whl", hash = "sha256:9c2b7956c89444b163e3dc83393f212d02e095c8ab99500e7af70a0621563a95", size = 77628770, upload-time = "2026-12-23T15:30:24.968Z" },
 ]
 
 [[package]]
 name = "motrixsim-docs"
-version = "1.0.0"
+version = "1.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "imageio", extra = ["ffmpeg"] },
@@ -485,9 +482,10 @@ docs = [
 ]
 gpu = [
     { name = "motrixsim", extra = ["gpu"] },
+    { name = "pyglet" },
 ]
-usd = [
-    { name = "motrixsim", extra = ["usd"] },
+tactile = [
+    { name = "motrixsim-tactile", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
 ]
 
 [package.metadata]
@@ -495,15 +493,16 @@ requires-dist = [
     { name = "autodocsumm", marker = "extra == 'docs'" },
     { name = "imageio", extras = ["ffmpeg"], specifier = ">=2.37.2" },
     { name = "matplotlib", specifier = ">=3.10.8" },
-    { name = "motrixsim", specifier = "==1.0.0" },
+    { name = "motrixsim", specifier = "==1.1.0" },
     { name = "motrixsim", extras = ["gpu"], marker = "extra == 'gpu'" },
-    { name = "motrixsim", extras = ["usd"], marker = "extra == 'usd'" },
+    { name = "motrixsim-tactile", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'tactile'", specifier = ">=0.1.0b0" },
     { name = "mujoco", specifier = ">=4.0.0" },
     { name = "myst-parser", marker = "extra == 'docs'" },
     { name = "numpy-quaternion", specifier = ">=2024.0.8" },
     { name = "onnxruntime", specifier = ">=1.23,<1.24" },
     { name = "pandas", specifier = ">=2.3.3" },
     { name = "pydata-sphinx-theme", marker = "extra == 'docs'" },
+    { name = "pyglet", marker = "extra == 'gpu'", specifier = ">=2,<3" },
     { name = "sphinx", marker = "extra == 'docs'" },
     { name = "sphinx-copybutton", marker = "extra == 'docs'" },
     { name = "sphinx-design", marker = "extra == 'docs'" },
@@ -511,20 +510,33 @@ requires-dist = [
     { name = "sphinx-togglebutton", marker = "extra == 'docs'" },
     { name = "sphinxcontrib-video", marker = "extra == 'docs'" },
 ]
-provides-extras = ["gpu", "usd", "docs"]
+provides-extras = ["gpu", "tactile", "docs"]
 
 [[package]]
 name = "motrixsim-gpu"
-version = "1.0.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "motrixsim-core" },
     { name = "warp-lang", marker = "platform_machine != 'x86_64' or sys_platform != 'darwin'" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/72/7c/fde51d21bb247ff894bf3639b5f5bbf804cd30e1a34d78987275ecb02344/motrixsim_gpu-1.0.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:42587ba2cfec27d24d05f13aa0f48786d111f7fe206ad47575ae7923292d539c", size = 68207662, upload-time = "2026-11-19T07:40:12.167Z" },
-    { url = "https://files.pythonhosted.org/packages/a9/ad/8c800b36b6b0fc524aaafc9768aa2f6e54b1bdf531ca77d6c9e4b704fa6c/motrixsim_gpu-1.0.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:bacd5ff3fb744e3131b32588602b08dff7a0bc072bbf2c21f0526e073ea118bd", size = 69365778, upload-time = "2026-11-19T07:42:40.967Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/5f/9187b69c8ea89e2766aeda55c17a8255a1769f15b94e43d483cf5ca357f7/motrixsim_gpu-1.0.0-cp313-cp313-win_amd64.whl", hash = "sha256:7de69fa0a7b493c643b9df6529d3a739b621a9c246edf7f6dadaa9bf8f94be94", size = 65788253, upload-time = "2026-11-19T07:39:37.674Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/c9/1b15a29cb91c20fe31cf366427adfe0dfa279933884817f2a0fa477acaa9/motrixsim_gpu-1.1.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:605b34f0edffbb25b09bac4fb132c7d0aeef876306f6e2eb7fd1c3fcf5428c16", size = 158476337, upload-time = "2026-12-24T02:28:28.706Z" },
+    { url = "https://files.pythonhosted.org/packages/57/ac/df615176ee92334ce77ef44eedcef8cbe8bb4037f65aa7fecc2dbc7232cd/motrixsim_gpu-1.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b61533ce34c9f543de193df27d2cb1357023071bd85b79746538c90e5f18b81f", size = 160044602, upload-time = "2026-12-24T02:12:13.651Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/df/45fe3bce709a0e35affca5625c1f48a22a8767eabb9d3793c5d23f2b6a95/motrixsim_gpu-1.1.0-cp313-cp313-win_amd64.whl", hash = "sha256:6977b15fdaf22c00febde6569f6aa6b78e77c444ef9a149dcda726ed03f71ecf", size = 155289217, upload-time = "2026-12-24T02:19:00.562Z" },
+]
+
+[[package]]
+name = "motrixsim-tactile"
+version = "0.1.0b0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "motrixsim-core", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "numpy", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "nvidia-cufft-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e2/cd/26c05e6e7d34c395e8b85a28b26e6a73af6b8d4f1b23bea15c96becbb0e6/motrixsim_tactile-0.1.0b0-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:83e81c7dbdb3f6a0d4f254aaea85bbaab620c927d3c906684ce281a574f48dac", size = 13402567, upload-time = "2026-12-23T11:18:18.661Z" },
 ]
 
 [[package]]
@@ -652,6 +664,25 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/61/1b/17612dc0517f30ea2679de936975a5c6c827e299ddcbb2b7cc9471b3de10/numpy_quaternion-2024.0.13-cp313-cp313t-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:af4ee46bd834a822c200fb1dc8dc15bee8fa97e2286227fdd0acf243e6974fb9", size = 196462, upload-time = "2025-11-24T18:51:36.13Z" },
     { url = "https://files.pythonhosted.org/packages/ef/08/57ea9c58700211ef7ecbb30ee3bb076c9f9a4f12595f270b4cf5ea2da1e9/numpy_quaternion-2024.0.13-cp313-cp313t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:77a6c9c10de8636cf3b7706045ef21edfc09746f73d4adb883b525ddcb19823a", size = 193631, upload-time = "2025-11-24T18:52:09.318Z" },
     { url = "https://files.pythonhosted.org/packages/98/3b/f97ce15668d29ad79d7a34a5e3fecec8d1c22b713a7ade07ffa74aa0f952/numpy_quaternion-2024.0.13-cp313-cp313t-win_amd64.whl", hash = "sha256:9700dd4c9a2ca19890a1fcfb559e738b3d824ec8224e400eb146240cac03b0f7", size = 71032, upload-time = "2025-11-24T18:51:43.766Z" },
+]
+
+[[package]]
+name = "nvidia-cufft-cu12"
+version = "11.4.1.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-nvjitlink-cu12", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/95/f4/61e6996dd20481ee834f57a8e9dca28b1869366a135e0d42e2aa8493bdd4/nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c67884f2a7d276b4b80eb56a79322a95df592ae5e765cf1243693365ccab4e28", size = 200877592, upload-time = "2025-06-05T20:05:45.862Z" },
+]
+
+[[package]]
+name = "nvidia-nvjitlink-cu12"
+version = "12.9.86"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/46/0c/c75bbfb967457a0b7670b8ad267bfc4fffdf341c074e0a80db06c24ccfd4/nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:e3f1171dbdc83c5932a45f0f4c99180a70de9bd2718c1ab77d14104f6d7147f9", size = 39748338, upload-time = "2025-06-05T20:10:25.613Z" },
 ]
 
 [[package]]
@@ -793,6 +824,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/69/08/ef36c71c85ccd574233bb35e04a9695efecc5d54cb2edae839a5bc58f8ca/pydata_sphinx_theme-0.24.0.tar.gz", hash = "sha256:bc9050daac696ab62c817e324ef29ee43720c2e6068fde809c76a52d4c788ac2", size = 5020159, upload-time = "2026-11-02T13:42:05.276Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f2/3b/f99ccbf185b910e7303ddb20849f83eb0995c0ffc983b4b5e10eda1ca7b6/pydata_sphinx_theme-0.24.0-py3-none-any.whl", hash = "sha256:195bc167ab1dcf0b31037e26f145f60461dc9cbb1eb2011283565567ee4fb6e5", size = 3217864, upload-time = "2026-11-02T13:42:03.147Z" },
+]
+
+[[package]]
+name = "pyglet"
+version = "2.1.19"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/31/2a/683a5e2421287c7eaa8dd06866b19f56f372271bf820dcd342936c59b166/pyglet-2.1.19.tar.gz", hash = "sha256:77fae024df940c60917ba604bab9b7e26306d66734186634b698c708cdd9f4be", size = 3915885, upload-time = "2026-10-11T23:34:01.248Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/75/f7/e5c199eb9c5cb3aae817f9102ba6c64f0c82fd4eb69a5d13dc0b1bc98ec0/pyglet-2.1.19-py3-none-any.whl", hash = "sha256:5ba6e8cb0b5ac56a284e43ab411e2bbd504191c32a765abdbd6a6c4b7f1ca317", size = 1039437, upload-time = "2026-10-11T23:33:58.548Z" },
 ]
 
 [[package]]
@@ -1091,15 +1131,6 @@ wheels = [
 ]
 
 [[package]]
-name = "types-usd"
-version = "24.5.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/1e/2e/b27175e276886dece2660c527556981dbf9465b977826e8b602500113fed/types_usd-24.5.2.tar.gz", hash = "sha256:5da654fdc17dfb8ddf2b264c626e5236e6572b5359498c5ec634b5577abe86fa", size = 487745, upload-time = "2024-08-21T03:40:44.95Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a9/38/77e716ff072350c3ae98da836e26080ffaf72e5da41c301dad55d23d8897/types_usd-24.5.2-py2.py3-none-any.whl", hash = "sha256:e696c40f7aec7fa3f65f14d26345b9b747d9004616bcd9fb01c85d4bb52b3d68", size = 541467, upload-time = "2024-08-21T03:40:43.139Z" },
-]
-
-[[package]]
 name = "typing-extensions"
 version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1124,32 +1155,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz", hash = "sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63", size = 458972, upload-time = "2026-09-15T19:29:36.253Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl", hash = "sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3", size = 135717, upload-time = "2026-09-15T19:29:34.577Z" },
-]
-
-[[package]]
-name = "usd-core"
-version = "25.11"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/c6/91f44f09b8a0436e99a57d9bb6d11fb38aec9defdc9a64b5e43abd61f2e8/usd_core-25.11-cp313-none-macosx_10_9_universal2.whl", hash = "sha256:c6871fd788f78ff3cb1c7999a4eb7ac23d943744bddfe07e0b47590b504e2d91", size = 38510628, upload-time = "2025-10-24T19:01:34.204Z" },
-    { url = "https://files.pythonhosted.org/packages/5a/49/e46c50175c68219f1535214176f0f899c8df7fc5b3ef89dc17b6c8c99718/usd_core-25.11-cp313-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:cefc3517806a9f8e59e14616160cb61071aebd52ec29bd18d358addaab21ae29", size = 27393899, upload-time = "2025-10-24T19:01:37.251Z" },
-    { url = "https://files.pythonhosted.org/packages/74/36/a39933cfe372913588614c0e69e450f4d49067cc9c9ed5765cb230cc026d/usd_core-25.11-cp313-none-win_amd64.whl", hash = "sha256:cd7a873eff6a83f9c4a8b779ec392b53e960f2dc149a91a4f6900bd1aafc3e30", size = 13061641, upload-time = "2025-10-24T19:01:40.192Z" },
-]
-
-[[package]]
-name = "usd2msd"
-version = "1.0.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "motrixsim-core" },
-    { name = "numpy" },
-    { name = "pillow" },
-    { name = "requests" },
-    { name = "types-usd" },
-    { name = "usd-core" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/78/5947b46133ba92d8f87795001f6e8cc97c346414f61a0f514eeff2d4d2fb/usd2msd-1.0.0-py3-none-any.whl", hash = "sha256:02ae07f566989c7ab45f644ffc2c6a4f401c14702993ecb29e5ac259c99ed640", size = 74492, upload-time = "2026-11-19T05:02:04.806Z" },
 ]
 
 [[package]]

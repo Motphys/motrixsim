@@ -1,0 +1,156 @@
+<motrix model="3dgs_relighting">
+  <option gravity="0 0 -9.81" />
+  <compiler meshdir="meshes" texturedir="." />
+  <asset>
+    <texture name="env_diff" type="envdiff" file="../../assets/nav_scene_1/env_light/diffuse.ktx2" />
+    <texture name="env_spec" type="envspec" file="../../assets/nav_scene_1/env_light/specular.ktx2" />
+    <mesh name="room_proxy" file="proxy.obj"/>
+    <gsplat name="room_cloud" file="3dgs/bed_room.ply" surface="true" proxymesh="room_proxy"/>
+    <material name="blue" rgba="0.2 0.4 0.8 1" metallic="0" roughness="0.2"/>
+    <material name="silver" rgba="0.7 0.7 0.7 1" metallic="1" roughness="0.3"/>
+    <texture type="2d" builtin="checker" name="Checker_checker" rgb1="0.3658728 0.4996537 0.636871" rgb2="0.8077569 0.8077569 0.8077569" width="512" height="512"/>
+    <material name="Checker" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="0.1" metallic="0.0" texuniform="true" texrepeat="4.0 4.0">
+      <layer texture="Checker_checker" role="rgb"/>
+    </material>
+    <mesh name="COL_room_009" file="COL_room_009.stl"/>
+    <mesh name="COL_room_010" file="COL_room_010.stl"/>
+    <mesh name="COL_room_011" file="COL_room_011.stl"/>
+    <mesh name="COL_room_012" file="COL_room_012.stl"/>
+    <mesh name="COL_room_013" file="COL_room_013.stl"/>
+    <mesh name="COL_room_014" file="COL_room_014.stl"/>
+    <mesh name="COL_room_015" file="COL_room_015.stl"/>
+    <mesh name="COL_room_016" file="COL_room_016.stl"/>
+    <mesh name="COL_room_017" file="COL_room_017.stl"/>
+    <mesh name="COL_room_018" file="COL_room_018.stl"/>
+    <mesh name="COL_room_019" file="COL_room_019.stl"/>
+    <mesh name="COL_room_020" file="COL_room_020.stl"/>
+    <mesh name="COL_room_021" file="COL_room_021.stl"/>
+    <mesh name="COL_room_022" file="COL_room_022.stl"/>
+    <mesh name="COL_room_023" file="COL_room_023.stl"/>
+    <mesh name="COL_room_024" file="COL_room_024.stl"/>
+    <mesh name="COL_room_025" file="COL_room_025.stl"/>
+    <mesh name="COL_room_026" file="COL_room_026.stl"/>
+    <mesh name="COL_room_027" file="COL_room_027.stl"/>
+    <mesh name="COL_room_028" file="COL_room_028.stl"/>
+    <mesh name="COL_room_029" file="COL_room_029.stl"/>
+    <mesh name="COL_room_053" file="COL_room_053.stl"/>
+    <mesh name="COL_room_054" file="COL_room_054.stl"/>
+    <mesh name="geo_proxy_001" file="geo_proxy_001.stl"/>
+    <mesh name="geo_proxy_002" file="geo_proxy_002.stl"/>
+    <mesh name="geo_proxy_003" file="geo_proxy_003.stl"/>
+    <model name="g02" file="../../assets/go2/go2_mjx.xml"/>
+  </asset>
+  <visual>
+    <headlight diffuse="0.0 0.0 0.0" ambient="0.3 0.3 0.3" specular="0 0 0" />
+    <global azimuth="120" elevation="-20" />
+    <quality shadowsize="1024" />
+    <ssgi active="true"
+    resolutionscale="2"
+    raycount="2"
+    stepcount="12"
+    thickness="0.25"
+    intensity="1.2"
+    gidenoiseoffset="1"
+    rraycount="64"
+    rdenoiseoffset="1"
+    roughnessthreshold="0.6"
+    />
+    <gsplat quality="high" selfshadow="true" opacitycull="0.08" relighting="true" cast3dgsshadow="true" brightnessmultiplier="0.4"/>
+  </visual>
+  <worldbody>
+    <frame pos="-0.6633055806159973 -1.828648567199707 0.6265634298324585" quat="0.9814642071723938 0.0 -0.0 -0.19164566695690155">
+      <attach model="g02" prefix="g02c_"/>
+    </frame>
+    <camera name="CAM_Camera" pos="1.1572208 -0.6769793 2.6187451" quat="0.2847483 0.1578381 0.4583968 0.8269691" fovy="45" mode="fixed"/>
+    <geom name="GEO_Box" pos="0.1415046 -4.7299528 0.647526" quat="0.9686069 0.0 0.0 0.2485973" type="box" size="0.1 0.1 0.25" material="Checker" group="2"/>
+    <geom name="GEO_Box_001" pos="0.3839103 -4.6683249 0.597526" quat="0.9924327 0.0 0.0 -0.1227905" type="box" size="0.1 0.1 0.2" material="Checker" group="2"/>
+    <light name="LIT_Spot_000" pos="0.878242 0.05634 2.5339067" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <light name="LIT_Spot_001" pos="-0.0886698 0.9129773 2.1704754" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <light name="LIT_Spot_002" pos="-0.6351305 2.9936603 2.1704754" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <light name="LIT_Spot_003" pos="1.6290541 -2.9564161 2.5339067" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <light name="LIT_Spot_004" pos="-0.8271204 -4.8359356 2.1826792" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <light name="LIT_Spot_005" pos="1.5826324 -4.2164011 2.1826792" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <light name="LIT_Spot_006" pos="0.39432 -4.5161548 2.1826792" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <light name="LIT_Spot_007" pos="-1.1469717 -0.7588928 2.5339067" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <light name="LIT_Spot_008" pos="-0.7995259 -2.0640469 2.5339067" dir="-0.0 -0.0 -1.0" type="spot" diffuse="0.8 0.8 0.8" intensity="12000.7199682" range="40.0" cutoff="60.0000013" innerangle="50.2500008" castshadow="true" mode="fixed" cast3dgsshadow="false"/>
+    <body pos="-0.9145346879959106 -2.7138545513153076 1.0" >
+      <freejoint/>
+      <geom name="blue_ball" pos="0 0 0" size="0.25" type="sphere" material="blue" mass="0.2"/>
+    </body>
+    <body pos="-0.38663265109062195 -2.5627384185791016 1.0" >
+      <freejoint/>
+      <geom name="silver_ball" pos="0 0 0" size="0.25" type="sphere" material="silver" mass="0.2"/>
+    </body>
+    <gsplat name="room_cloud" asset="room_cloud"/>
+    <geom name="COL_room_000" pos="-2.2844901 -0.4966484 0.42204" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.1886577 0.3058619 0.099661" group="3"/>
+    <geom name="COL_room_001" pos="-1.6442776 -2.9721682 0.42204" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.1886577 0.3058624 0.099661" group="3"/>
+    <geom name="COL_room_002" pos="-0.377064 -4.5059328 0.178519" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.9575188 0.5215657 0.219007" group="3"/>
+    <geom name="COL_room_003" pos="1.2865512 -4.2237654 0.178519" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.7276382 0.3771128 0.219007" group="3"/>
+    <geom name="COL_room_004" pos="1.6336119 -4.4366994 0.5040115" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.4436068 0.0955332 0.1064855" group="3"/>
+    <geom name="COL_room_005" pos="-0.7630218 -5.0565119 0.5040115" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.4436063 0.0955332 0.1064855" group="3"/>
+    <geom name="COL_room_006" pos="-1.1738591 -1.5198588 0.0950585" quat="0.9914652 0.0 0.0 0.1303716" type="box" size="1.0235311 0.9412661 0.1355665" group="3"/>
+    <geom name="COL_room_007" pos="1.7950695 -3.343709 0.7045853" quat="1.0 0.0 0.0 -1e-07" type="cylinder" size="0.1061525 0.017865" group="3"/>
+    <geom name="COL_room_008" pos="-2.0464962 3.1769071 0.4770086" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_009" group="3"/>
+    <geom name="COL_room_009" pos="-1.6367803 3.3137019 0.1126244" quat="0.9923046 0.0 0.0 0.1238206" type="mesh" mesh="COL_room_010" group="3"/>
+    <geom name="COL_room_010" pos="-1.9573371 2.8252077 0.2637376" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_011" group="3"/>
+    <geom name="COL_room_011" pos="1.8274944 -3.3463678 0.9383094" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_012" group="3"/>
+    <geom name="COL_room_012" pos="1.5649836 -3.1383252 1.3512764" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_013" group="3"/>
+    <geom name="COL_room_013" pos="1.414957 -3.1231291 0.325755" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_014" group="3"/>
+    <geom name="COL_room_014" pos="1.4302775 -3.4635239 0.3924364" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_015" group="3"/>
+    <geom name="COL_room_015" pos="1.3994091 -2.7830791 0.3924364" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_016" group="3"/>
+    <geom name="COL_room_016" pos="1.2450759 -3.0529857 0.6999245" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_017" group="3"/>
+    <geom name="COL_room_017" pos="1.0788949 -2.9609232 0.1753955" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_018" group="3"/>
+    <geom name="COL_room_018" pos="1.0774674 -2.9237535 0.4926051" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_019" group="3"/>
+    <geom name="COL_room_019" pos="0.9505272 -3.1982849 0.0170251" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_020" group="3"/>
+    <geom name="COL_room_020" pos="1.2937107 -3.1663382 0.0020204" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_021" group="3"/>
+    <geom name="COL_room_021" pos="1.3094244 -2.8232872 0.0110426" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_022" group="3"/>
+    <geom name="COL_room_022" pos="1.0152087 -2.7050107 0.0068188" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_023" group="3"/>
+    <geom name="COL_room_023" pos="0.7940321 -2.9373615 0.0086187" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_024" group="3"/>
+    <geom name="COL_room_024" pos="1.5100774 -2.6501365 0.1684083" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_025" group="3"/>
+    <geom name="COL_room_025" pos="1.778363 -4.181459 0.5809305" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_026" group="3"/>
+    <geom name="COL_room_026" pos="-0.998585 -4.913826 0.5537277" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_027" group="3"/>
+    <geom name="COL_room_027" pos="1.4124068 -1.0283406 0.5667133" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_028" group="3"/>
+    <geom name="COL_room_028" pos="1.1084874 -0.0158725 1.0365771" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_029" group="3"/>
+    <geom name="COL_room_029" pos="-0.5643704 -0.5343846 -0.0845797" quat="0.9918701 0.0 0.0 0.1272546" type="box" size="1.9574015 4.4207301 0.0440717" group="3"/>
+    <geom name="COL_room_030" pos="2.1754258 -4.0668502 1.34965" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.1722976 0.305597 1.3901581" group="3"/>
+    <geom name="COL_room_031" pos="1.6935776 -1.980207 1.34965" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.123687 1.8445088 1.3901581" group="3"/>
+    <geom name="COL_room_032" pos="1.0086305 0.5247199 1.7990866" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.1529282 0.1461103 0.9407215" group="3"/>
+    <geom name="COL_room_033" pos="0.9659442 0.2000352 0.4089285" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.285699 0.450377 0.4494365" group="3"/>
+    <geom name="COL_room_034" pos="0.748679 1.1186244 1.148672" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.3008256 0.4934353 1.18918" group="3"/>
+    <geom name="COL_room_035" pos="0.1346841 3.3542612 1.148672" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.3327751 0.8247052 1.18918" group="3"/>
+    <geom name="COL_room_036" pos="0.5090445 2.079246 0.256522" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.2880229 0.5033538 0.29703" group="3"/>
+    <geom name="COL_room_037" pos="1.3536394 0.1492733 1.7990865" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.0906423 0.3040652 0.9407216" group="3"/>
+    <geom name="COL_room_038" pos="-1.3178767 -4.969913 1.3496701" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.0740304 0.3047714 1.3901581" group="3"/>
+    <geom name="COL_room_039" pos="-1.983251 -2.4602649 1.3496699" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.0457674 2.2914293 1.3901581" group="3"/>
+    <geom name="COL_room_040" pos="0.5128476 -5.0458436 1.3586484" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="1.6818992 0.218705 1.474021" group="3"/>
+    <geom name="COL_room_041" pos="-1.602576 0.1278005 1.1461654" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="1.0862087 0.1144114 1.1916866" group="3"/>
+    <geom name="COL_room_042" pos="-0.8932531 1.2132405 1.1461654" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.131905 0.76344 1.1916866" group="3"/>
+    <geom name="COL_room_043" pos="-1.3436337 3.0513055 1.1511786" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.1051969 0.4650487 1.1916866" group="3"/>
+    <geom name="COL_room_044" pos="-1.3497342 3.6752026 1.148672" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.0466442 0.1445693 1.18918" group="3"/>
+    <geom name="COL_room_045" pos="-0.890056 4.0518904 1.148672" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.4915043 0.107609 1.18918" group="3"/>
+    <geom name="COL_room_046" pos="-2.5687399 3.3789949 1.146117" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.9802747 0.176081 1.191735" group="3"/>
+    <geom name="COL_room_047" pos="-2.6805756 0.4753196 1.190237" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.1535448 0.51478 1.1476151" group="3"/>
+    <geom name="COL_room_048" pos="-2.8276756 1.0458355 1.1461655" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.1559388 0.0743898 1.1916866" group="3"/>
+    <geom name="COL_room_049" pos="-2.954663 2.0949473 1.1461654" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="0.2906491 0.9737586 1.1916866" group="3"/>
+    <geom name="COL_room_050" pos="-0.5643704 -0.5343846 2.7838798" quat="0.9918701 0.0 0.0 0.1272546" type="box" size="1.9574015 4.4207301 0.0440717" group="3"/>
+    <geom name="COL_room_051" pos="-1.1351509 1.8480586 2.53883" quat="0.9923046 0.0 0.0 0.1238205" type="box" size="1.9471241 1.9726795 0.200978" group="3"/>
+    <geom name="COL_room_052" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_053" group="3"/>
+    <geom name="COL_room_053" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 -1e-07" type="mesh" mesh="COL_room_054" group="3"/>
+    <geom name="COL_room_054" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="geo_proxy_001" group="3"/>
+    <geom name="COL_room_055" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="geo_proxy_002" group="3"/>
+    <geom name="COL_room_056" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="geo_proxy_003" group="3"/>
+    <body name="LNK_Link_001" pos="-1.4640138 -7.7286334 0.6454957" quat="0.9977896 0.0 0.0 -0.0664517">
+      <joint name="JNT_Joint_001" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" type="hinge" range="-180.000005 180.000005" damping="0.2"/>
+      <geom pos="0 0 0" size="0.1" type="sphere" mass="0.1" group="3"/>
+      <body name="LNK_Link_002" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+        <joint name="JNT_Joint_002" pos="0.0 0.0 0.0" axis="-1.0 0.0 0.0" type="hinge" range="-180.000005 180.000005" damping="0.2"/>
+        <geom pos="0 0 0" size="0.1" type="sphere" mass="0.1" group="3"/>
+        <light name="LIT_Sun" pos="0.0 0.0 0.0" dir="-0.08325503766536713 0.9321739673614502 -0.3523070514202118" type="directional" diffuse="0.8 0.8 0.8" intensity="41457.077824" castshadow="true" cast3dgsshadow="true" mode="fixed"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="sun_elevation" joint="JNT_Joint_002" ctrlrange="-3.1415927 3.1415927"/>
+    <position name="sun_azimuth" joint="JNT_Joint_001" ctrlrange="-3.1415927 3.1415927"/>
+  </actuator>
+</motrix>

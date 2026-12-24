@@ -4,6 +4,8 @@
 
 Frame sensors are used to measure the position, rotation, velocity, and acceleration information of objects in specified reference coordinate systems. These sensors provide more flexible measurement methods than local coordinate system sensors, allowing measurements relative to arbitrary reference points.
 
+On the CPU, frame poses and velocities update with kinematics. To align them with joint state, see {ref}`Simulation Stepping and Observation Timing <step-observation-timing>`.
+
 ```{warning}
 **Important: MotrixSim vs MuJoCo Quaternion Format Differences**
 

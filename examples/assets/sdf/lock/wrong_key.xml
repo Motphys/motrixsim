@@ -1,0 +1,7 @@
+<motrix model="04_lock">
+  <asset>
+    <mesh name="key" file="studio_wrong_key.glb" />
+    <material name="key_mat" rgba=".93 .33 .22 1" metallic="0.29" roughness="0.28" />
+  </asset>
+  <include file="common.xml" />
+</motrix>

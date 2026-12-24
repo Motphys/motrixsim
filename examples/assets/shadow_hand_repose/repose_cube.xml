@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<mujoco model="shadow_hand_cube_repose">
+<motrix model="shadow_hand_cube_repose">
     <include file="right_hand.xml" />
 
     <compiler angle="radian" meshdir="assets" />
@@ -63,4 +63,4 @@
         </body>
     </worldbody>
 
-</mujoco>
+</motrix>

@@ -32,7 +32,7 @@ The following configuration creates a 1024×64, 360-degree Grid Lidar. Omitting 
 complete static snapshot per physics step.
 
 ```xml
-<mujoco model="lidar_example">
+<motrix model="lidar_example">
   <asset>
     <lidar name="grid_64"
       cutoff="25"
@@ -56,7 +56,7 @@ complete static snapshot per physics step.
       asset="grid_64"
       exclude="parentsubtree"/>
   </sensor>
-</mujoco>
+</motrix>
 ```
 
 Each `step()` advances the Lidar. `get_sensor_value()` returns the same flat numeric sensor buffer
@@ -249,10 +249,10 @@ These status values are not part of the per-beam numeric output.
 
 ### Explicit Forward Kinematics
 
-`model.forward_kinematic(data)` does not advance simulation time:
+On the CPU, `skip_collision=True` skips ray sampling; see {ref}`Simulation Stepping and Observation Timing <step-observation-timing>`. The default `model.forward_kinematic(data)` does not advance simulation time:
 
 -   **Static LiDAR**: capture the complete pattern at the current site pose, set every `time_offset` to zero, set `ready=True`, and increment `scan_seq`.
--   **Rolling LiDAR**: do not capture or publish a frame, or advance scanning. Without a reset, subsequent physics steps continue the existing scan. After reset, discard the unfinished scan and restart from the beginning; `ready` stays false until physics steps complete a full new scan.
+-   **Rolling LiDAR**: the current window may be sampled again without advancing the scan phase or crossing a frame boundary. Without a reset, subsequent physics steps continue the existing scan. After reset, discard the unfinished scan and restart from the beginning; `ready` stays false until physics steps complete a full new scan.
 
 An ordinary reset performs no ray queries. `data.reset(model, forward_kinematic=True)` refreshes static LiDAR immediately, but rolling LiDAR still waits for physics steps to complete a new scan according to `hz`. Its cached pre-reset values remain readable but invalid (`ready=False`); reading them never triggers capture.
 Reset and FK affect only environments in the supplied `SceneData` view. For RaycastCamera behavior, see [camera lifecycle](./raycast_camera.md#refresh-without-advancing-physics).

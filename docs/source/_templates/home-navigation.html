@@ -1,0 +1,18 @@
+{% set home = pagename == root_doc %}
+<nav class="bd-docs-nav bd-links" aria-label="{{ _('Section Navigation') }}">
+  <div class="bd-toc-item navbar-nav">
+    <ul class="nav bd-sidenav">
+      <li class="toctree-l1{% if home %} current active{% endif %}">
+        <a class="reference internal{% if home %} current{% endif %}" href="{{ pathto(root_doc) }}"
+           {% if home %}aria-current="page"{% endif %}>{{ home_title | e }}</a>
+      </li>
+    </ul>
+    {% if home %}
+      {{ guide_tree | safe }}
+    {% else %}
+      {{ generate_toctree_html('sidebar', show_nav_level=theme_show_nav_level | int,
+          maxdepth=theme_navigation_depth | int, collapse=theme_collapse_navigation | tobool,
+          includehidden=theme_sidebar_includehidden | tobool, titles_only=True) }}
+    {% endif %}
+  </div>
+</nav>

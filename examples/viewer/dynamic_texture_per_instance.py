@@ -52,7 +52,7 @@ TL = f"{-SW} {SH} {SZ}"
 APEX = f"0 0 {AZ}"
 
 SCENE_MJCF = f"""
-<mujoco>
+<motrix>
   <asset>
     <material name="screen_mat" texture="screen_tex"/>
     <material name="edge_mat" rgba="1 1 1 1" emission="0.6 0.6 0.6 1"/>
@@ -87,7 +87,7 @@ SCENE_MJCF = f"""
     <geom type="capsule" size="{R}" fromto="{TL} {BL}"
           material="edge_mat" contype="0" conaffinity="0"/>
   </worldbody>
-</mujoco>
+</motrix>
 """
 
 INSTANCE_COLORS = [
@@ -154,13 +154,13 @@ def main():
     with RenderApp() as renderer:
         renderer.launch(model, batch=NUM_INSTANCES, render_offset=render_offset)
 
-        img = renderer.get_texture_image("screen_tex")
+        tex = renderer.get_texture("screen_tex")
 
         # Set initial colors via batch 4D update
         batch = np.zeros((NUM_INSTANCES, TEX_H, TEX_W, 3), dtype=np.uint8)
         for i, color in enumerate(INSTANCE_COLORS):
             batch[i, :, :] = color
-        img.pixels = batch
+        tex.pixels = batch
         print("Initial: each frustum screen set to a solid color")
 
         frame = 0
@@ -183,7 +183,7 @@ def main():
                 for i in range(NUM_INSTANCES):
                     color = np.random.randint(50, 256, size=3).tolist()
                     batch[i] = make_gradient(color, TEX_W, TEX_H)
-                img.pixels = batch
+                tex.pixels = batch
                 print("  Batch update: all -> random gradients")
 
             if inp.is_key_just_pressed("c"):
@@ -191,7 +191,7 @@ def main():
                 for i in range(NUM_INSTANCES):
                     color = np.random.randint(50, 256, size=3).tolist()
                     batch[i] = make_checkerboard(color, [30, 30, 30], TEX_W, TEX_H)
-                img.pixels = batch
+                tex.pixels = batch
                 print("  Batch update: all -> random checkerboards")
 
             # Auto-cycle: animated stripes per instance (batch update)
@@ -200,7 +200,7 @@ def main():
                 for i in range(NUM_INSTANCES):
                     phase = (frame // UPDATE_EVERY_N_FRAMES + i) % TEX_H
                     batch[i] = make_stripe(INSTANCE_COLORS[i], TEX_W, TEX_H, phase)
-                img.pixels = batch
+                tex.pixels = batch
 
             frame += 1
             renderer.sync(data)

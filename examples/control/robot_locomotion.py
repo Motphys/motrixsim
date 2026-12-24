@@ -166,7 +166,7 @@ def load_robot_lidar(robot_class: type, profile: str) -> msd.World:
     site_name = f"{mount['name']}_lidar_site"
     site_pos = " ".join(f"{value:g}" for value in mount["pos"])
 
-    lidar_mount_mjcf = f"""<mujoco model="{mount["name"]}_lidar_mount">
+    lidar_mount_mjcf = f"""<motrix model="{mount["name"]}_lidar_mount">
   <include file="catalog.xml" />
   <worldbody>
     <site name="{site_name}" pos="{site_pos}"
@@ -177,7 +177,7 @@ def load_robot_lidar(robot_class: type, profile: str) -> msd.World:
       asset="{profile}" exclude="parentsubtree" hz="{hz:g}"
       returns="distance point time_offset normal" />
   </sensor>
-</mujoco>"""
+</motrix>"""
     source_path = LIDAR_PROFILE_DIR / "robot_locomotion_lidar.xml"
     return msd.from_str(lidar_mount_mjcf, file_path=str(source_path))
 
@@ -203,7 +203,7 @@ def attach_go2_depth_camera(robot: msd.World) -> None:
     # MJCF xyaxes supplies the local right/down axes, deriving optical +Z.
     axes = " ".join(f"{x:.9g}" for x in (*right, *down))
     focal = GO2_DEPTH_WIDTH / (2 * np.tan(np.deg2rad(70.0) / 2))
-    source = f"""<mujoco model="go2_depth_mount">
+    source = f"""<motrix model="go2_depth_mount">
   <worldbody>
     <site name="go2_depth_site" pos="0.30 0 0.08" xyaxes="{axes}" size="0.01" />
   </worldbody>
@@ -214,7 +214,7 @@ def attach_go2_depth_camera(robot: msd.World) -> None:
       near="0.05" far="12" update_period="0.03333333333333333"
       exclude="parentsubtree" returns="depth" />
   </sensor>
-</mujoco>"""
+</motrix>"""
     robot.attach(msd.from_str(source), Go2Robot.base_link_name)
 
 
@@ -237,13 +237,13 @@ def build_model(
     scene = msd.from_file(scene_file)
     robot = msd.from_file(robot_class.mjcf_path)
 
-    camera_mjcf = f"""<mujoco model="camera">
+    camera_mjcf = f"""<motrix model="camera">
   <worldbody>
     <camera name="follower" pos="{" ".join(str(x) for x in camera_position)}"
       xyaxes="0 -1 0 0 0 1" fovy="{camera_fovy}"
       mode="targetbody" target="{robot_class.base_link_name}" trackposspeed="2" trackrotspeed="2" />
   </worldbody>
-</mujoco>"""
+</motrix>"""
     camera = msd.from_str(camera_mjcf)
     robot.attach(camera, robot_class.base_link_name)
 

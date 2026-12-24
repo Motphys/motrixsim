@@ -1,0 +1,11 @@
+<motrix model="force comparison">
+    <compiler angle="radian" />
+    <option timestep="0.005" />
+    <visual><global fovy="12" /></visual>
+    <include file="pendulum_stage.xml" />
+    <include file="servo_mechanism.xml" />
+    <worldbody>
+        <geom type="box" pos="0 0.4 1.45" size="0.875 0.04 1.44" rgba="0.065 0.10 0.15 1"
+              contype="0" conaffinity="0" />
+    </worldbody>
+</motrix>

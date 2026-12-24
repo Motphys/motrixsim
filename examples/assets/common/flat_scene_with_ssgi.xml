@@ -1,4 +1,4 @@
-<mujoco model="flat scene">
+<motrix model="flat scene">
   <include file="flat_ground.xml"/>
   <statistic center="0 0 0.1" extent="0.8" meansize="0.04"/>
 
@@ -26,4 +26,4 @@
       <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
       <camera pos="-1 0 2"/>
   </worldbody>
-</mujoco>
+</motrix>

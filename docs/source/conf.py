@@ -78,6 +78,81 @@ language = "zh_CN"
 def setup(app):
     app.connect("builder-inited", maybe_generate_agent_api_docs)
     app.connect("builder-inited", copy_file_by_language)
+    app.connect("html-page-context", add_home_navigation, priority=700)
+    app.connect("html-page-context", add_examples_gallery)
+
+
+def add_examples_gallery(app, pagename, templatename, context, doctree):
+    """Expose the original example paths behind Sphinx's hashed download URLs."""
+    if pagename != "user_guide/overview/examples":
+        return
+
+    import json
+
+    from bs4 import BeautifulSoup
+    from pygments import lex
+    from pygments.lexers import PythonLexer
+    from pygments.token import STANDARD_TYPES
+    from sphinx import addnodes
+    from sphinx.util.osutil import relative_uri
+
+    paths = {}
+    for node in doctree.findall(addnodes.download_reference):
+        target = node.get("reftarget", "")
+        if target.startswith("../../../../examples/") and target.endswith(".py") and node.get("filename"):
+            paths[str(node["filename"])] = target.removeprefix("../../../../")
+
+    # Lazy-load token classes and text, not HTML, so source is never executed in the browser.
+    lexer = PythonLexer(stripnl=False, ensurenl=False)
+    body = BeautifulSoup(context["body"], "html.parser")
+    for link in body.select("a.download[href]"):
+        filename = link["href"].partition("_downloads/")[2]
+        if filename not in paths:
+            continue
+        path = paths[filename]
+        link["data-example"] = path
+        source = (project_root / path).resolve()
+        if not source.is_relative_to((project_root / "examples").resolve()) or not source.is_file():
+            continue
+        tokens = [(STANDARD_TYPES.get(kind, ""), text) for kind, text in lex(source.read_text(encoding="utf-8"), lexer)]
+        asset = f"_static/example-source/{filename}.json"
+        output = Path(app.outdir) / asset
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(tokens, ensure_ascii=False), encoding="utf-8")
+        link["data-tokens"] = relative_uri(app.builder.get_target_uri(pagename), asset)
+    context["body"] = str(body)
+    app.add_css_file("css/examples.css")
+    app.add_js_file("js/examples.js", defer="defer")
+
+
+def add_home_navigation(app, pagename, templatename, context, doctree):
+    """Render the guide's grouped navigation with links relative to the home page."""
+    context["home_title"] = app.env.titles[app.config.root_doc].astext()
+    if pagename != app.config.root_doc:
+        return
+
+    from bs4 import BeautifulSoup
+    from pydata_sphinx_theme.toctree import add_collapse_checkboxes, get_nonroot_toctree
+    from sphinx.environment.adapters.toctree import TocTree
+
+    tree = get_nonroot_toctree(
+        app,
+        pagename,
+        "user_guide/index",
+        TocTree(app.env),
+        maxdepth=int(context["theme_navigation_depth"]),
+        collapse=False,
+        includehidden=True,
+        titles_only=True,
+    )
+    if tree is not None:
+        nav = BeautifulSoup(app.builder.render_partial(tree)["fragment"], "html.parser")
+        for group in nav.find_all("ul", recursive=False):
+            group["class"] = ["nav", "bd-sidenav"]
+        add_collapse_checkboxes(nav)
+        context["guide_tree"] = str(nav)
+        # The root now has a navigation tree, so keep PyData’s native collapse control.
+        context["suppress_sidebar_toctree"] = lambda **kwargs: False
 
 
 def maybe_generate_agent_api_docs(app):
@@ -170,6 +245,11 @@ myst_heading_anchors = 4
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 html_title = "MotrixSim Documentation"
 html_theme = "pydata_sphinx_theme"
+html_sidebars = {
+    "index": ["sidebar-collapse.html", "home-navigation.html"],
+    "user_guide/**": ["sidebar-collapse.html", "home-navigation.html"],
+    "user_guide/getting_started/mjcf_reference": [],
+}
 html_static_path = ["_static"]
 html_logo = "_static/Motphys_logo_Black.svg"
 html_favicon = "_static/Motphys_Logo_only_Black_100x100px.svg"
@@ -186,13 +266,14 @@ html_theme_options = {
     # https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/indices.html#add-indices-links
     "primary_sidebar_end": ["indices.html"],
     "logo": {
+        "text": "MotrixSim Docs",
         "image_light": "_static/Motphys_logo_Black.svg",
         "image_dark": "_static/Motphys_logo_White.svg",
     },
     # https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/layout.html#configure-the-navbar-center-alignment
     "navbar_start": ["navbar-logo"],
     "navbar_center": ["navbar-nav"],  # "version-switcher"
-    "navbar_persistent": ["search-field.html"],
+    "navbar_persistent": ["search-button-field.html"],
     "navbar_end": ["navbar-icon-links", "theme-switcher"],
     # https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/layout.html#configure-the-navbar-center-alignment
     "navbar_align": "content",
@@ -256,7 +337,9 @@ html_context = {
 }
 html_css_files = [
     "css/custom.css",
+    "css/python-api.css",
 ]
 html_js_files = [
     "js/custom.js",
+    "js/python-api.js",
 ]

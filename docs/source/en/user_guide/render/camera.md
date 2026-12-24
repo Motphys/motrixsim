@@ -181,10 +181,11 @@ By default, the camera uses RGB rendering mode. If you want the camera to only r
 ```
 
 ```{note}
-The values stored in the depth map are in NDC (normalized device coordinates) space. If you want to convert them to actual distances from the camera in 3D space, you can use the following formula:
+Depth images are returned in `image.pixels` as a `(height, width)` `float32` array (`image.format` is `"r32float"`) in world units (metres). Each value is the **optical-axis depth**: the distance from the camera to that point along the camera's optical axis, that is the view-space z coordinate. It is not NDC depth and needs no conversion.
 
-view_z = camera.near_plane / depth
-
+-   Pixels that miss all geometry are `inf`.
+-   `znear` / `zfar` only clip: depth starts at the camera position, so it is not the distance to the near plane.
+-   `image.save_to_disk()` only visualises depth (normalised by the frame maximum into 8-bit greyscale); read `image.pixels` for the actual values.
 ```
 
 The real-time effects of the RGBD camera will be displayed in the Camera panel on the left:
@@ -227,6 +228,8 @@ The output image in this mode is similar to:
 :width: 100%
 ```
 
+Colorful captures use the RGB8 format: `image.format` is `"rgb8"` and `image.pixels` is a `(height, width, 3)` `uint8` array.
+
 If you want to obtain the ID image of the geometric objects, you can set the camera's segmentation property to id:
 
 ```{literalinclude} ../../../../examples/viewer/capture_segmentation.py
@@ -243,15 +246,17 @@ The output image in this mode is similar to:
 :width: 100%
 ```
 
-It is an R single-channel image.
+ID images use the single-channel R32Uint format: `image.format` is `"r32uint"` and `image.pixels` is a `(height, width)` `uint32` array. 0 is the background; a geometry's ID is `geom_index + 1` (geometry index 0 renders as ID 1). IDs are exact integers and are not limited to 255; for example, geometry index 260 yields ID 261.
 
-To distinguish it from the background during rendering, the value 0 is used as the background. Therefore, for a geometric object with geom_id = 0, its rendered id is 1, that is, id = geom_id + 1.
+Segmentation output modes (`Segmentation.Colorful` and `Segmentation.Id`) use a dedicated output pipeline and do not enable the RGB camera's screen-space post-processing (such as TAA, SSAO/SSGI, Bloom, tone mapping, and fog). Enabling SSAO/SSGI in `RenderSettings` therefore does not affect segmentation output; you do not need to disable these options for a segmentation camera, and consecutive frames stay identical while the scene is unchanged.
+
+The camera's default `segmentation` mode is `Disable`, which still renders in RGB mode with the post-processing above. If `depth_only=True` is also set, depth output takes precedence.
 
 ```{note}
 
 To output images in a special format, you must set the camera's render target to an image before building the model, for example `camera.render_target = msd.RenderTarget.Image` together with `camera.resolution = [320, 240]`.
 
-The current output image format is R8Unorm rather than an sRGB format, so the image data is stored as exact values.
+ID captures use the R32Uint format rather than an sRGB image; values in `image.pixels` are exact IDs and are not truncated above 255. To save exact ID data, read `image.pixels` and store it in a raw data format, for example `np.save("id_map.npy", image.pixels)`. The PNG written by `image.save_to_disk()` is for visualisation only and clamps IDs to the 8-bit range (for example, ID 261 is written as 255).
 
 ```
 
@@ -274,7 +279,85 @@ You can refer to the API documentation for more details:
 -   [`CaptureTask`]
 -   [`Image`]
 
+(camera-capture-buffer)=
+
+### Exporting GPU Image Buffers
+
+[`RenderCamera.capture_buffer`] exports a scene camera's GPU export buffer, for example to hand batched renders to a GPU pipeline as DLPack tensors. It differs from `capture()` as follows:
+
+| Item | `capture()` | `capture_buffer()` |
+| --- | --- | --- |
+| Result | CPU image; read `image.pixels` or call `image.save_to_disk()` | GPU image (`image.format == "gpu"`, `image.is_cpu == False`); only `image.to_tensor()` can read it |
+| Batched scene camera | Returns one CPU image: the per-instance camera images are tiled into an atlas grid (`ceil(sqrt(batch))` × `ceil(sqrt(batch))` square tiles sized by the smaller configured resolution side) | Returns one GPU tensor of shape `(batch, 3, height, width)`: dimension 0 is the batch dimension, one layer per instance, and each layer is one `(3, height, width)` image from that instance's scene camera; nothing is tiled (`height == width` for a batched launch, sized by the smaller configured resolution side) |
+| System camera | For the interactive window; unavailable in headless mode with a batched launch (`batch > 1`), do not use `system_camera.capture()` | The system camera has no `capture_buffer()` |
+| Export buffer | Not required; also works for a single world | Exists only for a batched launch (`batch > 1`); a single-world scene has no export buffer |
+
+In headless mode with a batched launch (`batch > 1`), use scene cameras for capture: `capture()` returns a CPU image and `capture_buffer()` returns a GPU tensor. The system camera is for the interactive window, is unavailable in headless mode with a batched launch, and has no `capture_buffer()`.
+
+In the shape `(batch, 3, height, width)` returned by `capture_buffer()`, dimension 0 is the batch dimension: each of the `batch` world instances renders one `(3, height, width)` image with its own scene camera, and these images stack along dimension 0 rather than being tiled into one image. For example, with `batch=4` and a 200×200 scene camera, the result has shape `[4, 3, 200, 200]`: the 4 instances each have one 3-channel (RGB) 200×200 image. After handing the tensor to another framework through DLPack (for example `torch.from_dlpack(capsule)`), `images[i]` is the image of instance `i` with shape `(3, 200, 200)`; `capture()`, by contrast, tiles the same four images into one 400×400 atlas image.
+
+`capture_buffer()` is asynchronous as well and returns a [`CaptureTask`]. Each `renderer.sync(data, wait=True)` advances the renderer; `task.state` is `"pending"` while the request is in flight, `"done"` when the result is available, and `"closed"` after `take_image()` has taken the result. The snippet below assumes `renderer` and `data` (from a `batch > 1` launch) were created as above and that `camera` is a scene camera obtained from `renderer`:
+
+```python
+task = camera.capture_buffer()
+for _ in range(32):
+    renderer.sync(data, wait=True)
+    if task.state == "done":
+        break
+else:
+    raise RuntimeError(f"capture_buffer did not finish: state={task.state!r}")
+
+image = task.take_image()  # a single-world scene has no export buffer
+if image is None:
+    raise RuntimeError("capture task returned no image")
+
+if image.is_cpu:
+    raise RuntimeError("capture_buffer returned CPU pixels; no GPU export buffer is available")
+
+tensor = image.to_tensor()
+if tensor is None:
+    raise RuntimeError("image.to_tensor() returned None; the export buffer is unavailable")
+
+print(tensor.shape, tensor.dtype, tensor.device, tensor.stride())
+```
+
+How to tell the export succeeded:
+
+-   `image.format == "gpu"` and `image.is_cpu == False`;
+-   `tensor` is not `None`, its `shape` is `[batch, 3, height, width]`, and its `dtype` is `"float32"`;
+-   `device` is a GPU device (for example `cuda:0`). The tensor's logical layout is NCHW and its physical layout is NHWC (visible from `tensor.stride()`: the last dimension has stride 3);
+-   Tensor elements are **linear-space** float32 RGB (not sRGB-encoded), while the uint8 image from `capture()` is sRGB-encoded. After encoding the exported values with the sRGB transfer function, they match the corresponding instance of the `capture()` atlas (maximum difference: 1/255); displaying the values directly as 8-bit looks too dark;
+-   To hand the data to another framework, call `tensor.to_dlpack()` for a DLPack capsule (object name `"dltensor"`), which a consumer such as `torch.from_dlpack(capsule)` can take over.
+
+Environment and lifetime constraints:
+
+-   This path is for batched launches only (`batch > 1`); a single-world scene has no export buffer.
+-   In headless mode the render pipeline needs time to become ready after `launch()`: requesting `capture_buffer()` immediately can return an all-zero tensor, and an early `capture()` can return an all-black image. Before capturing, warm up by stepping and syncing several frames (the examples warm up for 120 frames by default). Check for non-zero pixels after receiving the data, and keep adding warm-up frames if the result is still black or all zero.
+-   `tensor.to_dlpack()` requires a CUDA runtime library that the current environment can load (for example a CUDA-enabled PyTorch installation, or the CUDA runtime libraries on the search path). Without it the call raises (on Windows it reports `could not load CUDA Runtime library: LoadLibraryExW failed`).
+-   For a GPU image, `pixels`, `width`, `height` and `save_to_disk()` are unavailable; use `capture()` when you need an image file.
+-   The tensor and capsule are zero-copy views of the renderer's export buffer. Per the API contract, `capture_buffer()` only needs to be requested once; the buffer then always holds the latest rendered frame. Do not keep using the tensor or capsule after the `RenderApp` is closed.
+
+The complete example is [`examples/viewer/batch_camera_observations.py`](../../../../examples/viewer/batch_camera_observations.py). Run it from the repository root:
+
+```bash
+uv run python examples/viewer/batch_camera_observations.py
+```
+
+By default the script uses `batch=16` and 128×128 resolution, warms up for 120 frames, and uses a Franka Emika Panda arm. Each instance starts with a different `joint1` angle, and the following frames update all seven arm joints with seeded random amplitudes, frequencies, and phases; a fixed `--seed` reproduces the same motion. The script then saves a CPU atlas preview and requests the GPU export buffer once. It prints the exported tensor's shape, dtype, device and stride, then keeps stepping and syncing to show that the same tensor holds the latest rendered frame. When PyTorch and a CUDA runtime are available, it also consumes the tensor through DLPack and prints per-instance statistics. Missing torch or a CUDA runtime only skips that optional path; the script still exits with status 0. `--batch`, `--resolution`, `--warmup-frames`, `--frames`, `--seed` and `--output` adjust the number of instances, the camera resolution, the warm-up frames, the frames stepped after the export, the random seed, and the preview image path.
+
+```{video} /_static/videos/batch_camera_observations.mp4
+:poster: /_static/images/examples/thumbs/batch_camera_observations.jpg
+:caption: Per-frame batched scene-camera rendering with the arm moving
+:nocontrols:
+:autoplay:
+:playsinline:
+:muted:
+:loop:
+:width: 100%
+```
+
 [`RenderCamera`]: motrixsim.render.RenderCamera
 [`CaptureTask`]: motrixsim.render.CaptureTask
 [`Image`]: motrixsim.render.Image
 [`RenderCamera.capture`]: motrixsim.render.RenderCamera.capture
+[`RenderCamera.capture_buffer`]: motrixsim.render.RenderCamera.capture_buffer

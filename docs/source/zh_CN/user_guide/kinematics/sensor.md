@@ -25,6 +25,7 @@
 | touch                  | site 接触法向力  | site 局部  | 1                       | 触觉感知、碰撞检测、力反馈 | ✅ | ❌ |
 | contact                | 几何体间接触信息 | 局部接触系 | 变长                    | 触地检测、抓取力反馈、碰撞分析 | ✅ | ❌ |
 | lidar                  | collider 点云    | 世界       | beam × stride（默认 4） | 避障、地形感知、定位与建图 | ✅ | ❌ |
+| tactile（独立包）      | 凝胶表面位移场   | 凝胶局部   | B × 3 × 48 × 64         | 接触形状、压力分布、滑移感知 | ✅ | ❌ |
 
 ## 🚀 快速开始
 
@@ -87,4 +88,5 @@ sensor/touch
 sensor/contact
 sensor/lidar
 sensor/raycast_camera
+sensor/tactile
 ```

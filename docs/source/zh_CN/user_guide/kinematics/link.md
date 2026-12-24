@@ -18,6 +18,8 @@ MJCF 中的`<worldbody>`不会被视作一个 Link 对象。
 
 ## 主要接口
 
+在 CPU 上，默认步进后读取的连杆位姿和速度对应最后一步的步首。需要步末值时，见{ref}`仿真步进与观测时序 <step-observation-timing>`。
+
 在 MotrixSim 中，您可以通过以下方式访问 Link 对象：
 
 -   [`model.num_links`]: 获取当前世界中的 Link 数量。
@@ -25,6 +27,8 @@ MJCF 中的`<worldbody>`不会被视作一个 Link 对象。
 -   [`model.get_link(key)`]: 根据名称或索引获取特定的 Link 对象。
 
 当您获取到一个 Link 对象后，可以通过系列的属性和方法来操作它，更细的 API 请参考 [`Link API`]。
+
+要给连杆施加一次扰动或持续推力，见[外力与力矩](../main_function/external_force.md)。
 
 ## 例子
 

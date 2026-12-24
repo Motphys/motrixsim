@@ -30,7 +30,7 @@ raycast 结果。点云可视化只用于显示，不参与传感器计算。
 完整的静态快照。
 
 ```xml
-<mujoco model="lidar_example">
+<motrix model="lidar_example">
   <asset>
     <lidar name="grid_64"
       cutoff="25"
@@ -54,7 +54,7 @@ raycast 结果。点云可视化只用于显示，不参与传感器计算。
       asset="grid_64"
       exclude="parentsubtree"/>
   </sensor>
-</mujoco>
+</motrix>
 ```
 
 模型加载后，每次 `step()` 都会推进 Lidar。`get_sensor_value()` 沿用普通传感器的扁平数值
@@ -240,10 +240,10 @@ Rings 使用显式的逐线仰角表，适合 Velodyne、Ouster 等垂直线束�
 
 ### 显式 Forward Kinematics
 
-`model.forward_kinematic(data)` 不推进模拟时间：
+在 CPU 上，`skip_collision=True` 跳过射线采样，见{ref}`仿真步进与观测时序 <step-observation-timing>`。默认的 `model.forward_kinematic(data)` 不推进模拟时间：
 
 -   **静态 LiDAR**：按当前 site 位姿采集完整帧，所有 `time_offset` 为零，设置 `ready=True` 并递增 `scan_seq`。
--   **rolling LiDAR**：不采样、不发布新帧，也不推进扫描。没有 reset 时，后续物理 step 继续原扫描；reset 后丢弃未完成扫描、从起点重启，直到物理 step 完成新一轮整帧扫描才设置 `ready=True`。
+-   **rolling LiDAR**：可重新采集当前窗口，但不推进扫描相位或跨越帧边界。没有 reset 时，后续物理 step 继续原扫描；reset 后丢弃未完成扫描、从起点重启，直到物理 step 完成新一轮整帧扫描才设置 `ready=True`。
 
 普通 reset 本身不执行射线查询。`data.reset(model, forward_kinematic=True)` 会立即刷新静态 LiDAR，但 rolling LiDAR 仍严格按照 `hz`，等待后续物理 step 完成新扫描。此前读取仍可能得到 reset 前的缓存，但它已失效（`ready=False`）；读取不会触发采集。
 reset 和 FK 只作用于传入 `SceneData` 视图所选的环境。RaycastCamera 的行为见[相机生命周期](./raycast_camera.md#不推进物理的刷新)。

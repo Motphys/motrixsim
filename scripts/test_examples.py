@@ -32,8 +32,9 @@ EXCLUDE_PATTERNS = [
     "parallel_bench.py",
     "bench",
     "experimental",
-    "pro",
+    "motion_planning",
     "gpu",
+    "pro",
 ]
 TIMEOUT_SECONDS = 10  # 每个示例运行10秒后自动终止
 MAX_RETRIES = 1
@@ -50,30 +51,18 @@ def should_test_file(filepath: Path) -> bool:
     if not filepath.suffix == ".py":
         return False
 
-    # 排除测试脚本本身
-    if filepath.name.startswith("test_"):
+    # 排除测试脚本和辅助模块
+    if filepath.name.startswith(("_", "test_")):
+        return False
+    if any(part.endswith("_helpers") for part in filepath.parts[:-1]):
         return False
 
     return True
 
 
 def get_test_files() -> List[Path]:
-    """获取所有需要测试的示例文件"""
-    test_files = []
-
-    # 测试根目录下的 .py 文件
-    for py_file in EXAMPLES_DIR.glob("*.py"):
-        if should_test_file(py_file):
-            test_files.append(py_file)
-
-    # 测试子目录中的 .py 文件
-    for subdir in EXAMPLES_DIR.iterdir():
-        if subdir.is_dir() and subdir.name not in EXCLUDE_PATTERNS:
-            for py_file in subdir.glob("*.py"):
-                if should_test_file(py_file):
-                    test_files.append(py_file)
-
-    return sorted(test_files)
+    """递归获取所有需要测试的示例文件"""
+    return sorted(path for path in EXAMPLES_DIR.rglob("*.py") if should_test_file(path))
 
 
 def run_example_with_timeout(filepath: Path, timeout: int) -> Tuple[bool, str, str]:

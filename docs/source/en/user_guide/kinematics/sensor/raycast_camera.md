@@ -8,7 +8,7 @@ The sensor supports two projections: pinhole rays share one optical origin; orth
 
 ## Configure a pinhole camera
 
-Add the following configuration inside the MJCF `<mujoco>` element:
+Add the following configuration inside an MJCF file rooted at `<motrix>` (`<raycastcamera>` is a MotrixSim extension element, see {ref}`Root Tags in the MJCF Reference <mujoco>`):
 
 ```xml
 <worldbody>
@@ -41,7 +41,7 @@ The ray query uses the normalized direction. `intrinsics="fx fy cx cy"` uses pix
 
 ### Configure downward sampling
 
-Add the following configuration inside the MJCF `<mujoco>` element:
+Add the following configuration inside an MJCF file rooted at `<motrix>`:
 
 ```xml
 <worldbody>
@@ -157,13 +157,13 @@ Before the first capture, outputs contain miss values; these initial values are 
 
 ### Refresh without advancing physics
 
-`model.forward_kinematic(data)` updates kinematics without advancing simulation time or changing DoF positions and velocities. Camera capture depends on whether an image has been acquired since initialization or reset:
+`model.forward_kinematic(data)` updates kinematics without advancing simulation time or changing DoF positions and velocities. On the CPU, `skip_collision=True` skips sampling; see {ref}`Simulation Stepping and Observation Timing <step-observation-timing>`. The default call uses the current sampling clock:
 
 | Situation                             | Camera behavior                                        |
 | ------------------------------------- | ------------------------------------------------------ |
 | Fresh `SceneData`, before any capture | Capture the first frame at the current pose            |
 | After reset, before any new capture   | Capture the first frame at the current post-reset pose |
-| An image already exists               | Hold the image without bypassing `update_period`       |
+| An image already exists               | Capture when due, otherwise hold the image; capture on every call if `update_period=0`       |
 
 After FK captures the first frame, subsequent physics steps accumulate one sampling period before updating again. Repeated FK calls neither advance nor restart that period. For LiDAR behavior, see [Explicit Forward Kinematics](./lidar.md#explicit-forward-kinematics).
 

@@ -60,20 +60,20 @@ def test_go2_depth_mount_and_headless_read():
     assert np.all((values == -1) | (values >= 0))
 
 
-def test_panel_reuses_image_and_preallocated_payload():
+def test_panel_reuses_texture_and_preallocated_payload():
     panel = DepthCameraPanel("depth", 2, 1)
-    images = []
+    textures = []
 
-    def create_image(pixels):
-        image = SimpleNamespace(pixels=pixels)
-        images.append(image)
-        return image
+    def create_texture(pixels):
+        texture = SimpleNamespace(pixels=pixels)
+        textures.append(texture)
+        return texture
 
-    render = SimpleNamespace(create_image=create_image)
+    render = SimpleNamespace(create_texture=create_texture)
     assigned = []
     panel.slot = SimpleNamespace(set_image=assigned.append)
     panel.bind(render)
-    assert assigned == images
+    assert assigned == textures
     payload = np.array([-1, -1])
     reads = []
 
@@ -85,10 +85,10 @@ def test_panel_reuses_image_and_preallocated_payload():
 
     model = SimpleNamespace(get_sensor_value=read)
     panel.update(render, model, None)
-    np.testing.assert_array_equal(images[0].pixels, depth_camera_image(payload.reshape(1, 2)))
+    np.testing.assert_array_equal(textures[0].pixels, depth_camera_image(payload.reshape(1, 2)))
     payload[:] = [0, 3]
     panel.update(render, model, None)
     panel.update(render, model, None)
-    assert len(images) == 1
+    assert len(textures) == 1
     assert len(reads) == 3 and all(out is panel.values for out in reads)
-    np.testing.assert_array_equal(images[0].pixels, depth_camera_image(np.array([[0, 3]])))
+    np.testing.assert_array_equal(textures[0].pixels, depth_camera_image(np.array([[0, 3]])))

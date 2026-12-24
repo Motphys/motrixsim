@@ -4,39 +4,323 @@ img {
     filter: brightness(1) contrast(1) !important;
 }
 
-/* Logo adjustments for PyData Sphinx Theme */
-.navbar-brand img {
-    max-height: 130px !important;
-    height: 130px !important;
-    width: auto !important;
+/* Reading palette. Keep PyData's theme switcher and semantic feedback colors. */
+html[data-theme] {
+    --pst-header-height: 3rem;
+    --pst-font-family-base: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --pst-font-family-heading: var(--pst-font-family-base);
+    --pst-font-family-monospace: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --pst-color-background: #fff;
+    --pst-color-surface: #f5f8fa;
+    --pst-color-border: #dce5eb;
+    --pst-color-text-base: #203142;
+    --pst-color-text-muted: #53667a;
+    --pst-color-primary: #006f80;
+    --pst-color-link: var(--pst-color-primary);
+    --pst-color-link-hover: #004b5d;
+    --mx-heading: #102538;
+    --mx-active: #d9eff1;
+    --mx-code: #18577b;
+    --mx-code-bg: #edf4f8;
 }
 
-.bd-main .bd-content .bd-article-container {
-    max-width: 75rem; /* default is 60em */
+html[data-theme="dark"] {
+    --pst-color-background: #121b24;
+    --pst-color-surface: #192631;
+    --pst-color-border: #314253;
+    --pst-color-text-base: #d4e0e8;
+    --pst-color-text-muted: #a3b7c8;
+    --pst-color-primary: #71d9d8;
+    --pst-color-link-hover: #a9f4ef;
+    --mx-heading: #f1f6fa;
+    --mx-active: #164048;
+    --mx-code: #9ed9ff;
+    --mx-code-bg: #203542;
 }
 
+/* Align the header navigation and reading column on wide screens. */
 .bd-page-width {
-    max-width: 100%; /* default is 88rem */
+    max-width: 102rem;
 }
 
-.bd-main .bd-content .bd-article-container .bd-article {
-    padding-left: 1.5rem; /* theme default: 2rem left, 0 right */
-    padding-right: 1.5rem;
+.bd-header.navbar {
+    box-shadow: none;
+    border-bottom: 1px solid var(--pst-color-border);
 }
 
-.bd-sidebar-secondary {
-    padding: 1.5rem 0.75rem 1rem; /* default is 2rem 1rem 1rem */
+.bd-header .navbar-brand img {
+    height: 5rem;
+    margin-inline: -1.1rem;
+    max-height: none;
+    width: auto;
 }
 
-/* Narrow the primary (left) and secondary (right) sidebars to give the article more room. */
-@media (min-width: 960px) {
-    .bd-sidebar-primary {
-        width: 20rem !important; /* default is 25% */
+.bd-header .navbar-nav .nav-link {
+    font-size: .9rem;
+    font-weight: 550;
+}
+
+.bd-header .navbar-brand .logo__title {
+    border-left: 1px solid var(--pst-color-border);
+    padding-left: .8rem;
+    margin: 0 0 0 .8rem;
+    font-size: .98rem;
+    font-weight: 650;
+    color: var(--mx-heading);
+    white-space: nowrap;
+}
+
+@media (max-width: 1199px) {
+    .bd-header .navbar-brand img.logo__image {
+        display: none;
+    }
+
+    .bd-header .navbar-brand .logo__title {
+        border: 0;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+.bd-header .search-button__kbd-shortcut {
+    margin-inline-start: auto;
+}
+
+.bd-header .search-button-field {
+    width: clamp(12rem, 20vw, 21rem);
+    color: var(--pst-color-text-muted);
+    background: var(--pst-color-surface);
+    border: 1px solid var(--pst-color-border);
+    border-radius: .5rem;
+    font-size: .875rem;
+}
+
+@media (max-width: 1249px) {
+    .bd-header .search-button-field {
+        width: 2.5rem;
+        justify-content: center;
+        padding: .5rem;
+    }
+
+    .bd-header .search-button-field span {
+        display: none;
+    }
+}
+
+@media (min-width: 992px) {
+    /* Let PyData reduce its own width variable when the sidebar is collapsed. */
+    .bd-sidebar-primary:not(.pst-squeeze) {
+        --pst-sidebar-primary-width: clamp(13rem, 20vw, 17rem);
+    }
+
+    .bd-header .navbar-header-items__start {
+        width: clamp(13rem, 20vw, 17rem);
+    }
+
+    @media (min-width: 1200px) {
+        .bd-header .navbar-header-items__start { width: 18rem; }
     }
 
     .bd-sidebar-secondary {
-        width: 13rem !important; /* default is 17rem */
+        width: clamp(13rem, 17vw, 16rem);
+        padding: 1.75rem 1rem;
     }
+}
+
+.bd-sidebar-primary {
+    background-color: var(--pst-color-surface);
+}
+
+.bd-sidebar-primary .bd-links .caption {
+    color: var(--mx-heading);
+    font-size: .86rem;
+    font-weight: 650;
+    margin: 1.5rem 0 .4rem .6rem;
+}
+
+.bd-sidebar-primary .bd-sidenav a.reference {
+    font-size: .875rem;
+    line-height: 1.55;
+    padding-block: .36rem;
+    border-radius: .35rem;
+}
+
+.bd-sidebar-primary .bd-sidenav a[aria-current="page"] {
+    background-color: var(--mx-active);
+    color: var(--pst-color-primary);
+    font-weight: 650;
+}
+
+.bd-sidebar-secondary .section-nav .nav-link {
+    font-size: .85rem;
+    line-height: 1.55;
+    padding-block: .28rem;
+}
+
+.bd-sidebar-secondary .section-nav .nav-link.active {
+    font-weight: 600;
+    color: var(--pst-color-primary);
+}
+
+/* Keep long reference signatures and illustrations usable without stretching prose. */
+.bd-main .bd-content .bd-article-container {
+    max-width: 61rem;
+    min-width: 0;
+}
+
+.bd-main .bd-content .bd-article-container .bd-article {
+    padding-inline: clamp(.25rem, 2.4vw, 2.75rem);
+    line-height: 1.72;
+}
+
+html:lang(zh) .bd-article :is(p, li) {
+    line-height: 1.85;
+}
+
+.bd-article :is(h1, h2, h3, h4) {
+    color: var(--mx-heading);
+    line-height: 1.35;
+    font-weight: 650;
+    text-wrap: pretty;
+}
+
+.bd-article h1 {
+    font-size: clamp(1.7rem, 2.55vw, 2.25rem);
+    margin-bottom: 1.1rem;
+}
+
+.bd-article h2 {
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    margin: 2rem 0 1rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--pst-color-border);
+}
+
+.bd-article h3 {
+    font-size: 1.25rem;
+    margin: 1.8rem 0 .8rem;
+}
+
+.bd-article code.literal {
+    color: var(--mx-code);
+    background: var(--mx-code-bg);
+    border: none;
+    border-radius: .25rem;
+    padding: .12em .32em;
+    font-size: .88em;
+    overflow-wrap: anywhere;
+}
+
+.bd-article a code.literal {
+    color: var(--pst-color-link);
+}
+
+.bd-article div.highlight {
+    border-radius: .5rem;
+    border: 1px solid var(--pst-color-border);
+    background-color: var(--pst-color-surface);
+}
+
+.bd-article .highlight pre {
+    padding: 1rem 1.2rem;
+    line-height: 1.65;
+    font-size: .875rem;
+    border: 0;
+    background: transparent;
+}
+
+.bd-article .admonition {
+    border-radius: .35rem;
+    box-shadow: none;
+    background-color: var(--pst-color-surface);
+    border-left-width: 3px;
+}
+
+.bd-article table.table {
+    font-size: .92rem;
+    line-height: 1.6;
+    border-color: var(--pst-color-border);
+}
+
+.bd-article table.table > :is(thead, tbody) > tr > :is(th, td) {
+    padding: .65rem .85rem;
+}
+
+.bd-article table.table thead th {
+    background-color: var(--pst-color-surface);
+    color: var(--mx-heading);
+}
+
+/* Keep Query and Write aligned when switching between simulation objects. */
+.bd-article .batch-fields table.table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.bd-article .batch-fields table.table tr > :is(th, td) {
+    padding: .45rem .55rem;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.batch-fields th:first-child {
+    width: 28%;
+}
+
+.batch-fields td a.reference {
+    display: block;
+    width: fit-content;
+}
+
+.batch-fields td a.reference code.literal {
+    background: none;
+    padding: 0;
+}
+
+.batch-fields code.literal .pre {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.batch-fields tbody tr:is(:hover, :focus-within) > td {
+    background-color: var(--mx-active);
+}
+
+@media (max-width: 600px) {
+    .batch-fields table thead {
+        position: absolute;
+        clip-path: inset(50%);
+    }
+
+    .batch-fields tbody tr,
+    .batch-fields tbody td {
+        display: block;
+    }
+
+    .batch-fields tbody td:first-child {
+        font-weight: 600;
+    }
+
+    .batch-fields tbody td + td {
+        display: grid;
+        grid-template-columns: 4rem minmax(0, 1fr);
+        font-size: .88rem;
+    }
+
+    .batch-fields td:nth-child(2)::before { content: "Query"; }
+    .batch-fields td:nth-child(3)::before { content: "Write"; }
+}
+
+.bd-article .sd-badge {
+    font-size: .77rem;
+    letter-spacing: .01em;
+    padding: .38em .62em;
+    border-radius: .35rem;
+}
+
+.bd-article figcaption {
+    color: var(--pst-color-text-muted);
+    font-size: .89rem;
 }
 
 /* Custom styles for MJCF XML Reference */

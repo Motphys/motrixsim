@@ -6,7 +6,7 @@ MotrixSim ships both CPU and GPU versions optimized for different scenarios. Thi
 
 | Version | Package         | Use Cases                                            |
 | ------- | --------------- | ---------------------------------------------------- |
-| **CPU** | `motrixsim`     | Robot control, RL, visualization & debugging, IK/OSC |
+| **CPU** | `motrixsim`     | Robot control, RL, visualization & debugging, IK/OSC/motion planning |
 | **GPU** | `motrixsim.gpu` | Massively parallel RL training                       |
 
 ```{toctree}
@@ -15,10 +15,12 @@ MotrixSim ships both CPU and GPU versions optimized for different scenarios. Thi
 
 api_quick_reference
 core/index
+batch_io
 msd/index
 rendering/index
 ik/index
 osc/index
+planner/index
 ```
 
 ```{toctree}

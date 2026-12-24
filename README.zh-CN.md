@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/30bbd874-4567-4f4e-81ec-388d9a707308
 
 | 特性 | 说明 | 演示 |
 | --- | --- | --- |
-| SDF 精细交互 | 使用**有符号距离场（SDF）**表示复杂曲面与非凸结构，支持多点接触与摩擦求解，用于灵巧抓取、齿轮啮合等依赖局部几何细节的交互。 | <img src="assets/readme/demos/sdf-apple.gif" alt="灵巧手通过多指接触抓起不规则曲面的苹果" width="240"> |
+| SDF 精细交互 | 使用**有符号距离场（SDF）**表示复杂曲面与非凸结构，求解多点接触与摩擦。在挂锁中，钥匙齿面的局部轮廓决定各颗弹子的抬升高度，进而决定锁芯能否转动。 | <img src="assets/readme/demos/sdf-padlock.gif" alt="钥匙插入挂锁，七颗弹子沿齿面起伏，锁芯转动后锁梁弹起" width="240"> |
 | 复杂机构与闭环约束 | 基于广义坐标描述多体系统，联合求解关节、限位、接触与闭环约束。Strandbeest 模型由同一曲柄驱动 **12 条腿、92 个连杆和 36 个闭合运动环路**，配套示例支持约束残差检查。 | <img src="assets/readme/demos/closed-loop.gif" alt="单曲柄驱动 Strandbeest 多足闭链机构协同运动" width="240"> |
 | 柔性体与刚柔耦合 | 使用**物质点法（MPM）**模拟压缩、回弹与大变形，并与多体动力学双向交换运动边界及接触反作用，描述机械臂夹取海绵等刚柔交互。 | <img src="assets/readme/demos/rigid-soft.gif" alt="真实机械臂与 MotrixSim 仿真中夹取海绵的并列演示" width="240"> |
 | CPU/GPU 大规模并行 | 提供 **CPU/GPU 批量仿真后端**，通过 Python 接口管理整批、单环境及环境子集的状态与控制，支持强化学习采样、参数扫描和策略评测。 | <img src="assets/readme/demos/parallel.gif" alt="多个 G1 机器人在粗糙地形中的批量策略执行" width="240"> |

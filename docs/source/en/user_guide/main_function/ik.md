@@ -110,6 +110,8 @@ When using the IK Solver, it may sometimes fail to converge. Possible reasons in
 
 _See the complete code in [examples/control/ik.py](../../../../examples/control/ik.py)_
 
+To plan collision-free smooth trajectories around obstacles using `IkChain`, continue with [Motion Planning](motion_planning.md).
+
 [`IkChain`]: motrixsim.ik.IkChain
 [`GaussNewtonSolver`]: motrixsim.ik.GaussNewtonSolver
 [`DlsSolver`]: motrixsim.ik.DlsSolver

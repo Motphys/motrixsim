@@ -111,7 +111,7 @@ Since MuJoCo only supports soft contact, while MotrixSim supports both soft and 
 <geom _hard="true" _bounciness="1" _erp="0" />
 ```
 
-Here, `_hard="true"` indicates a hard contact geometry. The contact behavior is then controlled by `_bounciness` (restitution coefficient, range [0, 1]) and `_erp` (error reduction parameter), replacing the `solref`/`solimp` used for soft contact.
+Here, `_hard="true"` indicates a hard contact geometry. The contact behavior is then controlled by `_bounciness` (restitution coefficient, range [0, 1]) and `_erp` (error reduction parameter), replacing the `solref`/`solimp` used for soft contact. Files that use such extension entries therefore use the `<motrix>` root tag (see {ref}`Root Tags in the MJCF Reference <mujoco>`).
 
 You can run these examples with:
 

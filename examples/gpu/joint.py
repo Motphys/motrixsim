@@ -46,9 +46,7 @@ def main():
         # end::init[]
 
         # Frame the four booths: hinge, ball, slide and free.
-        render.system_camera.set_view(
-            lookat=[0.0, 0.0, 0.6], distance=7.5, elevation=-20.0, azimuth=90.0
-        )
+        render.system_camera.set_view(lookat=[0.0, 0.0, 0.6], distance=7.5, elevation=-20.0, azimuth=90.0)
 
         # tag::access_all[]
         # ----------Try to access joint data----------

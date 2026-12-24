@@ -26,7 +26,7 @@ class LidarBevPanel:
         self.site = site
         self.base_link = base_link
         self.preview = LidarBevPreview(sensor_name)
-        self.image = None
+        self.texture = None
         with ui.View(title="LiDAR bird's-eye view") as self.view:
             with ui.Column():
                 ui.Text("XY hits | forward/+X right, left/+Y up | green arrow = forward")
@@ -42,8 +42,8 @@ class LidarBevPanel:
                     ui.Text("Current mount-centered, base-yaw aligned; historical hits, no motion compensation.")
 
     def bind(self, render):
-        self.image = render.create_image(lidar_bev_image(np.empty(0), "Distance"))
-        self.slot.set_image(self.image)
+        self.texture = render.create_texture(lidar_bev_image(np.empty(0), "Distance"))
+        self.slot.set_image(self.texture)
 
     def update(self, render, model, data):
         origin = (0.0, 0.0, 0.0)
@@ -52,5 +52,5 @@ class LidarBevPanel:
             origin = self.site.get_pose(data)[:3]
             qx, qy, qz, qw = self.base_link.get_pose(data)[3:]
             yaw = np.arctan2(2 * (qw * qz + qx * qy), 1 - 2 * (qy * qy + qz * qz))
-        if self.preview.update(model, data, self.image, self.mode.value, origin=origin, yaw=yaw):
+        if self.preview.update(model, data, self.texture, self.mode.value, origin=origin, yaw=yaw):
             render.rebuild(self.status_frame)

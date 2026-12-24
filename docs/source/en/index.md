@@ -1,13 +1,20 @@
-# MotrixSim
+# What is MotrixSim?
 
-MotrixSim is a high-performance multibody dynamics simulation engine designed for robotics. It provides an efficient and stable physics simulation platform for developing robot control algorithms, building reinforcement learning environments, real-time industrial simulation, education, and research.
+MotrixSim is a multibody dynamics simulation engine for robotics. Use Python to load a robot model, control its joints and read link states and sensor data. You can also run multiple environments in parallel to train and evaluate control policies.
+
+## Get started
+
+1. [Install the Python SDK](user_guide/getting_started/installation.md), choose the CPU or GPU build and verify your installation.
+2. Follow the [quick start](user_guide/getting_started/hello_motrixsim.md) to load a scene and run your first simulation.
+3. [Browse the examples](user_guide/overview/examples.md) to try robot arm control, sensor sampling or parallel simulation.
+
+Look up signatures and parameters in the [Python API reference](api_reference/index.md). For scene elements and attributes, see the [MJCF reference](user_guide/getting_started/mjcf_reference.md).
 
 ```{video} _static/videos/motrixsim-prom-10m.mp4
-:autoplay:
 :playsinline:
 :muted:
-:loop:
-:width: 80%
+:width: 85%
+:preload: metadata
 ```
 
 ## Key Features
@@ -28,12 +35,14 @@ MotrixSim is a high-performance multibody dynamics simulation engine designed fo
 
 ```{toctree}
 :maxdepth: 1
+:hidden:
 
 user_guide/index
 ```
 
 ```{toctree}
 :maxdepth: 1
+:hidden:
 
 api_reference/index
 user_guide/getting_started/mjcf_reference

@@ -1,4 +1,4 @@
-<mujoco>
+<motrix>
   <compiler angle="radian" assetdir="assets" autolimits="true"/>
 
   <option sdf_iterations="10" sdf_initpoints="40" cone="elliptic" noslip_iterations="2"/>
@@ -40,4 +40,4 @@
     <!-- 驱动轮 velocity actuator -->
     <velocity name="velocity_driven" joint="j_driven" kv="1" ctrlrange="-100 100"/>
   </actuator>
-</mujoco>
+</motrix>

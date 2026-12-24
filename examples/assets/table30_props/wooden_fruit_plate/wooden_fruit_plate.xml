@@ -1,0 +1,66 @@
+<mujoco>
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+
+  <asset>
+
+    <!-- Textures -->
+    <texture type="2d" colorspace="sRGB" name="wooden_fruit_plate_rgb" file="wooden_fruit_plate_rgb.jpg"/>
+    <texture type="2d" colorspace="linear" name="wooden_fruit_plate_normal" file="wooden_fruit_plate_normal.jpg"/>
+
+    <!-- Materials -->
+    <material name="MI_wooden_fruit_plate" rgba="1 1 1 1" reflectance="0.5" metallic="0" roughness="0.8">
+      <layer texture="wooden_fruit_plate_rgb" role="rgb"/>
+      <layer texture="wooden_fruit_plate_normal" role="normal"/>
+    </material>
+
+    <!-- Visual meshes -->
+    <mesh name="V_wooden_fruit_plate" file="V_wooden_fruit_plate.glb"/>
+
+    <!-- Collision meshes -->
+  </asset>
+
+  <worldbody>
+
+    <body name="B_wooden_fruit_plate" pos="0 0 0" quat="1 0 0 0">
+      <freejoint name="JNT_wooden_fruit_plate_free"/>
+      <geom name="C_wooden_fruit_plate_000" pos="-0.077062 0 -0.003334" quat="0.209351 0.675405 -0.675405 -0.209351" type="box" size="0.023341 0.010584 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_001" pos="-0.066738 -0.038531 -0.003334" quat="0.256402 0.827199 -0.477583 -0.148034" type="box" size="0.023341 0.010584 0.002437" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_002" pos="-0.038531 -0.066738 -0.003334" quat="0.285979 0.922621 -0.247215 -0.076628" type="box" size="0.023341 0.010584 0.002437" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_003" pos="0 -0.077062 -0.003334" quat="0.296067 0.955167 0 0" type="box" size="0.023341 0.010584 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_004" pos="0.038531 -0.066738 -0.003334" quat="0.285979 0.922621 0.247215 0.076628" type="box" size="0.023341 0.010584 0.002437" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_005" pos="0.066738 -0.038531 -0.003334" quat="0.256402 0.827199 0.477584 0.148034" type="box" size="0.023341 0.010584 0.002437" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_006" pos="0.077062 -0.000076 -0.003334" quat="0.209351 0.675405 0.675405 0.209351" type="box" size="0.023433 0.010584 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_007" pos="0.0667 0.038597 -0.003334" quat="0.148034 0.477583 0.827199 0.256402" type="box" size="0.023433 0.010584 0.002437" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_008" pos="0.038531 0.066738 -0.003334" quat="0.076628 0.247215 0.922621 0.285979" type="box" size="0.023341 0.010584 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_009" pos="0 0.077062 -0.003334" quat="0 0 0.955167 0.296067" type="box" size="0.023341 0.010584 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_010" pos="-0.038531 0.066738 -0.003334" quat="-0.076628 -0.247216 0.922621 0.285979" type="box" size="0.023341 0.010584 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_011" pos="-0.066738 0.038531 -0.003334" quat="0.148034 0.477584 -0.827199 -0.256402" type="box" size="0.023341 0.010584 0.002437" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_012" pos="-0.088313 0 0.008175" quat="0.367903 0.603861 -0.603861 -0.367903" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_013" pos="-0.076482 -0.044157 0.008175" quat="0.450587 0.739575 -0.426994 -0.260147" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_014" pos="-0.044157 -0.076482 0.008175" quat="0.502564 0.824889 -0.221028 -0.134662" type="box" size="0.025131 0.007219 0.002437" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_015" pos="0 -0.088313 0.008175" quat="0.520293 0.853988 0 0" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_016" pos="0.044157 -0.076482 0.008175" quat="0.502564 0.824889 0.221028 0.134662" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_017" pos="0.076482 -0.044157 0.008175" quat="0.450587 0.739575 0.426994 0.260147" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_018" pos="0.088313 0 0.008175" quat="0.367903 0.60386 0.603861 0.367903" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_019" pos="0.076482 0.044157 0.008175" quat="0.260146 0.426994 0.739575 0.450587" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_020" pos="0.044157 0.076482 0.008175" quat="0.134662 0.221028 0.824889 0.502564" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_021" pos="0 0.088313 0.008175" quat="0 0 -0.853988 -0.520293" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_022" pos="-0.044157 0.076482 0.008175" quat="0.134662 0.221029 -0.824889 -0.502564" type="box" size="0.025131 0.007219 0.002437" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_023" pos="-0.076482 0.044157 0.008175" quat="0.260146 0.426994 -0.739575 -0.450587" type="box" size="0.025131 0.007219 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_024" pos="-0.093449 0 0.01675" quat="0.5 -0.5 0.5 0.5" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_025" pos="-0.08093 -0.046725 0.01675" quat="0.353553 -0.612373 0.353553 0.612372" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_026" pos="-0.046725 -0.080929 0.01675" quat="0.183013 -0.683013 0.183013 0.683013" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_027" pos="0 -0.093449 0.01675" quat="0 0.707107 0 -0.707107" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_028" pos="0.046725 -0.08093 0.01675" quat="0.183013 0.683013 0.183013 -0.683013" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_029" pos="0.080929 -0.046725 0.01675" quat="0.353553 0.612372 0.353553 -0.612372" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_030" pos="0.093449 0 0.01675" quat="0.5 0.5 0.5 -0.5" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_031" pos="0.08093 0.046724 0.01675" quat="0.612373 0.353553 0.612373 -0.353553" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_032" pos="0.046725 0.08093 0.01675" quat="0.683013 0.183013 0.683013 -0.183013" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_033" pos="0 0.093449 0.01675" quat="0.707107 0 0.707107 0" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_034" pos="-0.046724 0.08093 0.01675" quat="0.683013 -0.183013 0.683013 0.183013" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_035" pos="-0.080929 0.046725 0.01675" quat="0.612372 -0.353554 0.612372 0.353554" type="cylinder" size="0.003918 0.026089" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="C_wooden_fruit_plate_036" pos="0 0 -0.008892" quat="1 0 0 0" type="cylinder" size="0.07411 0.002438" group="3" contype="1" conaffinity="1" friction="1.5 0.005 0.0001" density="1000"/>
+      <geom name="V_wooden_fruit_plate" pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="V_wooden_fruit_plate" material="MI_wooden_fruit_plate" group="2" contype="0" conaffinity="0" density="0"/>
+    </body>
+  </worldbody>
+</mujoco>

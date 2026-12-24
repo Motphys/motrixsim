@@ -18,22 +18,22 @@ ImageWidget allows you to display custom images within the rendering window, whi
 
 ## Creating Images
 
-Before using ImageWidget, you need to create an Image object. Use the `render.create_image()` method to create an image from a numpy array:
+Before using ImageWidget, you need to create a `Texture` object. Use `render.create_texture()` to create a texture from a numpy array; `render.create_image()` is its deprecated alias and behaves the same:
 
 ```python
 import numpy as np
 
 render.launch(model)
 
-# Create a random RGB image
+# Create a random RGB texture
 pixels = np.random.randint(0, 256, (240, 320, 3), dtype=np.uint8)
-image = render.create_image(pixels)
+texture = render.create_texture(pixels)
 ```
 
 **Parameter Description**:
 
 -   **pixels**: numpy array with shape `(height, width, 3)` and dtype `uint8`
--   **Return Value**: Returns an `Image` object
+-   **Return Value**: Returns a `Texture` object, owned by the creating `RenderApp`
 
 **Image Format Requirements**:
 
@@ -45,13 +45,35 @@ image = render.create_image(pixels)
 The image shape is (height, width, 3), not (width, height, 3). The first dimension is height (number of rows), and the second dimension is width (number of columns).
 ```
 
+```{note}
+`render.create_image()` is the deprecated alias of `render.create_texture()`, so old code keeps working. A camera capture returns a `render.Image`, which is **not** a texture: upload it with `image.to_texture(render)` before passing it to `set_image()` or `create_image_widget()`. The legacy API stays covered by `examples/experimental/legacy_image_api.py`.
+```
+
+```{note}
+**The signatures stay strongly typed**: the `texture=` parameter (including the first positional
+argument) accepts a `Texture` only. Passing a captured `Image` there raises
+`TypeError: argument 'texture': 'Image' object cannot be converted to 'Texture'`.
+
+`ui.Image.set_image`, `ImageWidget.update` and `create_image_widget` each keep a deprecated
+`image=` keyword that accepts both `Texture` and `Image`: a `Texture` is used as-is, an `Image` is
+converted with `Image.to_texture(app)`, and all four legacy entries (including the
+`ui.Image(image=)` constructor) report a `DeprecationWarning`. That keyword is the only
+compatibility path - converting explicitly with `image.to_texture(app)` and then using `texture=`
+stays the recommended form.
+
+At the attribute level, `ImageWidget.image` survives as a deprecated read-only alias (it warns and
+returns the same object as `texture`), while `Image.pixels` is now read-only - `create_texture()` /
+`create_image()` return a `Texture` whose `pixels` stays writable, so only an `Image` produced by a
+camera capture or by `Texture.download()` cannot be written to.
+```
+
 ## Creating ImageWidget
 
 Use the `render.widgets.create_image_widget()` method to create an image widget:
 
 ```python
 widget = render.widgets.create_image_widget(
-    image=image,
+    texture=texture,
     target_camera=model.cameras.system_camera,
     layout=Layout(left=10, top=10, width=320, height=240)
 )
@@ -59,7 +81,7 @@ widget = render.widgets.create_image_widget(
 
 **Parameter Description**:
 
--   **image**: Image object (required)
+-   **texture**: `Texture` object (required, or pass it positionally); it may only be omitted when the deprecated `image=` is used instead - pass one of them, not both
 -   **target_camera**: Keyword-only model camera on whose output the widget is composed; omitted or `None` selects the system camera.
 -   **layout**: Layout configuration (optional, defaults to the top-left corner with automatic width and height).
 
@@ -92,32 +114,32 @@ After creating an ImageWidget, you can dynamically update its displayed content 
 
 ImageWidget provides two methods to update image content:
 
-#### Method 1: Directly Update Image's pixels Property (Recommended)
+#### Method 1: Directly Update the Texture's pixels Property (Recommended)
 
-This is the most efficient method as it reuses the existing Image object:
+This is the most efficient method as it reuses the existing Texture object:
 
 ```python
 # Create new pixel data
 new_pixels = np.random.randint(0, 256, (240, 320, 3), dtype=np.uint8)
 
-# Directly update image content
-image.pixels = new_pixels
+# Directly update the texture content
+texture.pixels = new_pixels
 ```
 
-#### Method 2: Create New Image and Update Widget
+#### Method 2: Create a New Texture and Update the Widget
 
-If you need to completely replace the image object:
+If you need to completely replace the texture object:
 
 ```python
-# Create new image
-new_image = render.create_image(new_pixels)
+# Create a new texture
+new_texture = render.create_texture(new_pixels)
 
-# Update widget to use new image
-widget.update(image=new_image)
+# Update the widget to use the new texture
+widget.update(texture=new_texture)
 ```
 
 ```{note}
-Method 1 (directly updating pixels) is more efficient as it avoids creating new Image objects. For scenarios that require frequent image content updates (such as real-time sensor data display), it is recommended to use Method 1.
+Method 1 (directly updating pixels) is more efficient as it avoids creating new Texture objects. For scenarios that require frequent image content updates (such as real-time sensor data display), it is recommended to use Method 1.
 ```
 
 ### Updating Layout
@@ -134,7 +156,7 @@ You can update both image and layout simultaneously:
 
 ```python
 widget.update(
-    image=new_image,
+    texture=new_texture,
     layout=Layout(left=50, top=50, width=320, height=240)
 )
 ```
@@ -211,8 +233,8 @@ The following is a complete ImageWidget interaction example showing how to dynam
 
 1. **Image Update Frequency**:
 
-    - For real-time sensor data, recommend using `image.pixels = new_pixels` method
-    - Avoid creating new Image objects in high-frequency loops
+    - For real-time sensor data, recommend using `texture.pixels = new_pixels` method
+    - Avoid creating new Texture objects in high-frequency loops
     - Set reasonable update frequency to avoid exceeding rendering frame rate
 
 2. **Image Size Optimization**:
@@ -222,7 +244,7 @@ The following is a complete ImageWidget interaction example showing how to dynam
     - Consider using image pyramids or multi-resolution display
 
 3. **Memory Management**:
-    - Reuse Image objects instead of frequently creating new ones
+    - Reuse Texture objects instead of frequently creating new ones
     - Promptly remove widgets that are no longer needed
     - Pay attention to numpy array memory management to avoid memory leaks
 
@@ -230,16 +252,18 @@ The following is a complete ImageWidget interaction example showing how to dynam
 
 -   [`Layout`]
 -   [`ImageWidget`]
+-   [`Texture`]
 -   [`Image`]
 -   [`RenderWidgets.create_image_widget()`]
--   [`RenderApp.create_image()`]
+-   [`RenderApp.create_texture()`]
 -   [`ImageWidget.update()`]
 -   [`ImageWidget.remove()`]
 
 [`Layout`]: motrixsim.render.Layout
 [`ImageWidget`]: motrixsim.render.widgets.ImageWidget
+[`Texture`]: motrixsim.render.Texture
 [`Image`]: motrixsim.render.Image
 [`RenderWidgets.create_image_widget()`]: motrixsim.render.RenderWidgets.create_image_widget
-[`RenderApp.create_image()`]: motrixsim.render.RenderApp.create_image
+[`RenderApp.create_texture()`]: motrixsim.render.RenderApp.create_texture
 [`ImageWidget.update()`]: motrixsim.render.widgets.ImageWidget.update
 [`ImageWidget.remove()`]: motrixsim.render.widgets.ImageWidget.remove

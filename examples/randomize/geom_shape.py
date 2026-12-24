@@ -39,10 +39,6 @@ everything updates collision and rendering together on the next
 Keyboard controls:
 - Press ``R`` to re-randomize the tool archetype of every instance.
 
-Headless capture:
-- ``python geom_shape.py --headless --output tool_variants.png`` steps, syncs, and
-  saves one system-camera screenshot of the batch instead of opening a window.
-
 Mouse controls:
 - Press and hold left button then drag to rotate the camera/view.
 - Press and hold right button then drag to pan/translate the view.
@@ -137,7 +133,7 @@ def random_rgba(saturation: float = 0.65, value: float = 0.9) -> str:
     return f"{channel():.2f} {channel():.2f} {channel():.2f} 1"
 
 
-def build_model(meshes: dict[str, Path], system_camera_resolution: tuple[int, int] | None = None):
+def build_model(meshes: dict[str, Path]):
     assets = "\n".join(f'<mesh name="{name}" file="{path}"/>' for name, path in meshes.items())
     handle_rgba = random_rgba()
     head_rgba = random_rgba()
@@ -177,9 +173,6 @@ def build_model(meshes: dict[str, Path], system_camera_resolution: tuple[int, in
     }
     handle.mesh_variant_set = "grips"
     head.mesh_variant_set = "heads"
-    if system_camera_resolution is not None:
-        world.system_camera.render_target = msd.RenderTarget.Image
-        world.system_camera.resolution = list(system_camera_resolution)
     return world.build()
 
 
@@ -216,7 +209,7 @@ def randomize_head(head, data) -> None:
     headless = archetype == "headless"
     head.set_active_override(data, ~headless)
 
-    shape_ids = np.empty(BATCH, dtype=np.int64)
+    shape_ids = np.full(BATCH, int(Shape.Sphere), dtype=np.int64)
     variant = np.full(BATCH, -1, dtype=np.int64)
     sizes = np.zeros((BATCH, 3), dtype=REAL_DTYPE)
     pos = np.zeros((BATCH, 3), dtype=REAL_DTYPE)
@@ -293,17 +286,11 @@ def print_summary(handle, head, model, data) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Tool assembly randomization example")
-    parser.add_argument("--headless", action="store_true", help="Capture one screenshot instead of opening a window")
-    parser.add_argument("--output", default="shot/tool_variants.png", help="Headless screenshot output path")
+    parser = argparse.ArgumentParser(description="Interactive tool assembly randomization example")
     parser.add_argument("--seed", type=int, default=None, help="Random seed for reproducible variants")
     args = parser.parse_args()
     if args.seed is not None:
         np.random.seed(args.seed)
-
-    if args.headless:
-        capture_headless(args.output)
-        return
 
     with tempfile.TemporaryDirectory() as directory, RenderApp() as render:
         meshes = write_meshes(Path(directory))
@@ -325,37 +312,6 @@ def main():
                 print_summary(handle, head, model, data)
             model.step(data)
             render.sync(data)
-
-
-def capture_headless(output: str, warmup_frames: int = 120, width: int = 1280, height: int = 960) -> None:
-    """Run the randomized tool batch headlessly and save one screenshot."""
-    with tempfile.TemporaryDirectory() as directory, RenderApp(headless=True) as render:
-        meshes = write_meshes(Path(directory))
-        model = build_model(meshes, system_camera_resolution=(width, height))
-        handle = model.get_geom("handle")
-        head = model.get_geom("head")
-
-        render_offset = [[-i * 3.0, j * 3.0, 0] for i in range(4) for j in range(4)]
-        render.launch(model, batch=BATCH, render_offset=render_offset)
-        render.system_camera.set_view(lookat=[-4.5, 4.5, 0.8], distance=16.0, elevation=-35, azimuth=90)
-        data = SceneData(model, batch=(BATCH,))
-
-        randomize_tool(handle, head, data)
-        print_summary(handle, head, model, data)
-
-        for _ in range(warmup_frames):
-            model.step(data)
-            render.sync(data, wait=True)
-
-        task = render.system_camera.capture()
-        render.sync(data, wait=True)
-        image = task.take_image()
-        if image is None:
-            raise RuntimeError("system camera capture did not return an image")
-        path = Path(output)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        image.save_to_disk(str(path))
-        print(f"Captured {BATCH} tool instances to {path}")
 
 
 if __name__ == "__main__":

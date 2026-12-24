@@ -1,0 +1,53 @@
+<motrix model="3D bloom carousel">
+  <option gravity="0 0 0"/>
+  <statistic center="0 0 0.21" extent="0.64"/>
+  <visual>
+    <global azimuth="15" elevation="-32" fovy="42"/>
+    <map znear="0.002" zfar="50"/>
+    <headlight diffuse="0.2 0.24 0.32" ambient="0.1 0.12 0.18"/>
+    <tonemapping method="aces"/>
+    <bloom threshold="1" thresholdsoftness="0.2" intensity="0.35"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.04 0.05 0.08" rgb2="0.01 0.01 0.02" width="32" height="128"/>
+    <material name="amber" rgba="1 0.28 0.03 1" emission="1 0.16 0.008 1" emissionintensity="10"/>
+    <material name="blue" rgba="0.1 0.32 1 1" emission="0.018 0.13 1 1" emissionintensity="12"/>
+    <material name="teal" rgba="0.02 1 0.72 1" emission="0.005 0.8 0.52 1" emissionintensity="8"/>
+    <material name="floor" rgba="0.1 0.13 0.2 1" roughness="0.36"/>
+    <material name="graphite" rgba="0.18 0.22 0.31 1" metallic="0.45" roughness="0.3"/>
+    <material name="silver" rgba="0.55 0.63 0.77 1" metallic="0.7" roughness="0.24"/>
+    <material name="trim" emission="0.15 0.48 1 1" emissionintensity="1.2"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 0.1" material="floor"/>
+    <light name="key" type="directional" dir="0.5 -0.6 -1" diffuse="0.68 0.8 1" intensity="4600" castshadow="true"/>
+    <geom name="base" type="cylinder" pos="0 0 0.05" size="0.92 0.05" material="graphite"/>
+    <geom type="cylinder" pos="0 0 0.108" size="0.92 0.008" material="trim"/>
+    <geom type="cylinder" pos="0 0 0.136" size="0.91 0.02" material="silver"/>
+    <geom name="hub" type="cylinder" pos="0 0 0.21" size="0.41 0.054" material="graphite"/>
+
+    <body name="carousel" pos="0 0 0.31">
+      <joint name="spin" type="hinge" axis="0 0 1"/>
+      <geom name="ring" type="cylinder" size="0.84 0.04" material="graphite"/>
+      <geom type="cylinder" pos="0 0 0.045" size="0.8 0.005" material="silver"/>
+      <geom type="cylinder" pos="0 0 0.055" size="0.78 0.005" material="graphite"/>
+      <replicate count="36" euler="0 0 10">
+        <geom type="box" pos="0.765 0 0.062" size="0.012 0.004 0.002" material="trim"/>
+      </replicate>
+      <replicate count="3" euler="0 0 120">
+        <geom type="cylinder" pos="0.55 0 0.08" size="0.19 0.02" material="silver"/>
+        <geom type="cylinder" pos="0.55 0 0.11" size="0.16 0.01" material="graphite"/>
+      </replicate>
+      <geom type="sphere" pos="0.55 0 0.27" size="0.15" material="amber"/>
+      <geom type="sphere" pos="-0.275 0.4763 0.27" size="0.15" material="blue"/>
+      <geom type="sphere" pos="-0.275 -0.4763 0.27" size="0.15" material="teal"/>
+      <!-- Moving lights tint the deck; bloom itself comes from the emissive spheres. -->
+      <light type="point" pos="0.55 0 0.27" diffuse="1 0.27 0.04" intensity="150" castshadow="false"/>
+      <light type="point" pos="-0.275 0.4763 0.27" diffuse="0.07 0.28 1" intensity="150" castshadow="false"/>
+      <light type="point" pos="-0.275 -0.4763 0.27" diffuse="0.02 1 0.68" intensity="150" castshadow="false"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="spin-drive" joint="spin" kv="300"/>
+  </actuator>
+</motrix>

@@ -1,0 +1,67 @@
+<motrix model="Free thread contact">
+  <compiler angle="radian" />
+  <option gravity="0 0 -9.81" timestep="0.001" />
+  <statistic center="0 0 0.045" extent="0.22" />
+  <asset>
+    <mesh name="cnc_base" file="cnc_base.obj" />
+    <mesh name="a_washer" file="a_washer.obj" />
+    <mesh name="a_bolt" file="a_bolt.obj" />
+    <mesh name="a_acrylic_block" file="a_acrylic_block.obj" />
+    <mesh name="b_fine_leadscrew" file="b_fine_leadscrew.obj" />
+    <mesh name="b_steel_nut" file="b_steel_nut.obj" />
+    <mesh name="b_coarse_leadscrew" file="b_coarse_leadscrew.obj" />
+    <mesh name="b_brass_nut" file="b_brass_nut.obj" />
+    <material name="stainless" rgba="0.67 0.72 0.77 1" metallic="0.88" roughness="0.26" />
+    <material name="tool_steel" rgba="0.29 0.38 0.47 1" metallic="0.82" roughness="0.32" />
+    <material name="machined_brass" rgba="0.78 0.47 0.17 1" metallic="0.87" roughness="0.27" />
+    <material name="black_anodized" rgba="0.105 0.14 0.19 1" metallic="0.67" roughness="0.34" />
+    <material name="optical_acrylic" rgba="0.53 0.8 0.9 0.60" roughness="0.14" ior="1.49" transmission="0.8" alpha_mode="blend" castshadow="false" />
+  </asset>
+  <worldbody>
+    <geom name="cnc_base" type="mesh" mesh="cnc_base" material="black_anodized" contype="0" conaffinity="0" />
+    <camera name="assembly_overview" pos="0.022 -0.29 0.188" xyaxes="0.997134834219 0.0756447115614 -0 -0.0329998738418 0.434998337006 0.899826347207" fovy="34" />
+    <camera name="a_bolt_detail" pos="-0.073 -0.117 0.091" xyaxes="0.99398603161 0.109506935686 -0 -0.0473987502687 0.430234810131 0.901471778052" fovy="35" />
+    <camera name="b_release_detail" pos="0.066 -0.168 0.126" xyaxes="0.998233151735 0.0594186399842 -0 -0.0239164147797 0.4017957683 0.915416935435" fovy="39" />
+    <light name="key" type="directional" dir="0.42 0.56 -0.71" diffuse="1.0 0.95 0.9" castshadow="true" />
+    <light name="fill" type="directional" dir="-0.72 0.41 -0.56" diffuse="0.48 0.62 0.82" castshadow="false" />
+    <light name="rim" type="directional" dir="-0.22 -0.73 -0.65" diffuse="0.72 0.78 0.92" castshadow="false" />
+    <body name="a_bolt" pos="-0.086 0 0.0483">
+      <freejoint name="a_bolt_free" />
+      <inertial pos="-2.17683745056e-08 1.59591544349e-07 -0.0034219284068" mass="0.231894089723" fullinertia="6.88340909334e-05 6.88371129834e-05 2.8284383854e-05 -4.26120085147e-10 -1.64745126803e-08 -1.47186939781e-09" />
+      <geom name="a_bolt" type="sdf" mesh="a_bolt" material="stainless" contype="2" conaffinity="2" friction="0.0266 0 0" />
+      <geom name="a_head_bearing" type="cylinder" pos="0 0 0.0007" size="0.0154 0.0007" contype="1" conaffinity="0" condim="1" margin="0.000018" solref="0.006 1" solimp="0.98 0.995 0.00005 0.5 2" rgba="0 0 0 0" group="3" />
+    </body>
+    <body name="a_acrylic_block" pos="-0.086 0 0">
+      <geom name="a_acrylic_block" type="sdf" mesh="a_acrylic_block" material="optical_acrylic" contype="2" conaffinity="2" friction="0.0266 0 0" />
+    </body>
+    <body name="b_fine_leadscrew" pos="0.02 0 0">
+      <geom name="b_fine_leadscrew" type="sdf" mesh="b_fine_leadscrew" material="stainless" contype="4" conaffinity="4" friction="0.01325 0 0" solref="0.015 1" />
+    </body>
+    <body name="b_steel_nut" pos="0.02 0 0.07235">
+      <freejoint name="b_steel_nut_free" />
+      <inertial pos="-1.72520071523e-06 3.66622735694e-06 0.00799999865534" mass="0.0638696419504" fullinertia="7.05390404287e-06 7.05378335379e-06 1.153304984e-05 7.42598360299e-11 1.31556904626e-09 6.1919071665e-10" />
+      <geom name="b_steel_nut" type="sdf" mesh="b_steel_nut" material="tool_steel" contype="4" conaffinity="4" friction="0.01325 0 0" solref="0.015 1" />
+    </body>
+    <body name="b_coarse_leadscrew" pos="0.091 0 0">
+      <geom name="b_coarse_leadscrew" type="sdf" mesh="b_coarse_leadscrew" material="stainless" contype="8" conaffinity="8" friction="0.1183 0 0" />
+    </body>
+    <body name="b_brass_nut" pos="0.091 0 0.0727">
+      <freejoint name="b_brass_nut_free" />
+      <inertial pos="3.08106893941e-19 0 0.00899999719653" mass="0.106493876887" fullinertia="1.45989654052e-05 1.45989653998e-05 2.37578368411e-05 -0 1.48823486556e-22 -2.34367840223e-22" />
+      <geom name="b_brass_nut" type="sdf" mesh="b_brass_nut" material="machined_brass" contype="8" conaffinity="8" friction="0.1183 0 0" />
+    </body>
+    <body name="a_washer" pos="-0.086 0 0.039" gravcomp="1">
+      <joint name="a_washer_slide" type="slide" axis="0 0 1" limited="true" range="-0.00115 0.0008" stiffness="14000" damping="28" springref="0" />
+      <inertial pos="0 0 -0.00225" mass="0.0350414532067" fullinertia="5.70137361669e-06 5.70137361669e-06 1.12867773235e-05 -1.56019437294e-23 -0 -0" />
+      <geom name="a_washer" type="mesh" mesh="a_washer" material="stainless" contype="0" conaffinity="0" />
+      <geom name="a_washer_pad_1" type="sphere" pos="0.0141 0 -0.0007" size="0.0007" contype="0" conaffinity="1" condim="1" margin="0.000018" solref="0.006 1" solimp="0.98 0.995 0.00005 0.5 2" rgba="0 0 0 0" group="3" />
+      <geom name="a_washer_pad_2" type="sphere" pos="0 0.0141 -0.0007" size="0.0007" contype="0" conaffinity="1" condim="1" margin="0.000018" solref="0.006 1" solimp="0.98 0.995 0.00005 0.5 2" rgba="0 0 0 0" group="3" />
+      <geom name="a_washer_pad_3" type="sphere" pos="-0.0141 0 -0.0007" size="0.0007" contype="0" conaffinity="1" condim="1" margin="0.000018" solref="0.006 1" solimp="0.98 0.995 0.00005 0.5 2" rgba="0 0 0 0" group="3" />
+      <geom name="a_washer_pad_4" type="sphere" pos="0 -0.0141 -0.0007" size="0.0007" contype="0" conaffinity="1" condim="1" margin="0.000018" solref="0.006 1" solimp="0.98 0.995 0.00005 0.5 2" rgba="0 0 0 0" group="3" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="upper_spin_down" qpos="-0.086 0 0.0483 1 0 0 0 0.02 0 0.07235 1 0 0 0 0.091 0 0.0727 1 0 0 0 0" qvel="0 0 0 0 0 0 0 0 0 0 0 -4 0 0 0 0 0 -4 0" />
+    <key name="lower_spin_up" qpos="-0.086 0 0.0483 1 0 0 0 0.02 0 0.02435 1 0 0 0 0.091 0 0.0247 1 0 0 0 0" qvel="0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 0 0 4 0" />
+  </keyframe>
+</motrix>

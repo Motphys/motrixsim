@@ -8,7 +8,7 @@ In the previous chapter, we learned that [`SceneModel`](scene_model.md) is used 
 
 `SceneData` is the **dynamic data container** in the MotrixSim simulation system, storing all variables that change during runtime. These data include not only joint positions and velocities, but also the spatial positions and orientations of objects, sensor values, and more.
 
-State updates in `SceneData` require calling kinematic functions to update the system state.
+To read joint and link state together on the CPU, see {ref}`Simulation Stepping and Observation Timing <step-observation-timing>`.
 
 ## Creating Data
 
@@ -36,8 +36,8 @@ For more details, see the [`Parallel Simulation`](./parallel.md) section.
 `SceneData` provides direct access to system state arrays:
 
 ```python
-pos = data.dof_pos_array
-vel = data.dof_vel_array
+pos = data.dof_pos
+vel = data.dof_vel
 ```
 
 For detailed `SceneData` attributes, see: [**API Quick Reference - SceneData**](../../api_reference/api_quick_reference.md#scenedata-state-data)
@@ -54,6 +54,8 @@ Combined with the Named Access of `SceneModel`, you can access or set specific s
 ```
 
 For the complete example, see [`examples/physics/body.py`](../../../../examples/physics/body.py).
+
+To collect fixed observations or update multiple targets each step, see [Batch Reading and Writing Simulation Data](../performance/batch_io.md) for reusable compiled read/write plans.
 
 ## API Reference
 

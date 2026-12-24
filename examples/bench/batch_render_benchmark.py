@@ -18,11 +18,11 @@
 Purpose: give renderer-side changes a repeatable, A/B-able end-to-end benchmark. Run the same file
 on two checkouts (baseline / change) and compare ``wall_ms``.
 
-Usage, from ``motrixsim-python/motrixsim-docs`` (a relative scene path resolves against the current
-working directory, so keep running from there)::
+Usage, from the repository root (a relative scene path resolves against the current working
+directory, so keep running from there)::
 
-    uv run python examples/experimental/render_benchmark.py
-    uv run python examples/experimental/render_benchmark.py --scene <path/to/scene.xml>
+    uv run python examples/bench/batch_render_benchmark.py
+    uv run python examples/bench/batch_render_benchmark.py --scene <path/to/scene.xml>
 
 ``--scene`` defaults to :data:`DEFAULT_SCENE_PATH`. All other parameters live in
 :class:`BenchConfig`; edit that dataclass instead of adding environment variables or more flags.
@@ -39,20 +39,18 @@ Binding-level differences from the Rust source (the logic is the same):
 
 - The worlds share one batched ``SceneData(model, batch=(worlds,))`` because the binding takes a
   single data object per sync rather than a list of per-world datas.
-- The Rust example runs under ``RenderOptions::BATCH_VIEWER`` (batch view + export buffer), so its
-  probe can fall back to reading the export buffer. The Python ``RenderApp`` constructor hardcodes
-  ``RenderOptions::VIEWER`` instead (``BATCH_VIEWER``'s export-buffer init handshake deadlocks with
-  the on-demand headless runner), which makes ``is_batch_view()`` / ``buffer_exportable()`` both
-  false and ``capture_buffer()`` raise. The export-buffer fallback is therefore unreachable here and
-  only the image-capture path exists.
+- The Python SDK creates ``RenderApp`` with the batch-view preset (batch view + export buffer) by
+  default, and it exposes neither a preset switch nor a way to query the active preset. The probes
+  therefore report what they actually observe: ``capture()`` covers the CPU image path and
+  ``capture_buffer()`` covers the export buffer. The export buffer only exists for a batch launch
+  (``worlds > 1``); on a single-world launch ``capture_buffer()`` fails when the task is taken.
 
-Note:
-    Callers must be aware that this file cannot select the render options: they are fixed to
-    ``RenderOptions::VIEWER`` by the binding. Any caller who ports, extends, or benchmarks this file
-    against the Rust numbers must make sure the render options actually in effect are
-    ``RenderOptions::BATCH_VIEWER``. With ``VIEWER`` the batch-view sync and capture behaviour is
-    not exercised at all, so the reported ``wall_ms`` is not comparable with
-    ``motrix-render/examples/primitive_test``.
+Comparability note:
+    ``wall_ms`` is meant for same-environment, longitudinal comparison (baseline versus change on
+    the same checkout and machine). Binding-level differences from the Rust example (one batched
+    ``SceneData`` per sync instead of a list of per-world datas, one process instead of a render
+    service loop) mean these numbers are not a drop-in replacement for ``motrix-render``'s output:
+    do not compare them across languages unless both are measured in the same environment.
 """
 
 import argparse
@@ -66,7 +64,7 @@ import numpy as np
 
 import motrixsim as mx
 from motrixsim import SceneData
-from motrixsim.render import RenderApp, RenderSettings
+from motrixsim.render import CaptureTask, Image, RenderApp, RenderSettings
 
 # Camera index used for the probe; matches `CaptureTarget::DEFAULT_SCENE` with camera index 0.
 CAMERA_INDEX = 0
@@ -81,14 +79,6 @@ DEFAULT_SCENE_PATH = Path("examples/assets/franka_emika_panda/scene.xml")
 
 INFO = """<camera name="front_cam" pos="1.5 0.0 1.1" xyaxes="0.000 1.000 -0.000 -0.513 0.000 0.858"
 resolution = "32 32"/>"""
-
-# Printed on every run: the binding cannot request `RenderOptions::BATCH_VIEWER`, so a wrong
-# environment would otherwise produce plausible-looking but incomparable numbers in silence.
-BATCH_VIEWER_WARNING = (
-    "[WARNING]: The Python binding fixes RenderApp to RenderOptions::VIEWER. The numbers below are "
-    "only valid if the environment actually runs RenderOptions::BATCH_VIEWER - otherwise the "
-    "reported data is invalid."
-)
 
 
 class BenchmarkConfigError(RuntimeError):
@@ -110,6 +100,8 @@ def configure_capture_target(world: mx.msd.World, scene: Path, index: int, size:
     # ``capture_size`` is validated by BenchConfig.__post_init__, so nothing here is expected to
     # fail: a raise means a real bug and should keep its own traceback rather than be reported as a
     # missing camera.
+    # Binding the scene camera to an image target keeps the probe captures independent of the
+    # render target the scene itself happens to use.
     world.hierarchy.cameras[index].render_target = mx.msd.RenderTarget.Image
     world.hierarchy.cameras[index].resolution = list(size)
 
@@ -203,40 +195,74 @@ def median(sorted_values: list[float]) -> float:
     return percentile(sorted_values, 0.5)
 
 
-def probe_lit_pixels(renderer: RenderApp, data: SceneData) -> tuple[int, str] | None:
-    """Capture once and count the pixels whose RGB is not all zero.
+def wait_for_capture(renderer: RenderApp, data: SceneData, task: CaptureTask) -> Image | None:
+    """Drive syncs until the capture task is done, bounded by :data:`CAPTURE_ATTEMPTS`.
 
-    Answers one question only - did this render draw anything? 0 means all black, which makes the
-    timing run meaningless.
-
-    Note:
-        The Rust probe can also report the export buffer size via `CaptureResult::CameraTarget`,
-        which only `RenderOptions::BATCH_VIEWER` produces. This port has the image path only,
-        because the Python `RenderApp` fixes the render options to `RenderOptions::VIEWER` and
-        `capture_buffer()` raises in that mode. See the module docstring and the note at the launch
-        site in `run_benchmark`.
+    Returns the captured image, or ``None`` after printing why the probe failed. Failures are
+    reported rather than silently turning into a missing probe result.
     """
-    camera = renderer.get_camera(CAMERA_INDEX)
-    if camera is None:
-        return None
-    task = camera.capture()
-
-    # Captures are asynchronous: drive syncs until the result is ready.
     for _ in range(CAPTURE_ATTEMPTS):
         renderer.sync(data, wait=True)
         try:
             image = task.take_image()
         except RuntimeError as error:
-            print(f"capture failed: {error}")
+            print(f"[WARNING]: capture failed: {error}")
             return None
-        if image is None:
-            continue
-        pixels = image.pixels
-        # 3D (height, width, channels), or 4D (instances, height, width, channels) for an atlas.
-        lit = int(np.count_nonzero(np.any(pixels[..., :3] != 0, axis=-1)))
-        return lit, "capture: non-zero RGB pixels"
-
+        if image is not None:
+            return image
+    print(f"[WARNING]: capture task did not finish after {CAPTURE_ATTEMPTS} syncs (state={task.state!r})")
     return None
+
+
+def probe_lit_pixels(renderer: RenderApp, data: SceneData) -> tuple[int, str] | None:
+    """Capture one CPU image and count the pixels whose RGB is not all zero.
+
+    Answers one question only - did this render draw anything? 0 means all black, which makes the
+    timing run meaningless.
+
+    A batched scene-camera capture is delivered as one 3D ``(height, width, channels)`` array: the
+    per-instance images tiled into a ``ceil(sqrt(worlds))`` by ``ceil(sqrt(worlds))`` square atlas.
+    """
+    camera = renderer.get_camera(CAMERA_INDEX)
+    if camera is None:
+        print("[WARNING]: lit-pixel probe failed: scene camera is not available")
+        return None
+    image = wait_for_capture(renderer, data, camera.capture())
+    if image is None:
+        return None
+    pixels = image.pixels
+    if pixels.ndim != 3:
+        print(f"[WARNING]: unexpected capture pixel shape {pixels.shape}")
+        return None
+    lit = int(np.count_nonzero(np.any(pixels[..., :3] != 0, axis=-1)))
+    return lit, f"capture: non-zero RGB pixels in a {pixels.shape[0]}x{pixels.shape[1]} atlas"
+
+
+def probe_export_buffer(renderer: RenderApp, data: SceneData, worlds: int) -> str | None:
+    """Request an export-buffer capture and report the tensor metadata.
+
+    The Python SDK exposes no way to query the active render preset, so a successful
+    ``capture_buffer()`` is the runtime evidence that batch view + export buffer are active. The
+    export buffer exists only for batch launches (``worlds > 1``); a single-world launch has none.
+    """
+    if worlds <= 1:
+        print("[WARNING]: export-buffer probe skipped: a single-world launch has no export buffer")
+        return None
+    camera = renderer.get_camera(CAMERA_INDEX)
+    if camera is None:
+        print("[WARNING]: export-buffer probe failed: scene camera is not available")
+        return None
+    image = wait_for_capture(renderer, data, camera.capture_buffer())
+    if image is None:
+        return None
+    if image.is_cpu:
+        print("[WARNING]: export-buffer probe got CPU pixels; the buffer requires a GPU render path")
+        return None
+    tensor = image.to_tensor()
+    if tensor is None:
+        print("[WARNING]: export-buffer probe: image.to_tensor() returned None")
+        return None
+    return f"export buffer: shape={tensor.shape} dtype={tensor.dtype} device={tensor.device}"
 
 
 def run_benchmark(config: BenchConfig = BenchConfig()) -> BenchmarkResult:
@@ -275,20 +301,10 @@ def run_benchmark(config: BenchConfig = BenchConfig()) -> BenchmarkResult:
 
     data = SceneData(model, batch=(worlds,))
 
-    print(BATCH_VIEWER_WARNING, file=sys.stderr)
-
     with RenderApp(headless=True) as renderer:
-        # The Rust benchmark launches this model under `RenderOptions::BATCH_VIEWER`
-        # (batch_render = true, export_buffer = true). The Python binding hardcodes
-        # `RenderOptions::VIEWER` in `RenderApp::new` (BATCH_VIEWER's export-buffer init handshake
-        # deadlocks with the on-demand headless runner), so this call always measures the plain
-        # viewer path - there is no Python-side switch for it.
-        #
-        # NOTE(benchmark parity): callers porting or extending this benchmark, and anyone comparing
-        # its numbers with `motrix-render`'s output, must make sure the render options actually in
-        # effect are `RenderOptions::BATCH_VIEWER`. Under `VIEWER` the batch-view sync path is never
-        # exercised and `capture_buffer()` (the export-buffer readback the Rust probe can fall back
-        # to) is unavailable, so the timings are not comparable with the Rust example.
+        # The Python SDK launches RenderApp with the batch-view preset (batch view + export buffer)
+        # by default and offers no Python-side switch or query for the active preset. The probes
+        # below report what the running app actually provides instead of assuming a preset.
         renderer.launch(
             model,
             batch=worlds,
@@ -322,6 +338,20 @@ def run_benchmark(config: BenchConfig = BenchConfig()) -> BenchmarkResult:
             run_wall.append(wall_ms)
             pooled.extend(samples)
             print(f"run {run_index}: wall={wall_ms:.4f}ms/iter p50={p50:.4f}ms p95={percentile(samples, 0.95):.4f}ms")
+
+        # Probes run after the timed loops so they cannot affect the measurements.
+        if config.probe_lit:
+            lit_probe = probe_lit_pixels(renderer, data)
+            if lit_probe is None:
+                print("probe: lit-pixel check did not produce a result")
+            else:
+                lit, description = lit_probe
+                print(f"probe: {lit} non-zero RGB pixels ({description})")
+                if lit == 0:
+                    print("[WARNING]: probe found no lit pixels; the timing run has nothing on screen")
+
+            export_probe = probe_export_buffer(renderer, data, worlds)
+            print(f"probe: {export_probe}" if export_probe is not None else "probe: export buffer unavailable")
 
     run_p50.sort()
     run_wall.sort()

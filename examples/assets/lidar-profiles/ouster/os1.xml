@@ -1,4 +1,4 @@
-<mujoco model="ouster_os1_profiles">
+<motrix model="ouster_os1_profiles">
   <asset>
     <lidar name="ouster_os1_rev6_32ch_10hz_512res" cutoff="120" vscan="32"
       hrange="-180 180" vrange="-22.5 22.5"
@@ -46,4 +46,4 @@
       hrange="-180 180" vrange="-21.2 21.2"
       reportrate="20480" hzrange="20 20"/>
   </asset>
-</mujoco>
+</motrix>

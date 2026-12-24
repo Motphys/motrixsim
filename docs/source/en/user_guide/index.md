@@ -3,6 +3,7 @@
 If you are new to MotrixSim, start with [installation](getting_started/installation.md) and the [quick start](getting_started/hello_motrixsim.md). Then read about [models](main_function/scene_model.md) and [data](main_function/scene_data.md) to understand the basic components of a simulation.
 
 - **Modeling and Physics Simulation**: Load and build models, manage state, and configure physics parameters and control algorithms.
+- **Performance Optimization**: Reduce data-access overhead in simulation loops with batch reading and writing.
 - **Visualization and Interaction**: Inspect models, display simulation state, configure cameras, and capture images.
 - **Examples and Practice**: Set up the example environment and find complete programs and simulation cases.
 
@@ -41,14 +42,26 @@ overview/case_comparison
 
 main_function/scene_model
 main_function/scene_data
+main_function/step_timing
+main_function/external_force
 main_function/model_building
+main_function/deformable
 main_function/options
+overview/conveyor
 main_function/acd
 main_function/ik
 main_function/osc
+main_function/motion_planning
 main_function/parallel
 main_function/randomization
 getting_started/usd_reference
+```
+
+```{toctree}
+:caption: Performance Optimization
+:maxdepth: 1
+
+performance/batch_io
 ```
 
 ```{toctree}
@@ -59,7 +72,10 @@ main_function/managed_viewer
 main_function/render
 render/camera
 render/widgets
-render/advanced
+render/gi
+render/lighting_materials
+render/fog
+render/bloom
 render/3dgs
 render/headless_cpu
 ```

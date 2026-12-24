@@ -1,4 +1,4 @@
-<mujoco>
+<motrix>
   <compiler angle="radian" assetdir="assets" autolimits="true"/>
 
   <asset>
@@ -30,4 +30,4 @@
       <geom class="visual" mesh="CAR_003" pos="2.589956521987915 0.0 0.0" quat="1.6292068494294654e-07 0.0 0.0 -1.0" material="Material"/>
     </body>
   </worldbody>
-</mujoco>
+</motrix>

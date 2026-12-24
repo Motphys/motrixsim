@@ -354,7 +354,7 @@ def main():
     scene = msd.from_file(path)
 
     # Attach a follower camera and side wheel cameras to the car body
-    camera_mjcf = """<mujoco model="camera">
+    camera_mjcf = """<motrix model="camera">
   <worldbody>
     <camera name="follower" pos="8 0 4"
       xyaxes="0 -1 0 0 0 1" mode="targetbody" target="car_CAR_CHA"
@@ -364,7 +364,7 @@ def main():
     <camera name="rear_wheel_side" pos="2.7 -1.5 0.3"
       xyaxes="1 0 0 0 0 1" fovy="60" />
   </worldbody>
-</mujoco>"""
+</motrix>"""
     camera_msd = msd.from_str(camera_mjcf)
     scene.attach(camera_msd, "car_CAR_CHA")
 

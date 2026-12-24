@@ -29,8 +29,8 @@ DYNAMIC_SELECTION_ITEMS = ["Option A", "Option B", "Option C", "Option D"]
 
 
 class UiGalleryController:
-    def __init__(self, move_slider):
-        self._move_slider = move_slider
+    def __init__(self, toggle_pose):
+        self._toggle_pose = toggle_pose
         self.render = None
         self.gallery_view = None
         self.lookup_frame = None
@@ -45,7 +45,7 @@ class UiGalleryController:
         self.geometry_groups = list(GEOMETRY_GROUPS)
         self.verbose = True
         self.button_state = None
-        self.move_slider_query_state = None
+        self.toggle_pose_query_state = None
         self.checkbox_state = None
         self.text_input_state = None
         self.select_state = None
@@ -66,9 +66,9 @@ class UiGalleryController:
     def demo_button_clicked(self):
         self._log("Button clicked")
 
-    def move_slider_from_callback(self):
-        self._move_slider()
-        self._log("moved slider from callback")
+    def toggle_pose_from_callback(self):
+        self._toggle_pose()
+        self._log("toggled Spot pose from callback")
 
     def set_demo_checkbox(self, value: bool):
         self._log(f"checkbox value: {value}")
@@ -83,9 +83,9 @@ class UiGalleryController:
         self._log(f"combo value: {value}")
 
     def poll_demo_controls(self):
-        if self.move_slider_query_state is not None and self.move_slider_query_state.is_clicked():
-            self._move_slider()
-            self._log("moved slider from query after sync")
+        if self.toggle_pose_query_state is not None and self.toggle_pose_query_state.is_clicked():
+            self._toggle_pose()
+            self._log("toggled Spot pose from query after sync")
         if self.button_state is not None and self.button_state.is_clicked():
             self._log("query: button clicked")
         if self.checkbox_state is not None and self.checkbox_state.is_changed():
@@ -529,7 +529,7 @@ def build_python_views(controller):
                         demo_frame = ui.Frame(build_fn=controller.build_demo_frame)
 
                     with ui.Section("ui.Image"):
-                        show_code("preview = ui.Image(width=320); preview.set_image(image)")
+                        show_code("preview = ui.Image(width=320); preview.set_image(texture)")
                         ui.Text("See the live animated result in the UI Image Gallery View.")
 
     with ui.View(title="Viewer Lifecycle") as lifecycle:
@@ -562,29 +562,27 @@ def build_python_views(controller):
 def build_simulation_control_view(controller):
     with ui.View(title="Simulation Control") as simulation_control:
         with ui.Column():
-            ui.Text("Drive the scene slider through callback or frame-aligned query input.")
+            ui.Text("Switch Spot between standing and crouching with either button.")
             show_code(
-                "force = 10\n"
-                "def move_slider():\n"
-                "    nonlocal force\n"
-                "    actuator.set_ctrl(data, force)\n"
-                "    force = -force"
+                "crouching = False\n"
+                "def toggle_pose():\n"
+                "    nonlocal crouching\n"
+                "    crouching = not crouching\n"
+                "    data.actuator_ctrls = crouch if crouching else stand"
             )
             with ui.Section("Callback"):
-                show_code('ui.Button("Move slider", on_click=move_slider)')
+                show_code('ui.Button("Toggle pose", on_click=toggle_pose)')
                 ui.Button(
-                    "Move slider (callback)",
-                    on_click=controller.move_slider_from_callback,
+                    "Toggle pose (callback)",
+                    on_click=controller.toggle_pose_from_callback,
                 )
             with ui.Section("Query after sync"):
                 show_code(
-                    'move_button = ui.Button("Move slider")\n'
-                    "\n"
+                    'pose_button = ui.Button("Toggle pose")\n'
                     "render.sync(data)\n"
-                    "if move_button.is_clicked():\n"
-                    "    move_slider()"
+                    "if pose_button.is_clicked(): toggle_pose()"
                 )
-                controller.move_slider_query_state = ui.Button("Move slider (query)")
+                controller.toggle_pose_query_state = ui.Button("Toggle pose (query)")
     return simulation_control
 
 
@@ -635,9 +633,9 @@ def build_ui_image_views():
     with ui.View(title="UI Image Gallery") as image_panel:
         with ui.Column():
             ui.Text("Animated ui.Image examples")
-            with ui.Section("RenderApp.create_image"):
-                show_code("image = render.create_image(pixels)")
-                ui.Text("Pixel assets are created and owned by their RenderApp.")
+            with ui.Section("RenderApp.create_texture"):
+                show_code("texture = render.create_texture(pixels)")
+                ui.Text("Texture assets are created and owned by their RenderApp.")
             with ui.Section("Embedded ui.Image"):
                 show_code("embedded = ui.Image(width=320)")
                 embedded_preview = ui.Image(width=320)
@@ -646,9 +644,9 @@ def build_ui_image_views():
                 show_code('stretched = ui.Image(title="Stretched Image Preview", keep_aspect_ratio=False)')
                 ui.Text("Empty slots can be direct children of the initial Layout.")
             with ui.Section("Bind the slots"):
-                show_code("embedded.set_image(image); contained.set_image(image)")
+                show_code("embedded.set_image(texture); contained.set_image(texture)")
             with ui.Section("Pixel updates"):
-                show_code("image.pixels = next_pixels; render.sync(data)")
+                show_code("texture.pixels = next_pixels; render.sync(data)")
                 ui.Text("All three Images update without rebuilding their Views.")
 
     contained_preview = ui.Image(
@@ -697,32 +695,36 @@ def build_ui_gallery(controller):
 
 
 def main():
-    model = load_model("examples/assets/model.xml")
+    model = load_model("examples/assets/boston_dynamics_spot/scene.xml")
     data = SceneData(model)
-    slider_actuator = model.get_actuator("actuator_slider")
-    slider_force = 10
+    model.keyframes[0].apply(data)  # Spot's home pose and position targets.
+    stand = data.actuator_ctrls.copy()
+    # Each leg has three targets: hip roll, hip pitch and knee pitch.
+    crouch = stand + np.tile(np.array([0, 0.23, -0.46], dtype=np.float32), 4)
+    crouching = False
 
-    def move_slider():
-        nonlocal slider_force
-        slider_actuator.set_ctrl(data, slider_force)
-        slider_force = -slider_force
+    def toggle_pose():
+        nonlocal crouching
+        crouching = not crouching
+        data.actuator_ctrls = crouch if crouching else stand
 
-    controller = UiGalleryController(move_slider)
+    controller = UiGalleryController(toggle_pose)
     gallery_pixels = build_animated_pixels()
     blueprint, gallery, lookup_frame, demo_frame, image_slots = build_ui_gallery(controller)
 
     with RenderApp(blueprint=blueprint) as render:
         controller.bind(render, gallery, lookup_frame, demo_frame)
-        gallery_image = render.create_image(gallery_pixels(0))
+        gallery_texture = render.create_texture(gallery_pixels(0))
         for image_slot in image_slots:
-            image_slot.set_image(gallery_image)
+            image_slot.set_image(gallery_texture)
         render.launch(model)
+        render.system_camera.set_view(lookat=[0, 0, 0.3], distance=1.45, elevation=-18, azimuth=135)
         image_phase = 0
 
         def render_step():
             nonlocal image_phase
             image_phase = (image_phase + 2) % 256
-            gallery_image.pixels = gallery_pixels(image_phase)
+            gallery_texture.pixels = gallery_pixels(image_phase)
             render.sync(data)
             controller.poll_demo_controls()
             if render.input.is_key_just_pressed("f5"):

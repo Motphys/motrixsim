@@ -1,8 +1,6 @@
 # ✨ 3DGS Support
 
-<p class="motphys-pro-license-note">🔒 This feature requires a commercial or academic license. <a class="pro-license-btn">Contact Motphys</a></p>
-
-MotrixSim Pro can load 3D Gaussian Splatting point-cloud assets in MJCF scenes and bind point-cloud instances to the world or a specific body in the renderer. This is useful for bringing scanned real-world environments, object appearances, or background scenes in as a high-fidelity visual layer, used alongside MotrixSim's rigid bodies, joints, collision shapes, and sensors.
+MotrixSim can load 3D Gaussian Splatting point-cloud assets in MJCF scenes and bind point-cloud instances to the world or a specific body in the standard transparent rendering path. This is useful for bringing scanned real-world environments, object appearances, or background scenes in as a high-fidelity visual layer, used alongside MotrixSim's rigid bodies, joints, collision shapes, and sensors.
 
 3DGS point clouds and traditional meshes are rendered together in the same frame, forming a **hybrid rendering pipeline**: the scanned real environment provides a photorealistic background and appearance as 3DGS, while objects that must participate in physics simulation (robots, manipulated objects, etc.) are still represented by mesh `geom`, kept consistent with the real environment's lighting through IBL. This pipeline has direct value for robotics tasks:
 
@@ -31,6 +29,8 @@ MotrixSim Pro can load 3D Gaussian Splatting point-cloud assets in MJCF scenes a
 -   When a 3DGS instance is attached under a moving body, its render pose updates together with that body.
 -   Support displaying 3DGS content through camera rendering and the regular `RenderApp` synchronization flow.
 
+These point-cloud assets, instances, and the standard transparent rendering path do not require PRO authorization. Relighting, 3DGS shadows, and the High, Low, and Proxy paths are described below.
+
 3DGS only provides a visual representation; it does not automatically generate collision shapes or inertia. Objects that must participate in physics simulation should still use regular `geom`, `body/inertial`, and the related collision configuration.
 
 ## MJCF Usage
@@ -38,7 +38,7 @@ MotrixSim Pro can load 3D Gaussian Splatting point-cloud assets in MJCF scenes a
 First define a `gsplat` asset in `<asset>`, then reference it via `asset` under `<worldbody>` or a `<body>`:
 
 ```xml
-<mujoco model="gsplat_scene">
+<motrix model="gsplat_scene">
     <asset>
         <gsplat name="office_scan" file="assets/office_scan.ply"/>
     </asset>
@@ -60,7 +60,7 @@ First define a `gsplat` asset in `<asset>`, then reference it via `asset` under 
             <gsplat name="object_visual" asset="office_scan" scale="0.2 0.2 0.2"/>
         </body>
     </worldbody>
-</mujoco>
+</motrix>
 ```
 
 `asset/gsplat` defines the point-cloud file:
@@ -69,6 +69,7 @@ First define a `gsplat` asset in `<asset>`, then reference it via `asset` under 
 | :------------- | :--------------------------------------------------------- |
 | `name`         | Asset name of the point cloud, referenced by `body/gsplat` |
 | `file`         | Path to a `.ply` or `.gcloud` file                         |
+| `max_sh_degree` | Spherical-harmonic degree limit. Choose `0` through `3` or `auto`. The default is `0` |
 | `content_type` | Optional media-type override                               |
 
 `body/gsplat` creates an instance:
@@ -143,7 +144,7 @@ Use `--debug` to keep the six cube faces under `capture/` and the composited `en
 The baked `diffuse.ktx2` and `specular.ktx2` are referenced in MJCF via `texture` elements under `<asset>`, using `type="envdiff"` (diffuse environment map) and `type="envspec"` (specular environment map) respectively. File paths are relative to the `compiler` `texturedir`:
 
 ```xml
-<mujoco model="gsplat_scene_ibl">
+<motrix model="gsplat_scene_ibl">
     <!-- Layer IBL on top of an existing 3DGS scene; include lets you reuse it -->
     <include file="scene.xml"/>
 
@@ -162,7 +163,7 @@ The baked `diffuse.ktx2` and `specular.ktx2` are referenced in MJCF via `texture
         <!-- HDR environment maps are best paired with tonemapping -->
         <tonemapping method="aces"/>
     </visual>
-</mujoco>
+</motrix>
 ```
 
 Key points:
@@ -172,7 +173,152 @@ Key points:
 -   `envmapintensity` controls the overall intensity of the environment map and should match the exposure used at bake time; if the result is too dark or too bright, adjust this value first before re-baking.
 -   KTX2 maps are HDR; pair them with `<tonemapping>` to map the high dynamic range into the display range. Optionally layer screen-space global illumination such as `<ssgi>` for added realism.
 
-For a complete example, see `examples/assets/nav_scene_1/scene_ibl.xml` in the repository, which layers IBL and SSGI configuration on top of a 3DGS navigation scene.
+For a basic IBL scene, see `examples/assets/nav_scene_1/scene_ibl.xml` in the repository. It uses only the
+standard 3DGS and environment-lighting configuration, so it is a suitable starting point for checking IBL
+texture paths and material response.
+
+For a complete PRO example, see `examples/pro/3dgs_relighting/scene.xml` in the repository. It combines
+3DGS, a proxy mesh, IBL, SSGI, relighting, and per-light projection. The corresponding runner is
+`examples/pro/3dgs_relighting.py`. Running this example requires a MotrixSim SDK with the PRO 3DGS extension.
+The standard SDK ignores PRO MJCF attributes and falls back to the base 3DGS path. Run it from the repository root:
+
+```bash
+uv run python examples/pro/3dgs_relighting.py
+```
+
+## Relighting and Shadows
+
+<p class="motphys-pro-license-note">🔒 The PRO 3DGS extension described in this section requires a commercial or academic license. <a class="pro-license-btn">Contact Motphys</a></p>
+
+The MotrixSim Pro 3DGS extension can use scene PBR lights to recompute point-cloud brightness and include
+the point cloud in light shadow maps. With `relighting="false"`, the point cloud keeps its captured color
+and can still receive shadows cast by non-3DGS scene objects such as regular meshes. With `relighting="true"`, surface lighting
+is computed from the scene lights. Set `selfshadow="true"` to enable Gaussian self-shadowing when relighting is enabled.
+Both `relighting` and `selfshadow` default to `false`. Set them to `true` explicitly to enable the corresponding features.
+
+Relighting quality depends on the quality of the Gaussian reconstruction. Accurate point positions, orientations (normals), and related attributes produce more reliable lighting, shadow, and occlusion results. Reconstruction errors appear directly as deviations in light direction, shadow boundaries, and shading details.
+
+The comparison below shows the same scene with `relighting` disabled and enabled:
+
+| `relighting="false"` | `relighting="true"` |
+| :---: | :---: |
+| ![G1 3DGS with relighting disabled](/_static/images/pro/g1-3dgs-relight-off.png) | ![G1 3DGS with relighting enabled](/_static/images/pro/g1-3dgs-relight-on.png) |
+
+High, Low, Proxy, relighting, 3DGS shadows, and the related culling settings under `<visual><gsplat>` belong
+to the PRO rendering path. The asset-level `normal`, `surface`, and `proxymesh` attributes also take effect
+only in the PRO path. When authorization ends, the running scene falls back to standard transparent 3DGS,
+while point-cloud geometry and color remain available.
+
+```{video} /_static/videos/g1-3dgs-relight.mp4
+:caption: G1 3DGS relighting and shadow effects
+:poster: /_static/images/pro/g1-3dgs-relight-on.png
+:nocontrols:
+:autoplay:
+:playsinline:
+:muted:
+:loop:
+:width: 100%
+```
+
+### Choose a rendering path
+
+Add `<gsplat>` under `<visual>` to choose the rendering path and lighting options for all 3DGS instances in
+the scene:
+
+| Attribute | Description | Default |
+| :--- | :--- | :--- |
+| `quality` | `high` uses compute projection and tiled blending. `low` rasterizes depth, normals, and color. `proxy` uses point-cloud color and takes depth, normals, and shadows from a proxy mesh | `high` |
+| `relighting` | Compute point-cloud surface lighting from scene PBR lights. When disabled, keep captured color and receive shadows from non-3DGS scene objects | `false` |
+| `selfshadow` | Enable Gaussian self-shadowing when relighting is enabled | `false` |
+| `cast3dgsshadow` | Allow point clouds and proxy meshes to write to 3DGS shadow maps | `true` |
+| `brightnessmultiplier` | Linear RGB multiplier during relighting. The value must be finite and non-negative | `1.0` |
+| `opacitycull` | Cull splats whose effective opacity is below this threshold in High, Low, and Proxy paths. The range is `[0, 1]` | `0` |
+| `nearcull` | Near-plane culling distance for High and Low paths. Set it to `0` to disable culling | `0.2` |
+| `occlusioncull` | Use historical depth to cull occluded splats from the High main camera | `false` |
+
+The `proxy` path can use a proxy mesh declared under `<asset><gsplat>`. The proxy mesh supplies rendering
+depth, normals, and shadows. It does not change physics collision shapes. Without a proxy mesh, the point
+cloud can still draw its color, but it has no proxy-provided depth, normals, or shadows.
+`nearcull` is a scene-level `<visual><gsplat>` setting that applies to every 3DGS instance in the scene.
+`<worldbody><gsplat>` instances do not provide an instance-level `nearcull` override.
+
+### Control per-light projection
+
+Set `cast3dgsshadow` on `<light>` to control 3DGS projection for an individual light. Its default is `true`.
+The scene-level and per-light switches must both be `true` before point clouds and proxy meshes write to that
+light's shadow map. `castshadow` continues to control projection from regular meshes:
+
+```xml
+<visual>
+    <gsplat
+        quality="high"
+        relighting="true"
+        selfshadow="true"
+        cast3dgsshadow="true"
+        brightnessmultiplier="0.8"
+        opacitycull="0.02"/>
+</visual>
+
+<worldbody>
+    <light
+        name="key_light"
+        type="directional"
+        castshadow="true"
+        cast3dgsshadow="true"
+        dir="-0.4 -0.5 -1"
+        diffuse="1 1 1"/>
+</worldbody>
+```
+
+Setting `<visual><gsplat cast3dgsshadow="false"/>` disables 3DGS projection for the whole scene. Setting
+`cast3dgsshadow="false"` on one light disables 3DGS projection for that light only. Neither setting changes
+`castshadow` for regular meshes.
+
+### Prepare a point-cloud asset for relighting
+
+`<asset><gsplat>` supports the following relighting-related attributes:
+
+| Attribute | Description |
+| :--- | :--- |
+| `normal` | Normal source for High and Low paths. Choose `file`, `smooth`, or `shortest_axis`. The default is `file` |
+| `surface` | Set to `true` to read `f_sm`, `f_sr`, and `f_st` from the PLY for per-splat metallic, roughness, and opacity |
+| `proxymesh` | Proxy mesh asset name for depth, normals, and shadows in the Proxy path |
+
+The following configuration enables High relighting, self-shadowing, and per-light 3DGS projection, while
+preparing a proxy mesh for the Proxy path:
+
+```xml
+<motrix model="relit_gs_scene">
+    <asset>
+        <mesh name="room_proxy" file="assets/room_proxy.obj"/>
+        <gsplat
+            name="room_cloud"
+            file="assets/room.ply"
+            normal="smooth"
+            surface="true"
+            proxymesh="room_proxy"
+            max_sh_degree="auto"/>
+    </asset>
+
+    <visual>
+        <gsplat
+            quality="high"
+            relighting="true"
+            selfshadow="true"
+            cast3dgsshadow="true"/>
+    </visual>
+
+    <worldbody>
+        <light name="sun" type="directional" castshadow="true" cast3dgsshadow="true"/>
+        <gsplat name="room_instance" asset="room_cloud"/>
+    </worldbody>
+</motrix>
+```
+
+The repository example `examples/pro/3dgs_relighting/scene.xml` combines a point cloud, proxy mesh,
+relighting, SSGI, and per-light projection switches. The runner `examples/pro/3dgs_relighting.py`
+launches the renderer and lets you adjust the light direction with the arrow keys.
+
 
 ## Related References
 

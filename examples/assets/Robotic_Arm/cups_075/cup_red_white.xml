@@ -1,0 +1,62 @@
+<!-- Generated from table30_props/cup_red_white/cup_red_white.xml at 0.75x scale for washbasin_panda_demo.py:
+     mesh scale, geom positions and sizes are multiplied by 0.75; meshes and textures stay in table30_props.
+     The full-size cups are wider than the Panda gripper opening, and a two-finger pinch on their thin rim
+     cannot hold the cup level. -->
+<mujoco>
+  <compiler assetdir="../../table30_props/cup_red_white/assets"/>
+  <default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="1000"/>
+    </default>
+  </default>
+  <asset>
+    <texture type="2d" colorspace="sRGB" name="cup_red_white_Bake1_PBR_Diffuse" file="cup_red_white_Bake1_PBR_Diffuse.jpg"/>
+    <texture type="2d" colorspace="linear" name="cup_red_white_Bake1_PBR_Normal" file="cup_red_white_Bake1_PBR_Normal.jpg"/>
+    <texture type="2d" colorspace="linear" name="cup_red_white_ORM" file="cup_red_white_ORM.jpg"/>
+    <material name="plastic_cup_red_white" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="1.0" metallic="1.0">
+      <layer texture="cup_red_white_Bake1_PBR_Diffuse" role="rgb"/>
+      <layer texture="cup_red_white_Bake1_PBR_Normal" role="normal"/>
+      <layer texture="cup_red_white_ORM" role="orm"/>
+    </material>
+    <mesh name="V_cup_red_white" scale="0.75 0.75 0.75" file="V_cup_red_white.glb"/>
+  </asset>
+  <worldbody>
+    <body name="B_cup_red_white" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <freejoint name="JNT_cup_red_white_free"/>
+      <geom name="V_cup_red_white" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_cup_red_white" material="plastic_cup_red_white" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_000" pos="0.004693425 0.02359583 0.002999475" quat="0.0664084 0.0720922 0.7319645 0.6742556" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_001" pos="0.005384625 0.0270708 0.03523058" quat="0.546601 -0.4485839 0.5466009 0.4485838" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_002" pos="-0.005384625 -0.0270699 0.03523058" quat="0.546601 0.4485839 -0.5466009 0.4485838" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_003" pos="0.005384625 -0.0270699 0.03523058" quat="0.546601 0.4485839 0.5466009 -0.4485838" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_004" pos="0.01533412 -0.02294872 0.03523058" quat="0.6236125 0.3333279 0.6236125 -0.3333278" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_005" pos="0.02294917 -0.01533367 0.03523058" quat="0.6766591 0.2052623 0.6766589 -0.2052622" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_006" pos="0.02707035 -0.005384175 0.03523058" quat="0.703702 0.0693086 0.7037018 -0.0693086" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_007" pos="0.01533412 0.02294955 0.03523058" quat="0.6236125 -0.3333279 0.6236125 0.3333278" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_008" pos="0.02294917 0.01533457 0.03523058" quat="0.6766591 -0.2052623 0.6766589 0.2052622" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_009" pos="0.02707035 0.005385075 0.03523058" quat="0.703702 -0.0693086 0.7037018 0.0693086" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_010" pos="-0.01533412 -0.02294872 0.03523058" quat="0.6236125 0.3333279 -0.6236125 0.3333278" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_011" pos="-0.0229491 -0.01533367 0.03523058" quat="0.6766591 0.2052623 -0.6766589 0.2052622" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_012" pos="-0.02707027 -0.005384175 0.03523058" quat="0.703702 0.0693086 -0.7037018 0.0693086" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_013" pos="-0.02707027 0.005385075 0.03523058" quat="0.703702 -0.0693086 -0.7037018 -0.0693086" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_014" pos="-0.0229491 0.01533457 0.03523058" quat="0.6766591 -0.2052623 -0.6766589 -0.2052622" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_015" pos="-0.01533412 0.02294955 0.03523058" quat="0.6236125 -0.3333279 -0.6236125 -0.3333278" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_016" pos="-0.005384625 0.0270708 0.03523058" quat="0.546601 -0.4485839 -0.5466009 -0.4485838" type="box" size="0.001275 0.005693025 0.00102"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_017" pos="0.01336575 0.02000363 0.002999475" quat="0.1966731 0.2135061 0.7038355 0.6483444" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_018" pos="0.02000325 0.01336612 0.002999475" quat="0.3193798 0.3467152 0.6486585 0.5975177" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_019" pos="0.02359538 0.004693875 0.002999475" quat="0.4298129 0.4666002 0.5685539 0.5237285" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_020" pos="0.02359538 -0.004692975 0.002999475" quat="0.5237284 0.568554 0.4666002 0.4298129" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_021" pos="0.02000325 -0.0133653 0.002999475" quat="0.5975175 0.6486585 0.3467152 0.31938" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_022" pos="0.01336575 -0.02000272 0.002999475" quat="0.6483444 0.7038354 0.2135062 0.1966732" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_023" pos="0.004693425 -0.02359492 0.002999475" quat="0.6742556 0.7319645 0.0720923 0.0664083" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_024" pos="-0.00469335 -0.02359492 0.002999475" quat="0.6742557 0.7319645 -0.0720922 -0.0664083" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_025" pos="-0.01336568 -0.02000272 0.002999475" quat="0.6483444 0.7038355 -0.2135061 -0.1966731" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_026" pos="-0.02000318 -0.0133653 0.002999475" quat="0.5975175 0.6486585 -0.3467152 -0.3193799" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_027" pos="-0.02359538 -0.004692975 0.002999475" quat="0.5237285 0.5685541 -0.4666001 -0.4298128" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_028" pos="-0.0235953 0.004693875 0.002999475" quat="0.4298129 0.4666003 -0.5685539 -0.5237284" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_029" pos="-0.02000318 0.01336612 0.002999475" quat="0.3193798 0.3467152 -0.6486585 -0.5975177" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_030" pos="-0.01336568 0.02000363 0.002999475" quat="0.1966731 0.2135061 -0.7038355 -0.6483444" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cube_031" pos="-0.00469335 0.02359583 0.002999475" quat="0.0664084 0.0720922 -0.7319645 -0.6742556" type="box" size="0.005448075 0.031125 0.0007839"/>
+      <geom class="collision" group="3" name="C_cup_red_white_cylinder" pos="0 4.5e-07 -0.0310773" quat="0.0000001 0.0490678 0.9987954 -0.0000002" type="cylinder" size="0.0215025 0.002992125"/>
+    </body>
+  </worldbody>
+</mujoco>

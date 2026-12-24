@@ -1,4 +1,4 @@
-<mujoco model="pick_up_apple_example">
+<motrix model="pick_up_apple_example">
   <compiler angle="radian" autolimits="true" meshdir="meshes" texturedir="textures"/>
   <option timestep="0.002" gravity="0 0 -9.81" sdf_iterations="20" sdf_initpoints="40" />
   <visual>
@@ -44,7 +44,7 @@
       <layer texture="apple_arm" role="orm"/>
     </material>
     <material name="dark" rgba="0.100001 0.100001 0.100001 1.0" reflectance="0.5" roughness="0.6" metallic="0.0"/>
-    <mesh name="openarm_body_link0" file="openarm_body_link0.obj"/>
+    <mesh name="openarm_body_link0" file="openarm_body_link0.glb"/>
     <mesh name="arm_openarm_left_base_link" file="arm_openarm_left_base_link.obj"/>
     <mesh name="arm_openarm_left_link1" file="arm_openarm_left_link1.obj"/>
     <mesh name="arm_openarm_left_link2" file="arm_openarm_left_link2.obj"/>
@@ -77,7 +77,7 @@
     <mesh name="l_ring_finger_proximal_abd" file="l_ring_finger_proximal_abd.obj"/>
     <mesh name="l_ring_finger_proximal" file="l_ring_finger_proximal.obj"/>
     <mesh name="l_thumb_distal" file="l_thumb_distal.obj"/>
-    <mesh name="l_thumb_nail" file="l_thumb_nail.obj"/>
+    <mesh name="l_thumb_nail" file="l_thumb_nail.glb"/>
     <mesh name="l_thumb_pad" file="l_thumb_pad.obj"/>
     <mesh name="l_thumb_middle" file="l_thumb_middle.obj"/>
     <mesh name="l_thumb_proximal_abd" file="l_thumb_proximal_abd.obj"/>
@@ -119,11 +119,12 @@
     <mesh name="r_thumb_nail" file="r_thumb_nail.obj"/>
     <mesh name="r_thumb_pad" file="r_thumb_pad.obj"/>
     <mesh name="r_thumb_middle" file="r_thumb_middle.obj"/>
-    <mesh name="r_thumb_proximal_abd" file="r_thumb_proximal_abd.obj"/>
+    <mesh name="r_thumb_proximal_abd" file="r_thumb_proximal_abd.glb"/>
     <mesh name="r_thumb_proximal" file="r_thumb_proximal.obj"/>
     <mesh name="r_wrist" file="r_wrist.obj"/>
     <mesh name="arm_openarm_right_link6" file="arm_openarm_right_link6.obj"/>
     <mesh name="apple_with_stem" file="apple_with_stem.obj"/>
+    <mesh name="apple_with_stem_collision" file="apple_with_stem_collision.glb"/>
   </asset>
   <worldbody>
     <light name="LIT_Spot" pos="0.2921348 1.2861488 3.8029861" dir="0.0254653 -0.2812529 -0.9592957" type="spot" diffuse="0.8 0.8 0.8" intensity="54335.7199682" range="40.0" cutoff="22.5000006" innerangle="19.1250004" castshadow="true" mode="fixed"/>
@@ -518,7 +519,7 @@
       <freejoint name="apple_with_stem_root" />
       <inertial pos="0.00048166764855590188 -0.00063782334159129305 0.0021125875708577452" mass="0.20000000000000001" diaginertia="0.00015607720762544607 0.00017304909619759456 0.00018314591477248558" quat="-0.61686078704273706 -0.2547650518663625 0.6647776591298904 -0.33563104993180781" />
       <geom name="apple_with_stem_visual" type="mesh" mesh="apple_with_stem" material="apple" group="2" contype="0" conaffinity="0" mass="0" />
-      <geom name="apple_with_stem_collision" type="sdf" mesh="apple_with_stem" group="3" rgba="0 0 0 0" />
+      <geom name="apple_with_stem_collision" type="sdf" mesh="apple_with_stem_collision" group="3" rgba="0 0 0 0" />
     </body>
   </worldbody>
   <contact>
@@ -526,17 +527,17 @@
       geom2="apple_with_stem_collision"
       solref="0.005 1"
       solimp="0.9 1.00 0.001 0.5 2"
-      condim="4"
+      condim="6"
       friction="1 1 0.001 0.0001 0.0001"/>
     <pair geom1="r_thumb_pad_collision"
       geom2="apple_with_stem_collision"
       solref="0.005 1"
       solimp="0.9 1.00 0.001 0.5 2"
-      condim="4"
+      condim="6"
       friction="1 1 0.001 0.0001 0.0001"/>
     <pair geom1="table"
       geom2="apple_with_stem_collision"
-      solref="0.02 1"/>
+      solref="0.005 1"/>
     <exclude name="exclude_r_wrist_r_index_finger_middle" body1="r_wrist" body2="r_index_finger_middle" />
     <exclude name="exclude_r_wrist_r_index_finger_distal" body1="r_wrist" body2="r_index_finger_distal" />
     <exclude name="exclude_r_wrist_r_index_finger_pad" body1="r_wrist" body2="r_index_finger_pad" />
@@ -740,4 +741,4 @@
     <contact name="apple_contact_r_index_finger_pad_collision" geom1="apple_with_stem_collision" geom2="r_index_finger_pad_collision" data="found" num="15" />
     <contact name="apple_contact_r_thumb_pad_collision" geom1="apple_with_stem_collision" geom2="r_thumb_pad_collision" data="found" num="15" />
   </sensor>
-</mujoco>
+</motrix>

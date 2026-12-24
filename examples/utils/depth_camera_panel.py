@@ -41,7 +41,7 @@ class DepthCameraPanel:
         self.shape = (height, width)
         self.max_depth = max_depth
         self.values = np.empty(width * height, dtype=real_dtype())
-        self.image = None
+        self.texture = None
         with ui.View(title="Go2 physics depth camera") as self.view:
             with ui.Column():
                 ui.Text("Optical-axis depth | near bright, far dark | blue = miss")
@@ -49,9 +49,9 @@ class DepthCameraPanel:
                 ui.Text(f"Display range: 0–{max_depth:g} m | headless collision raycast")
 
     def bind(self, render):
-        self.image = render.create_image(depth_camera_image(np.full(self.shape, -1.0), self.max_depth))
-        self.slot.set_image(self.image)
+        self.texture = render.create_texture(depth_camera_image(np.full(self.shape, -1.0), self.max_depth))
+        self.slot.set_image(self.texture)
 
     def update(self, render, model, data):
         model.get_sensor_value(self.sensor_name, data, out=self.values)
-        self.image.pixels = depth_camera_image(self.values.reshape(self.shape), self.max_depth)
+        self.texture.pixels = depth_camera_image(self.values.reshape(self.shape), self.max_depth)

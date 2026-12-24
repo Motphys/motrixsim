@@ -83,7 +83,7 @@ def lidar_bev_image(values: np.ndarray, mode: str, *, origin=(0.0, 0.0, 0.0), ya
 
 
 class LidarBevPreview:
-    """Retain one image and the latest published FullScan for color-mode changes."""
+    """Retain one texture and the latest published FullScan for color-mode changes."""
 
     def __init__(self, sensor_name="rotating_lidar"):
         self.sensor_name = sensor_name
@@ -93,7 +93,7 @@ class LidarBevPreview:
         self.values = None
         self.status = "Waiting for first FullScan"
 
-    def update(self, model, data, image, mode: str, *, origin=(0.0, 0.0, 0.0), yaw=0.0) -> bool:
+    def update(self, model, data, texture, mode: str, *, origin=(0.0, 0.0, 0.0), yaw=0.0) -> bool:
         status = model.get_lidar_status(self.sensor_name, data)
         seq = int(status.scan_seq.item())
         new_scan = bool(status.ready.item()) and seq != self.scan_seq
@@ -109,7 +109,7 @@ class LidarBevPreview:
         changed = new_scan or mode != self.mode or (self.frame is not None and frame != self.frame)
         self.frame = frame
         if changed:
-            image.pixels = lidar_bev_image(
+            texture.pixels = lidar_bev_image(
                 self.values if self.values is not None else np.empty(0), mode, origin=origin, yaw=yaw
             )
             self.mode = mode

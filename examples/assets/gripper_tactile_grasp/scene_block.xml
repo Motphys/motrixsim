@@ -1,0 +1,23 @@
+<!-- Scene of examples/sensors/gripper_tactile_grasp.py (--object block): the UR5e + 2F-85 with a tactile gel on
+     each pad and a 7 cm block to grasp, with the look of the other example scenes. -->
+<mujoco model="tactile_block_grasp">
+  <include file="ur5e_2f85.xml"/>
+  <include file="../common/materials.xml"/>
+  <option timestep="0.004" gravity="0 0 -9.81"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.4314 0.5294 0.6431" rgb2="0 0 0" width="512" height="512"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="motphys-ground"/>
+    <body name="object" pos="0.5 0 0.035">
+      <freejoint name="object"/>
+      <geom name="object" type="box" size="0.035 0.035 0.035" mass="0.5" friction="0.8" rgba="0.85 0.45 0.15 1"/>
+    </body>
+  </worldbody>
+</mujoco>

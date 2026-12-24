@@ -99,7 +99,7 @@ the original OBJ/STL file, with only `acd="true"` added. CoACD only runs when th
 collidable geom:
 
 ```xml
-<mujoco>
+<motrix>
     <asset>
         <mesh name="cup" file="meshes/cup.obj" acd="true"/>
     </asset>
@@ -110,7 +110,7 @@ collidable geom:
             <geom name="cup" type="mesh" mesh="cup" mass="0.2"/>
         </body>
     </worldbody>
-</mujoco>
+</motrix>
 ```
 
 `examples/assets/acd/chair_online_acd.xml` uses the online pipeline, for example:

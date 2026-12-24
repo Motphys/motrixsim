@@ -63,6 +63,8 @@ def main():
         render.launch(model, render_settings=render_settings)
         # Create the physics data of the model
         data = SceneData(model)
+        if "--gpu" not in sys.argv:
+            model.forward_kinematic(data, skip_collision=True)
 
         # Frame the pendulum chain.
         render.system_camera.set_view(lookat=[0.0, 0.0, 1.3], distance=6.5, elevation=-15.0, azimuth=90.0)
@@ -74,7 +76,7 @@ def main():
         # The link list and the link name list
         links = model.links
         link_names = model.link_names
-        print(f"num_links is : {num_links}, link_names : {link_names}")
+        print(f"num_links is : {num_links}, links : {links}, link_names : {link_names}")
 
         # Get all the links' poses at once, shape (*data.shape, num_links, 7)
         link_poses = model.get_link_poses(data)
@@ -105,7 +107,7 @@ def main():
         rotation = link_1.get_rotation(data)
         linear_vel = link_1.get_linear_velocity(data)
         angular_vel = link_1.get_angular_velocity(data)
-        print(f"link_1 pose : {pose}")
+        print(f"link_1 pose : {pose}, position : {position}")
         print(f"link_1 linear_vel : {linear_vel}, angular_vel : {angular_vel}")
         print(f"link_1 rotation (xyzw) : {rotation}, mass : {link_1.mass}, center_of_mass : {link_1.center_of_mass}")
         # end::link_query[]
@@ -122,6 +124,8 @@ def main():
         # end::link_force[]
 
         frame = 0
+        # On CPU, align the displayed poses and velocities with the integrated DoFs.
+        step_options = {} if "--gpu" in sys.argv else {"post_kinematics": True}
 
         def phys_step():
             # Periodic external-force kick: a dynamic demonstration of
@@ -129,7 +133,7 @@ def main():
             t = frame * model.options.timestep
             if t % KICK_INTERVAL < model.options.timestep:
                 kick_link_3()
-            step(model, data)
+            step(model, data, **step_options)
 
         def render_step():
             nonlocal frame
@@ -145,16 +149,16 @@ def main():
                 # Linear velocity arrow from the link origin
                 v = np.asarray(link.get_linear_velocity(data))
                 if np.linalg.norm(v) > 1e-4:
-                    gizmos.draw_arrow(
-                        start=pose[:3], end=pose[:3] + v * VEL_SCALE, color=Color.rgb(1, 0.9, 0.2)
-                    )
+                    gizmos.draw_arrow(start=pose[:3], end=pose[:3] + v * VEL_SCALE, color=Color.rgb(1, 0.9, 0.2))
             # Throttled console summary (every PRINT_INTERVAL frames) so the
             # teaching points stay visible without per-frame spam.
             if frame % PRINT_INTERVAL == 0 and frame > 0:
                 speeds = [np.linalg.norm(np.asarray(l.get_linear_velocity(data))) for l in chain]
-                print(f"t = {frame * model.options.timestep:5.1f}s  |v| = " + "  ".join(
-                    f"{l.name}:{s:5.2f}" for l, s in zip(chain, speeds)
-                ) + " m/s")
+                print(
+                    f"t = {frame * model.options.timestep:5.1f}s  |v| = "
+                    + "  ".join(f"{l.name}:{s:5.2f}" for l, s in zip(chain, speeds))
+                    + " m/s"
+                )
             frame += 1
             # Sync render objects from physic world
             render.sync(data)

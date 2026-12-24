@@ -1,0 +1,73 @@
+<motrix model="01_planetary">
+  <compiler angle="radian" autolimits="true" />
+  <option gravity="0 0 0" timestep="0.001" sdf_iterations="16" sdf_initpoints="40" iterations="60" />
+  <statistic center="0 0 0" extent="0.05833333333333333" />
+  <visual>
+    <global azimuth="76" elevation="-26" />
+    <quality shadowsize="2048" />
+    <map envmapintensity=".62" />
+    <tonemapping method="aces" />
+    <ssao active="true" />
+    <headlight ambient=".42 .45 .49" diffuse=".22 .23 .24" />
+  </visual>
+  <asset>
+    <mesh name="floor_mesh" file="floor.glb" />
+    <texture name="motphys_floor" type="2d" file="../../common/motphys-ground.png" />
+    <material name="floor_mat" texture="motphys_floor" rgba=".72 .77 .84 1" roughness=".96" metallic="0" />
+    <material name="brass" rgba=".98 .62 .19 1" metallic=".38" roughness=".3" />
+    <mesh name="ring" file="ring.glb" />
+    <mesh name="carrier" file="carrier.glb" />
+    <mesh name="pin" file="pin.glb" />
+    <mesh name="planet" file="planet.glb" />
+    <mesh name="sun" file="sun.glb" />
+    <texture name="machining" type="2d" file="turning.png" />
+    <material name="ground_steel" rgba=".64 .74 .84 1" metallic=".42" roughness=".32" texture="machining" />
+    <material name="case_steel" rgba=".39 .51 .65 1" metallic=".46" roughness=".41" texture="machining" />
+    <material name="carrier_steel" rgba=".28 .52 .76 1" metallic=".42" roughness=".44" texture="machining" />
+    <material name="polished_steel" rgba=".98 .64 .23 1" metallic=".48" roughness=".24" texture="machining" />
+  </asset>
+  <worldbody>
+    <geom name="ground" type="mesh" mesh="floor_mesh" pos="0 0 -0.084" material="floor_mat" contype="0" conaffinity="0" />
+    <camera name="overview" pos="-0.0532723001 -0.213663525 0.107400931" xyaxes="0.970295726 -0.241921896 0 0.106051579 0.42534965 0.898794046" fovy="41" />
+    <light name="light0" type="directional" dir=".48 .32 -.82" diffuse="1 .967 .91" castshadow="true" intensity="4100" depthbias=".00005" normalbias=".55" />
+    <light name="light1" type="directional" dir="-.82 -.4 -.34" diffuse=".82 .91 1" castshadow="false" intensity="2500" />
+    <body name="display" euler="1.57079632679 0 0">
+    <body name="input" pos="0 0 0">
+      <joint name="sun" type="hinge" axis="0 0 1" damping="1e-05" armature="8e-05" />
+      <geom name="sun" type="sdf" mesh="sun" material="brass" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+    </body>
+    <body name="frame" pos="0 0 0">
+      <joint name="carrier" type="hinge" axis="0 0 1" damping="1e-05" armature="8e-05" />
+      <geom name="carrier" type="mesh" mesh="carrier" material="carrier_steel" pos="0 0 -0.0083" euler="0 0 0" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="0" conaffinity="0" />
+      <geom name="pin0" type="mesh" mesh="pin" material="polished_steel" pos="0.036 0 0.0002" euler="0 0 0" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="0" conaffinity="0" />
+      <body name="sat0" pos="0.036 0 0">
+        <joint name="spin0" type="hinge" axis="0 0 1" damping="1e-05" armature="8e-05" />
+        <geom name="planet0" type="sdf" mesh="planet" material="ground_steel" pos="0 0 0" euler="0 0 0.1308996939" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+      </body>
+      <geom name="pin1" type="mesh" mesh="pin" material="polished_steel" pos="-0.018 0.03117691454 0.0002" euler="0 0 0" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="0" conaffinity="0" />
+      <body name="sat1" pos="-0.018 0.03117691454 0">
+        <joint name="spin1" type="hinge" axis="0 0 1" damping="1e-05" armature="8e-05" />
+        <geom name="planet1" type="sdf" mesh="planet" material="ground_steel" pos="0 0 0" euler="0 0 2.225294796" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+      </body>
+      <geom name="pin2" type="mesh" mesh="pin" material="polished_steel" pos="-0.018 -0.03117691454 0.0002" euler="0 0 0" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="0" conaffinity="0" />
+      <body name="sat2" pos="-0.018 -0.03117691454 0">
+        <joint name="spin2" type="hinge" axis="0 0 1" damping="1e-05" armature="8e-05" />
+        <geom name="planet2" type="sdf" mesh="planet" material="ground_steel" pos="0 0 0" euler="0 0 4.319689899" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+      </body>
+    </body>
+    <body name="annulus" pos="0 0 0">
+      <joint name="ring" type="hinge" axis="0 0 1" damping="1e-05" armature="8e-05" />
+      <geom name="ring" type="sdf" mesh="ring" material="case_steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".002 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+    </body>
+    <light name="edge" type="directional" dir="-.1 -.5 -.87" diffuse="1 .99 .96" intensity="900" castshadow="false" />
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="sun_speed" joint="sun" kv=".12" ctrlrange="-3 3" />
+    <velocity name="ring_speed" joint="ring" kv=".9" ctrlrange="-2 2" />
+    <velocity name="carrier_speed" joint="carrier" kv=".9" ctrlrange="-2 2" />
+  </actuator>
+  <keyframe>
+    <key name="home" ctrl="0 0 0" />
+  </keyframe>
+</motrix>

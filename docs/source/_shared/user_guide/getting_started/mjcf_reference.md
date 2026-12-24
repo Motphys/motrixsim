@@ -1,10 +1,10 @@
 ---
-title: 📖 MJCF Reference
+title: 📖 MJCF XML Reference
 description: Complete MJCF XML reference with hierarchy
 outline: [2, 6]
 ---
 
-# 📖 MJCF Reference
+# 📖 MJCF XML Reference
 
 This document provides a hierarchical reference for all supported MJCF XML elements.
 
@@ -161,7 +161,11 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 8px 12px; margin: 4px 0;">
   <div><a href="#asset-gsplat-content_type" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">content_type</a></div>
   <div><a href="#asset-gsplat-file" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">file</a></div>
+  <div><a href="#asset-gsplat-max_sh_degree" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">max_sh_degree</a></div>
   <div><a href="#asset-gsplat-name" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">name</a></div>
+  <div><a href="#asset-gsplat-normal" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">normal</a></div>
+  <div><a href="#asset-gsplat-proxymesh" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">proxymesh</a></div>
+  <div><a href="#asset-gsplat-surface" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">surface</a></div>
 </div>
 </details>
 </div>
@@ -297,12 +301,17 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
   <div><a href="#worldbody-joint-frictionloss" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">frictionloss</a></div>
   <div><a href="#worldbody-joint-group" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">group</a></div>
   <div><a href="#worldbody-joint-hardlimit" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">hardlimit</a></div>
+  <div><a href="#worldbody-joint-implicit" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">implicit</a></div>
   <div><a href="#worldbody-joint-limited" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">limited</a></div>
   <div><a href="#worldbody-joint-margin" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">margin</a></div>
   <div><a href="#worldbody-joint-name" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">name</a></div>
+  <div><a href="#worldbody-joint-pitch" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">pitch</a></div>
   <div><a href="#worldbody-joint-pos" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">pos</a></div>
   <div><a href="#worldbody-joint-range" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">range</a></div>
   <div><a href="#worldbody-joint-ref" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">ref</a></div>
+  <div><a href="#worldbody-joint-screwthreadangle" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">screwthreadangle</a></div>
+  <div><a href="#worldbody-joint-screwthreadfriction" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">screwthreadfriction</a></div>
+  <div><a href="#worldbody-joint-screwthreadradius" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">screwthreadradius</a></div>
   <div><a href="#worldbody-joint-solimpfriction" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">solimpfriction</a></div>
   <div><a href="#worldbody-joint-solimplimit" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">solimplimit</a></div>
   <div><a href="#worldbody-joint-solreffriction" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">solreffriction</a></div>
@@ -402,6 +411,7 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
   <div><a href="#worldbody-geom-solimp" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">solimp</a></div>
   <div><a href="#worldbody-geom-solmix" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">solmix</a></div>
   <div><a href="#worldbody-geom-solref" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">solref</a></div>
+  <div><a href="#worldbody-geom-surfacevel" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">surfacevel</a></div>
   <div><a href="#worldbody-geom-type" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">type</a></div>
   <div><a href="#worldbody-geom-xyaxes" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">xyaxes</a></div>
   <div><a href="#worldbody-geom-zaxis" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">zaxis</a></div>
@@ -434,6 +444,7 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
   <div><a href="#worldbody-light-ambient" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">ambient</a></div>
   <div><a href="#worldbody-light-attenuation" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">attenuation</a></div>
   <div><a href="#worldbody-light-bulbradius" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">bulbradius</a></div>
+  <div><a href="#worldbody-light-cast3dgsshadow" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">cast3dgsshadow</a></div>
   <div><a href="#worldbody-light-castshadow" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">castshadow</a></div>
   <div><a href="#worldbody-light-class" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">class</a></div>
   <div><a href="#worldbody-light-cutoff" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">cutoff</a></div>
@@ -638,6 +649,27 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
 </div>
 <div style="margin-bottom: 6px; margin-left: 16px; border-left: 2px solid rgba(127, 127, 127, 0.3); padding-left: 12px;">
 <details>
+<summary style="padding: 8px 12px; background-color: rgba(127, 127, 127, 0.08); border-radius: 6px; cursor: pointer; font-weight: 600; font-family: monospace; transition: background-color 0.2s;"><a href="#transmission" style="text-decoration: none; color: inherit;">transmission</a></summary>
+<div style="margin-top: 4px;">
+<div style="margin-bottom: 6px; margin-left: 16px; border-left: 2px solid rgba(127, 127, 127, 0.3); padding-left: 12px;">
+<details>
+<summary style="padding: 8px 12px; background-color: rgba(127, 127, 127, 0.08); border-radius: 6px; cursor: pointer; font-weight: 600; font-family: monospace; transition: background-color 0.2s;"><a href="#transmission-surface" style="text-decoration: none; color: inherit;">surface</a></summary>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 8px 12px; margin: 4px 0;">
+  <div><a href="#transmission-surface-axis" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">axis</a></div>
+  <div><a href="#transmission-surface-geom" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">geom</a></div>
+  <div><a href="#transmission-surface-joint" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">joint</a></div>
+  <div><a href="#transmission-surface-motion" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">motion</a></div>
+  <div><a href="#transmission-surface-name" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">name</a></div>
+  <div><a href="#transmission-surface-origin" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">origin</a></div>
+  <div><a href="#transmission-surface-ratio" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">ratio</a></div>
+</div>
+</details>
+</div>
+</div>
+</details>
+</div>
+<div style="margin-bottom: 6px; margin-left: 16px; border-left: 2px solid rgba(127, 127, 127, 0.3); padding-left: 12px;">
+<details>
 <summary style="padding: 8px 12px; background-color: rgba(127, 127, 127, 0.08); border-radius: 6px; cursor: pointer; font-weight: 600; font-family: monospace; transition: background-color 0.2s;"><a href="#visual" style="text-decoration: none; color: inherit;">visual</a></summary>
 <div style="margin-top: 4px;">
 <div style="margin-bottom: 6px; margin-left: 16px; border-left: 2px solid rgba(127, 127, 127, 0.3); padding-left: 12px;">
@@ -666,6 +698,7 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
 <details>
 <summary style="padding: 8px 12px; background-color: rgba(127, 127, 127, 0.08); border-radius: 6px; cursor: pointer; font-weight: 600; font-family: monospace; transition: background-color 0.2s;"><a href="#visual-quality" style="text-decoration: none; color: inherit;">quality</a></summary>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 8px 12px; margin: 4px 0;">
+  <div><a href="#visual-quality-numquads" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">numquads</a></div>
   <div><a href="#visual-quality-pointshadowsize" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">pointshadowsize</a></div>
   <div><a href="#visual-quality-shadowsize" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">shadowsize</a></div>
 </div>
@@ -692,6 +725,37 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
   <div><a href="#visual-rgba-fog" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">fog</a></div>
   <div><a href="#visual-rgba-haze" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">haze</a></div>
   <div><a href="#visual-rgba-joint" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">joint</a></div>
+</div>
+</details>
+</div>
+<div style="margin-bottom: 6px; margin-left: 16px; border-left: 2px solid rgba(127, 127, 127, 0.3); padding-left: 12px;">
+<details>
+<summary style="padding: 8px 12px; background-color: rgba(127, 127, 127, 0.08); border-radius: 6px; cursor: pointer; font-weight: 600; font-family: monospace; transition: background-color 0.2s;"><a href="#visual-fog" style="text-decoration: none; color: inherit;">fog</a></summary>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 8px 12px; margin: 4px 0;">
+  <div><a href="#visual-fog-color" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">color</a></div>
+  <div><a href="#visual-fog-directionallightcolor" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">directionallightcolor</a></div>
+  <div><a href="#visual-fog-directionallightexponent" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">directionallightexponent</a></div>
+  <div><a href="#visual-fog-end" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">end</a></div>
+  <div><a href="#visual-fog-extinction" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">extinction</a></div>
+  <div><a href="#visual-fog-inscattering" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">inscattering</a></div>
+  <div><a href="#visual-fog-mode" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">mode</a></div>
+  <div><a href="#visual-fog-start" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">start</a></div>
+  <div><a href="#visual-fog-visibility" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">visibility</a></div>
+</div>
+</details>
+</div>
+<div style="margin-bottom: 6px; margin-left: 16px; border-left: 2px solid rgba(127, 127, 127, 0.3); padding-left: 12px;">
+<details>
+<summary style="padding: 8px 12px; background-color: rgba(127, 127, 127, 0.08); border-radius: 6px; cursor: pointer; font-weight: 600; font-family: monospace; transition: background-color 0.2s;"><a href="#visual-gsplat" style="text-decoration: none; color: inherit;">gsplat</a></summary>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 8px 12px; margin: 4px 0;">
+  <div><a href="#visual-gsplat-brightnessmultiplier" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">brightnessmultiplier</a></div>
+  <div><a href="#visual-gsplat-cast3dgsshadow" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">cast3dgsshadow</a></div>
+  <div><a href="#visual-gsplat-nearcull" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">nearcull</a></div>
+  <div><a href="#visual-gsplat-occlusioncull" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">occlusioncull</a></div>
+  <div><a href="#visual-gsplat-opacitycull" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">opacitycull</a></div>
+  <div><a href="#visual-gsplat-quality" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">quality</a></div>
+  <div><a href="#visual-gsplat-relighting" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">relighting</a></div>
+  <div><a href="#visual-gsplat-selfshadow" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">selfshadow</a></div>
 </div>
 </details>
 </div>
@@ -735,6 +799,16 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
 <summary style="padding: 8px 12px; background-color: rgba(127, 127, 127, 0.08); border-radius: 6px; cursor: pointer; font-weight: 600; font-family: monospace; transition: background-color 0.2s;"><a href="#visual-tonemapping" style="text-decoration: none; color: inherit;">tonemapping</a></summary>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 8px 12px; margin: 4px 0;">
   <div><a href="#visual-tonemapping-method" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">method</a></div>
+</div>
+</details>
+</div>
+<div style="margin-bottom: 6px; margin-left: 16px; border-left: 2px solid rgba(127, 127, 127, 0.3); padding-left: 12px;">
+<details>
+<summary style="padding: 8px 12px; background-color: rgba(127, 127, 127, 0.08); border-radius: 6px; cursor: pointer; font-weight: 600; font-family: monospace; transition: background-color 0.2s;"><a href="#visual-bloom" style="text-decoration: none; color: inherit;">bloom</a></summary>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; padding: 8px 12px; margin: 4px 0;">
+  <div><a href="#visual-bloom-intensity" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">intensity</a></div>
+  <div><a href="#visual-bloom-threshold" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">threshold</a></div>
+  <div><a href="#visual-bloom-thresholdsoftness" style="text-decoration: none; font-size: 0.95em; opacity: 0.85;">thresholdsoftness</a></div>
 </div>
 </details>
 </div>
@@ -1212,6 +1286,24 @@ Items marked with <span class="badge mpex">MPEX</span> (**M**ot**p**hys **Ex**te
 
 Top-level MJCF element.
 
+ An MJCF file must start with one of two root tags, `<motrix>` or `<mujoco>`. Both take the same
+ child elements and differ only in whether MotrixSim extension entries are accepted, i.e. the
+ elements and attributes marked `MPEX` in this reference:
+
+ - `<motrix>`: use it for new scenes and for every file that contains extension entries.
+ - `<mujoco>`: the standard MJCF root. Use it only for files that must stay loadable by MuJoCo
+   itself (models from the MuJoCo documentation, Menagerie, or export tools), which must not
+   contain extension entries. There is no `<mjcf>` tag; `MJCF` only names the format.
+
+ `<include>` follows the root tag of the including file: a `<motrix>` file may include both
+ kinds of files, a `<mujoco>` file only `<mujoco>` files.
+
+```{note}
+Extension entries under a `<mujoco>` root are deprecated: the model still loads, but the
+ parser logs a warning that lists them, and a future release will reject such files. Change
+ the root tag to `<motrix>` to fix it.
+```
+
 **Attributes:**
 
 (mujoco-model)=
@@ -1219,7 +1311,7 @@ Top-level MJCF element.
 
   Model name.
 
-**Child Elements**: [`extension`](#extension), [`compiler`](#compiler), [`asset`](#asset), [`default`](#default), [`(world)body`](#worldbody-worldbody), [`option`](#option), [`actuator`](#actuator), [`visual`](#visual), [`equality`](#equality), [`contact`](#contact), [`tendon`](#tendon), [`custom`](#custom), [`sensor`](#sensor), [`statistic`](#statistic), [`keyframe`](#keyframe)
+**Child Elements**: [`extension`](#extension), [`compiler`](#compiler), [`asset`](#asset), [`default`](#default), [`(world)body`](#worldbody-worldbody), [`option`](#option), [`actuator`](#actuator), [`transmission`](#transmission), [`visual`](#visual), [`equality`](#equality), [`contact`](#contact), [`tendon`](#tendon), [`custom`](#custom), [`sensor`](#sensor), [`statistic`](#statistic), [`keyframe`](#keyframe)
 
 ---
 
@@ -1301,7 +1393,7 @@ This element is used to set options for the built-in parser and
 **Attributes:**
 
 (compiler-angle)=
-* **`angle`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `degree` ]
+* **`angle`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `radian` | `degree` ]
 
@@ -1311,7 +1403,7 @@ This element is used to set options for the built-in parser and
    to \"radian\" internally, regardless of the XML setting.
 
 (compiler-eulerseq)=
-* **`eulerseq`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `xyz` ]
+* **`eulerseq`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `zyx` | `zxy` | `yxz` | `yzx` | `xyz` | `xzy` ]
 
@@ -1350,7 +1442,7 @@ This element is used to set options for the built-in parser and
    texture files. It works in the same way as meshdir.
 
 (compiler-autolimits)=
-* **`autolimits`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `true` ]
+* **`autolimits`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   This attribute affects the behavior of attributes such as \"limited\" (on
    body-joint or tendon), \"forcelimited\", \"ctrllimited\", and \"actlimited\"
@@ -1361,7 +1453,7 @@ This element is used to set options for the built-in parser and
    this mode, it is an error to specify a range without a limit.
 
 (compiler-fitaabb)=
-* **`fitaabb`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`fitaabb`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   The compiler is able to replace a mesh with a geometric primitive fitted
    to that mesh. If this attribute is \"true\", the fitting procedure uses the
@@ -1374,7 +1466,7 @@ This element is used to set options for the built-in parser and
 <div class="motphys-extension-label">MPEX</div>
 
 (compiler-compress)=
-* **`compress`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`compress`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   Motphys Only: Whether to compress textures at load time. When `true`, D2
    textures are runtime-compressed to a GPU block-compressed format (BC3 on
@@ -1430,7 +1522,7 @@ This element creates a material asset. It can be referenced from
   Defaults class for setting unspecified attributes.
 
 (asset-material-rgba)=
-* **`rgba`** [ <span class="badge array">real(4)</span> | <span class="badge required">Required</span> | **Default:** `1. 1. 1. 1.` ]
+* **`rgba`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
 
   Color and transparency of the material. All components should be in the
    range [0 1]. Note that the texture color (if assigned) and the color
@@ -1458,7 +1550,7 @@ This element creates a material asset. It can be referenced from
    texture types are provided via the layer child elements.
 
 (asset-material-texuniform)=
-* **`texuniform`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`texuniform`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   For cube textures, this attribute controls how cube mapping is applied.
    The value \"false\" means apply cube mapping directly, using the actual
@@ -1469,14 +1561,14 @@ This element creates a material asset. It can be referenced from
    over one spatial unit, regardless of object size.
 
 (asset-material-texrepeat)=
-* **`texrepeat`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `1. 1.` ]
+* **`texrepeat`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   This attribute applies to textures of type \"2d\". It specifies how many
    times the texture image is repeated, relative to either the object size
    or the spatial unit, as determined by the texuniform attribute.
 
 (asset-material-reflectance)=
-* **`reflectance`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`reflectance`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   This attribute should be in the range [0 1]. It controls the specular
    reflectance of the material in the built-in physically-based renderer:
@@ -1485,7 +1577,7 @@ This element creates a material asset. It can be referenced from
    references this material, regardless of the geom shape.
 
 (asset-material-metallic)=
-* **`metallic`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`metallic`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   This attribute corresponds to uniform metallicity coefficient applied to
    the entire material, used by the built-in physically-based renderer. If a
@@ -1493,7 +1585,7 @@ This element creates a material asset. It can be referenced from
    metallic texture sampled value to obtain the final metallicity of the material.
 
 (asset-material-roughness)=
-* **`roughness`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`roughness`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   This attribute corresponds to uniform roughness coefficient applied to
    the entire material, used by the built-in physically-based renderer. If a
@@ -1501,7 +1593,7 @@ This element creates a material asset. It can be referenced from
    roughness texture sampled value to obtain the final roughness of the material.
 
 (asset-material-emission)=
-* **`emission`** [ <span class="badge array">real(4)</span> | <span class="badge required">Required</span> | **Default:** `0. 0. 0. 0.` ]
+* **`emission`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
 
   Emissive color of the material in RGBA format. The emissive contribution
    is this color scaled by the emissionintensity attribute. Use
@@ -1511,17 +1603,17 @@ This element creates a material asset. It can be referenced from
 <div class="motphys-extension-label">MPEX</div>
 
 (asset-material-ior)=
-* **`ior`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1.0` ]
+* **`ior`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Index of refraction used by the physically-based renderer.
 
 (asset-material-transmission)=
-* **`transmission`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`transmission`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Transmission amount used by the physically-based renderer.
 
 (asset-material-alpha_mode)=
-* **`alpha_mode`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `opaque` ]
+* **`alpha_mode`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `opaque` | `mask` | `blend` | `multiply` ]
 
@@ -1529,29 +1621,29 @@ This element creates a material asset. It can be referenced from
    uses the alpha cutoff 0.35 and treats the rgba alpha channel as 1.
 
 (asset-material-both_side)=
-* **`both_side`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`both_side`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   Whether geometries using this material render both front and back faces.
 
 (asset-material-emissionintensity)=
-* **`emissionintensity`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`emissionintensity`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Emission intensity multiplier applied on top of the emission color.
 
 (asset-material-detailpara)=
-* **`detailpara`** [ <span class="badge array">real(4)</span> | <span class="badge required">Required</span> | **Default:** `1. 1. 1. 1.` ]
+* **`detailpara`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
 
   Detail normal map parameters packed as four
    floats: x = detail normal map u scale, y = detail normal map v scale,
    z = normal strength, w = padding.
 
 (asset-material-depthbias)=
-* **`depthbias`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`depthbias`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Depth bias for rendering.
 
 (asset-material-castshadow)=
-* **`castshadow`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `true` ]
+* **`castshadow`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   Whether geometries using this material cast shadows.
 
@@ -1601,7 +1693,7 @@ Vertex data in source assets is often relative to coordinate frames whose
 **Attributes:**
 
 (asset-mesh-name)=
-* **`name`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
+* **`name`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   Name of the mesh, used for referencing. If omitted, the mesh name equals
    the file name without the path and extension.
@@ -1672,7 +1764,7 @@ Vertex data in source assets is often relative to coordinate frames whose
 <div class="motphys-extension-label">MPEX</div>
 
 (asset-mesh-acd)=
-* **`acd`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`acd`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   Override whether this mesh asset participates in convex decomposition.
 
@@ -1722,7 +1814,7 @@ As with all other assets, a texture must have a name in order to be
    texturedir attribute of the compiler element regarding the file path.
 
 (asset-texture-builtin)=
-* **`builtin`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `none` ]
+* **`builtin`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `none` | `gradient` | `checker` | `flat` | `dynamic` ]
 
@@ -1740,19 +1832,19 @@ As with all other assets, a texture must have a name in order to be
    relevant.
 
 (asset-texture-rgb1)=
-* **`rgb1`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.8 0.8 0.8` ]
+* **`rgb1`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   The first color used for procedural texture generation. This color is
    also used to fill missing sides of cube and skybox textures loaded from
    files. The components should be in the range [0 1].
 
 (asset-texture-rgb2)=
-* **`rgb2`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.5 0.5 0.5` ]
+* **`rgb2`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   The second color used for procedural texture generation.
 
 (asset-texture-width)=
-* **`width`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`width`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The width of a procedural texture, i.e., the number of columns in the
    image. Larger values usually result in higher quality images. For
@@ -1791,7 +1883,7 @@ As with all other assets, a texture must have a name in order to be
   The color used for procedural texture markings.
 
 (asset-texture-nchannel)=
-* **`nchannel`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `3` ]
+* **`nchannel`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   The number of channels in the texture image file. This allows loading
    4-channel textures (RGBA) or single-channel textures (e.g., for
@@ -1866,14 +1958,14 @@ For collision detection, a height field is treated as a union of triangular
    nrow or ncol to non-zero values results in a compile error.
 
 (asset-hfield-nrow)=
-* **`nrow`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`nrow`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Specifies the number of rows in the elevation data matrix. A value of 0 means
    that the data will be loaded from a file, which will be used to infer
    the size of the matrix.
 
 (asset-hfield-ncol)=
-* **`ncol`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`ncol`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   This attribute specifies the number of columns in the elevation data
    matrix.
@@ -1910,8 +2002,6 @@ For collision detection, a height field is treated as a union of triangular
 
 <div class="motphys-extension-block">
 
-<p class="motphys-pro-license-note">🔒 This feature requires a commercial or academic license. <a class="pro-license-btn">Contact Motphys</a></p>
-
 This element creates a reusable Gaussian cloud asset.
 
 **Attributes:**
@@ -1926,10 +2016,40 @@ This element creates a reusable Gaussian cloud asset.
 
   Gaussian cloud file path.
 
+(asset-gsplat-max_sh_degree)=
+* **`max_sh_degree`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
+
+  Highest loaded spherical harmonic degree (0 to 3, or auto). Defaults to DC only.
+
 (asset-gsplat-content_type)=
 * **`content_type`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   Optional media type of the Gaussian cloud file.
+
+<div class="motphys-extension-block">
+<div class="motphys-extension-label">MPEX</div>
+
+<p class="motphys-pro-license-note">🔒 This feature requires a commercial or academic license. <a class="pro-license-btn">Contact Motphys</a></p>
+
+(asset-gsplat-proxymesh)=
+* **`proxymesh`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
+
+  Mesh asset used as the depth and normal surface for this entire cloud.
+
+(asset-gsplat-normal)=
+* **`normal`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `file` ]
+
+  **Choice:** [ `file` | `smooth` | `shortest_axis` ]
+
+  Normal source for High and Low quality. Missing or invalid file normals fall back to
+   smoothing.
+
+(asset-gsplat-surface)=
+* **`surface`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+
+  Read optional per-splat surface properties from the PLY asset.
+
+</div>
 
 **Parent Elements**: [`asset`](#asset)
 
@@ -1982,34 +2102,34 @@ This is a MotrixSim extension to MJCF. It contains reusable model and scan attri
   Name used by sensor instances to reference this profile.
 
 (asset-lidar-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `100.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Maximum ray distance in meters.
 
 (asset-lidar-pattern)=
-* **`pattern`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `grid` ]
+* **`pattern`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `grid` | `rings` ]
 
   Geometric scan pattern.
 
 (asset-lidar-hscan)=
-* **`hscan`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `1` ]
+* **`hscan`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Number of horizontal azimuth samples for grid and rings patterns.
 
 (asset-lidar-vscan)=
-* **`vscan`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `1` ]
+* **`vscan`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Number of vertical elevation samples for the grid pattern.
 
 (asset-lidar-hrange)=
-* **`hrange`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0` ]
+* **`hrange`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   Horizontal azimuth range in degrees.
 
 (asset-lidar-vrange)=
-* **`vrange`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0` ]
+* **`vrange`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   Vertical elevation range in degrees for the grid pattern.
 
@@ -2312,6 +2432,9 @@ This element creates a joint. A joint creates motion degrees of freedom between 
 Free joints do not have a position within the body frame and cannot have limits. Ball joints
  cannot be combined with other rotational joints in the same body. The axis attribute is ignored
  for free and ball joints.
+
+ A screw joint with no inherited or explicit `screwthreadangle` uses a 30-degree half-angle
+ in both compiler angle modes.
 ```
 
 **Attributes:**
@@ -2327,46 +2450,49 @@ Free joints do not have a position within the body frame and cannot have limits.
   Defaults class for setting unspecified attributes.
 
 (worldbody-joint-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   -
 
 (worldbody-joint-type)=
-* **`type`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `hinge` ]
+* **`type`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
-  **Choice:** [ `free` | `ball` | `slide` | `hinge` ]
+  **Choice:** [ `free` | `ball` | `slide` | `hinge` | `screw` ]
 
   Type of the joint. The keywords have the following meaning: the free type creates a free
    \"joint\" with three translational and three rotational degrees of freedom making the body
    floating; the ball type creates a ball joint with three rotational degrees of freedom; the
    slide type creates a sliding or prismatic joint with one translational degree of freedom;
    the hinge type creates a hinge joint with one rotational degree of freedom.
+   The MPEX screw type couples rotation and translation along the same axis.
 
 (worldbody-joint-axis)=
-* **`axis`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 1.0` ]
+* **`axis`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   This attribute specifies the axis of rotation for hinge joints and the direction of
    translation for slide joints. It is ignored for free and ball joints. The vector specified
    here is automatically normalized to unit length as long as its length is greater than
-   10E-14; otherwise a compile error is generated.
+   10E-14; otherwise a compile error is generated. For MPEX screw joints the axis defines
+   both the rotation and translation direction and must be normalizable.
 
 (worldbody-joint-pos)=
-* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Position of the joint, specified in the frame of the body where the joint is defined. For
    free joints this attribute is ignored.
 
 (worldbody-joint-ref)=
-* **`ref`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`ref`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
-  The reference position or angle of the joint. This attribute is only used for slide and
-   hinge joints. It defines the joint value corresponding to the initial model configuration.
-   Note that the initial configuration itself is unmodified, only the value of the joint at
+  The reference position or angle of the joint. This attribute is used for slide, hinge and
+   MPEX screw joints. Hinge and screw references follow the compiler angle unit. It
+   defines the joint value corresponding to the initial model configuration. Note that the
+   initial configuration itself is unmodified, only the value of the joint at
    this configuration. The amount of spatial transformation that the joint applies at runtime
    equals the current joint value stored in the DOF positions minus this reference value.
 
 (worldbody-joint-margin)=
-* **`margin`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`margin`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The distance threshold below which limits become active. The constraint solver normally
    generates forces as soon as a constraint becomes active, even if the margin parameter makes
@@ -2377,15 +2503,15 @@ Free joints do not have a position within the body frame and cannot have limits.
 * **`range`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   The joint limits. Limits can be imposed on all joint types except for free joints. For
-   hinge and ball joints, the range is specified in degrees or radians depending on the angle
-   attribute of the compiler element. For ball joints, the limit is imposed on the angle of
-   rotation (relative to the reference configuration) regardless of the axis of rotation. Only
-   the second range parameter is used for ball joints; the first range parameter should be set
-   to 0. Setting this attribute without specifying limited is an error if autolimits is
-   \"false\" in the compiler element.
+   hinge, ball and MPEX screw joints, the range is specified in degrees or radians depending
+   on the angle attribute of the compiler element. For ball joints, the limit is imposed
+   on the angle of rotation (relative to the reference configuration) regardless of the
+   axis of rotation. Only the second range parameter is used for ball joints; the first
+   range parameter should be set to 0. Setting this attribute without specifying limited
+   is an error if autolimits is \"false\" in the compiler element.
 
 (worldbody-joint-limited)=
-* **`limited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`limited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -2398,21 +2524,23 @@ Free joints do not have a position within the body frame and cannot have limits.
 * **`actuatorfrcrange`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   Range for clamping total actuator forces acting on this joint. It is available only for
-   scalar joints (hinge and slider) and ignored for ball and free joints. The compiler expects
-   the first value to be smaller than the second value. Setting this attribute without
-   specifying actuatorfrclimited is an error if compiler-autolimits is \"false\".
+   scalar joints (hinge, slide and MPEX screw) and ignored for ball and free joints. The
+   compiler expects the first value to be smaller than the second value. Setting this
+   attribute without specifying actuatorfrclimited is an error if compiler-autolimits is
+   \"false\".
 
 (worldbody-joint-actuatorfrclimited)=
-* **`actuatorfrclimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`actuatorfrclimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
   This attribute specifies whether actuator forces acting on the joint should be clamped. It
-   is available only for scalar joints (hinge and slider) and ignored for ball and free
-   joints. This attribute interacts with the actuatorfrcrange attribute. If this attribute
-   is \"false\", actuator force clamping is disabled. If it is \"true\", actuator force
-   clamping is enabled. If this attribute is \"auto\", and autolimits is set in the compiler
-   element, actuator force clamping will be enabled if actuatorfrcrange is defined.
+   is available only for scalar joints (hinge, slide and MPEX screw) and ignored for ball and
+   free joints. This attribute interacts with the actuatorfrcrange attribute. If this
+   attribute is \"false\", actuator force clamping is disabled. If it is \"true\", actuator
+   force clamping is enabled. If this attribute is \"auto\", and autolimits is set in the
+   compiler element, actuator force clamping will be enabled if actuatorfrcrange is
+   defined.
 
 (worldbody-joint-springdamper)=
 * **`springdamper`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
@@ -2431,7 +2559,7 @@ Free joints do not have a position within the body frame and cannot have limits.
    → See [solver parameters](#solver-attrs-solref).
 
 (worldbody-joint-solimplimit)=
-* **`solimplimit`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimplimit`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Solver impedance parameters for joint limits.
    → See [solver parameters](#solver-attrs-solimp).
@@ -2444,7 +2572,7 @@ Free joints do not have a position within the body frame and cannot have limits.
    forces.
 
 (worldbody-joint-springref)=
-* **`springref`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`springref`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The joint position or angle in which the joint spring (if any) achieves equilibrium. All
    spring reference values specified with this attribute are collected into the spring
@@ -2452,7 +2580,7 @@ Free joints do not have a position within the body frame and cannot have limits.
    all tendons.
 
 (worldbody-joint-armature)=
-* **`armature`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`armature`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Additional inertia associated with movement of the joint that is not due to body mass. This
    added inertia is usually due to a rotor (a.k.a armature) spinning faster than the joint
@@ -2474,24 +2602,56 @@ Free joints do not have a position within the body frame and cannot have limits.
    implicitly.
 
 (worldbody-joint-frictionloss)=
-* **`frictionloss`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`frictionloss`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Friction loss due to dry friction. This value is the same for all degrees of freedom
    created by this joint. Semantically friction loss does not make sense for free joints, but
    the compiler allows it. To enable friction loss, set this attribute to a positive value.
 
 (worldbody-joint-solreffriction)=
-* **`solreffriction`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `0.02 1.0` ]
+* **`solreffriction`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   -
 
 (worldbody-joint-solimpfriction)=
-* **`solimpfriction`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimpfriction`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   -
 
 <div class="motphys-extension-block">
 <div class="motphys-extension-label">MPEX</div>
+
+(worldbody-joint-implicit)=
+* **`implicit`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
+
+  Whether the joint spring stiffness is integrated implicitly. When true, the stiffness is
+   folded into the effective damping as `damping + timestep * stiffness`, which keeps stiff
+   springs stable at large time steps at the cost of extra numerical dissipation. Only
+   affects hinge and slide joints with a spring.
+
+(worldbody-joint-pitch)=
+* **`pitch`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Signed translation along the screw axis in metres per radian, independent of the
+   compiler's angle units. One revolution advances by 2π times this value.
+
+(worldbody-joint-screwthreadfriction)=
+* **`screwthreadfriction`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Finite, nonnegative Coulomb friction coefficient of the screw threads. Zero disables
+   load-dependent screw thread friction.
+
+(worldbody-joint-screwthreadradius)=
+* **`screwthreadradius`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Finite, nonnegative effective screw thread radius in metres. A screw joint with positive
+   screw thread friction requires a positive radius.
+
+(worldbody-joint-screwthreadangle)=
+* **`screwthreadangle`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Screw thread flank half-angle in the compiler's angle units, from zero up to but excluding
+   90 degrees (π/2 radians).
 
 (worldbody-joint-hardlimit)=
 * **`hardlimit`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
@@ -2598,7 +2758,7 @@ The `xyaxes` orientation attribute is semantically convenient for cameras, as th
   Defaults class for setting unspecified attributes.
 
 (worldbody-camera-mode)=
-* **`mode`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `fixed` ]
+* **`mode`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `fixed` | `track` | `trackcom` | `targetbody` | `targetbodycom` ]
 
@@ -2632,13 +2792,13 @@ The `xyaxes` orientation attribute is semantically convenient for cameras, as th
    attribute is ignored.
 
 (worldbody-camera-orthographic)=
-* **`orthographic`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`orthographic`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   Whether the camera uses a perspective (the default) or orthographic projection. Setting
    this attribute to orthographic changes the semantic of the fovy attribute.
 
 (worldbody-camera-fovy)=
-* **`fovy`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `45.0` ]
+* **`fovy`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Vertical field-of-view of the camera. If the camera uses a perspective projection, the
    field-of-view is expressed in degrees, regardless of the global compiler/angle setting. If
@@ -2648,7 +2808,7 @@ The `xyaxes` orientation attribute is semantically convenient for cameras, as th
    given the window size and the vertical field of view.
 
 (worldbody-camera-pos)=
-* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Position of the camera frame.
 
@@ -2684,7 +2844,7 @@ The `xyaxes` orientation attribute is semantically convenient for cameras, as th
    → See [rotation representation](#rotation-attrs-zaxis).
 
 (worldbody-camera-resolution)=
-* **`resolution`** [ <span class="badge array">int(2)</span> | <span class="badge required">Required</span> | **Default:** `1 1` ]
+* **`resolution`** [ <span class="badge array">int(2)</span> | <span class="badge optional">Optional</span> ]
 
   Resolution of the camera in pixels [width height]. Following the official MJCF
    convention, an absent attribute defaults to \"1 1\" via the fill getter.
@@ -2701,24 +2861,24 @@ The `xyaxes` orientation attribute is semantically convenient for cameras, as th
 <div class="motphys-extension-label">MPEX</div>
 
 (worldbody-camera-trackposspeed)=
-* **`trackposspeed`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`trackposspeed`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Motphys-only extension. When not zero, the camera will move to target pose with this speed.
 
 (worldbody-camera-trackrotspeed)=
-* **`trackrotspeed`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`trackrotspeed`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Motphys-only extension. When not zero, the camera will rotate to target pose with this
    speed.
 
 (worldbody-camera-znear)=
-* **`znear`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`znear`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Motphys-only extension. The near clipping plane distance. If not specified, it will be
    automatically computed.
 
 (worldbody-camera-zfar)=
-* **`zfar`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`zfar`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Motphys-only extension. The far clipping plane distance. If not specified, it will be
    automatically computed.
@@ -2747,7 +2907,7 @@ This element introduces a local coordinate frame without making it a distinct ph
   Child class for setting unspecified attributes.
 
 (worldbody-frame-pos)=
-* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Position of the frame.
 
@@ -2823,7 +2983,7 @@ The following MJCF attributes are not currently supported:
   Defaults class for setting unspecified attributes.
 
 (worldbody-geom-type)=
-* **`type`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `sphere` ]
+* **`type`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `plane` | `hfield` | `sphere` | `capsule` | `cylinder` | `box` | `ellipsoid` | `mesh` | `sdf` ]
 
@@ -2839,7 +2999,7 @@ The following MJCF attributes are not currently supported:
    attribute.
 
 (worldbody-geom-contype)=
-* **`contype`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `1` ]
+* **`contype`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   This attribute and the next specify 32-bit integer bitmasks used for contact filtering of
    dynamically generated contact pairs. Two geoms can collide if the contype of one geom is
@@ -2847,7 +3007,7 @@ The following MJCF attributes are not currently supported:
    two bitmasks have a common bit set to 1.
 
 (worldbody-geom-condim)=
-* **`condim`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `3` ]
+* **`condim`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   The dimensionality of the contact space for a dynamically generated contact pair is set to
    the maximum of the condim values of the two participating geoms. The allowed values and
@@ -2858,8 +3018,14 @@ The following MJCF attributes are not currently supported:
    rotation around the two axes of the tangent plane, the latter being useful for preventing
    objects from rolling indefinitely.
 
+(worldbody-geom-surfacevel)=
+* **`surfacevel`** [ <span class="badge array">real(6)</span> | <span class="badge optional">Optional</span> ]
+
+  Additional geom-local surface velocity [vx vy vz wx wy wz]. Angular velocity is
+   about the geom origin. Defaults to zero and participates in geom default classes.
+
 (worldbody-geom-conaffinity)=
-* **`conaffinity`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `1` ]
+* **`conaffinity`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Bitmask for contact filtering; see contype above.
 
@@ -2874,7 +3040,7 @@ The following MJCF attributes are not currently supported:
    reference to the mesh used for fitting.
 
 (worldbody-geom-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   This attribute specifies an integer group to which the geom belongs. The only effect on
    the physics is at compile time, when body masses and inertias are inferred from geoms
@@ -2894,7 +3060,7 @@ The following MJCF attributes are not currently supported:
    half-size perpendicular to the elongation direction).
 
 (worldbody-geom-priority)=
-* **`priority`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`priority`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   The geom priority determines how the properties of two colliding geoms are combined to
    form the properties of the contact. This interacts with the solmix attribute. When the
@@ -2911,7 +3077,7 @@ The following MJCF attributes are not currently supported:
    while the remaining material properties are still applied.
 
 (worldbody-geom-rgba)=
-* **`rgba`** [ <span class="badge array">real(4)</span> | <span class="badge required">Required</span> | **Default:** `0.5 0.5 0.5 1.0` ]
+* **`rgba`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
 
   Instead of creating material assets and referencing them, this attribute can be used to
    set color and transparency only. This is not as flexible as the material mechanism, but
@@ -2919,7 +3085,7 @@ The following MJCF attributes are not currently supported:
    from the internal default, it takes precedence over the material.
 
 (worldbody-geom-friction)=
-* **`friction`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1.0 0.005 0.0001` ]
+* **`friction`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Contact friction parameters for dynamically generated contact pairs. The first number is
    the sliding friction, acting along both axes of the tangent plane. The second number is
@@ -2937,7 +3103,7 @@ The following MJCF attributes are not currently supported:
    necessary; at runtime only the body inertial properties affect the simulation.
 
 (worldbody-geom-density)=
-* **`density`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1000` ]
+* **`density`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Material density used to compute the geom mass and inertia. The computation is based on
    the geom shape and the assumption of uniform density. This attribute is used only when
@@ -2945,7 +3111,7 @@ The following MJCF attributes are not currently supported:
    (unless shellinertia is true, in which case it has semantics of mass per unit area).
 
 (worldbody-geom-margin)=
-* **`margin`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`margin`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Distance threshold below which contacts are detected and included in the global array
    the contact data. A contact is considered active only if the distance between the two geom
@@ -2954,7 +3120,7 @@ The following MJCF attributes are not currently supported:
    the margin plus the gap.
 
 (worldbody-geom-gap)=
-* **`gap`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`gap`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   This attribute is used to enable the generation of inactive contacts, i.e., contacts that
    are ignored by the constraint solver but are included in the contact data for the purpose
@@ -2976,7 +3142,7 @@ The following MJCF attributes are not currently supported:
    the segment around which the radius defines the capsule surface.
 
 (worldbody-geom-pos)=
-* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0. 0. 0.` ]
+* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Position of the geom, specified in the frame of the body where the geom is defined.
 
@@ -3011,7 +3177,7 @@ The following MJCF attributes are not currently supported:
    → See [rotation representation](#rotation-attrs-zaxis).
 
 (worldbody-geom-solmix)=
-* **`solmix`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1.0` ]
+* **`solmix`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   This attribute specifies the weight used for averaging of contact parameters, and
    interacts with the priority attribute. When two geoms with equal priority collide, their
@@ -3019,13 +3185,13 @@ The following MJCF attributes are not currently supported:
    for the other.
 
 (worldbody-geom-solref)=
-* **`solref`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `0.02 1.0` ]
+* **`solref`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   Solver reference parameters for contact simulation.
    → See [solver parameters](#solver-attrs-solref).
 
 (worldbody-geom-solimp)=
-* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Solver impedance parameters for contact simulation.
    → See [solver parameters](#solver-attrs-solimp).
@@ -3046,8 +3212,6 @@ The following MJCF attributes are not currently supported:
 
 <div class="motphys-extension-block">
 
-<p class="motphys-pro-license-note">🔒 This feature requires a commercial or academic license. <a class="pro-license-btn">Contact Motphys</a></p>
-
 A Gaussian cloud instance attached to the world or a body.
 
 **Attributes:**
@@ -3063,7 +3227,7 @@ A Gaussian cloud instance attached to the world or a body.
   Gaussian cloud asset name.
 
 (worldbody-gsplat-pos)=
-* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Position of the Gaussian cloud frame.
 
@@ -3093,22 +3257,22 @@ A Gaussian cloud instance attached to the world or a body.
   Orientation of the Gaussian cloud frame via Z axis direction.
 
 (worldbody-gsplat-scale)=
-* **`scale`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `1.0 1.0 1.0` ]
+* **`scale`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Per-axis instance scale.
 
 (worldbody-gsplat-opacity)=
-* **`opacity`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1.0` ]
+* **`opacity`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Opacity multiplier.
 
 (worldbody-gsplat-splatscale)=
-* **`splatscale`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1.0` ]
+* **`splatscale`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Gaussian covariance scale multiplier.
 
 (worldbody-gsplat-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Visibility group.
 
@@ -3148,7 +3312,7 @@ To create a fixed light that does not move with any body, define it in the world
   Defaults class for setting unspecified attributes.
 
 (worldbody-light-mode)=
-* **`mode`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `fixed` ]
+* **`mode`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `fixed` | `track` | `trackcom` | `targetbody` | `targetbodycom` ]
 
@@ -3171,7 +3335,7 @@ To create a fixed light that does not move with any body, define it in the world
    modes. In all other modes this attribute is ignored.
 
 (worldbody-light-type)=
-* **`type`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `spot` ]
+* **`type`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `spot` | `point` | `directional` ]
 
@@ -3179,13 +3343,13 @@ To create a fixed light that does not move with any body, define it in the world
    lights.
 
 (worldbody-light-directional)=
-* **`directional`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`directional`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   This is a deprecated legacy attribute. Please use the type attribute instead. If set to
    \"true\", and no type is specified, this will change the light type to be directional.
 
 (worldbody-light-castshadow)=
-* **`castshadow`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `true` ]
+* **`castshadow`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   If this attribute is \"true\" the light will cast shadows. More precisely, the geoms
    illuminated by the light will cast shadows, however this is a property of lights rather
@@ -3201,59 +3365,59 @@ To create a fixed light that does not move with any body, define it in the world
    from the camera viewpoint, using the depth texture to create shadows.
 
 (worldbody-light-dir)=
-* **`dir`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 -1.0` ]
+* **`dir`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Direction of the light.
 
 (worldbody-light-pos)=
-* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Position of the light. This attribute only affects the rendering for spotlights, but it
    should also be defined for directional lights because they are rendered as decorative
    elements.
 
 (worldbody-light-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `45.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Cutoff angle for spotlights, always in degrees regardless of the global angle setting.
 
 (worldbody-light-range)=
-* **`range`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `10.0` ]
+* **`range`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The effective range of the light. Objects further than this distance from the light
    position will not be illuminated by this light. This only applies to spotlights.
 
 (worldbody-light-bulbradius)=
-* **`bulbradius`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.02` ]
+* **`bulbradius`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The radius of the light source which can affect shadow softness depending on the renderer.
    This only applies to spotlights.
 
 (worldbody-light-attenuation)=
-* **`attenuation`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `1.0 0.0 0.0` ]
+* **`attenuation`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   The constant, linear and quadratic attenuation coefficients for Phong lighting. The default
    corresponds to no attenuation.
 
 (worldbody-light-intensity)=
-* **`intensity`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`intensity`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The intensity of the light source, measured in candela, used for physically-based lighting
    models. This is unused by the default Phong lighting model.
 
 (worldbody-light-ambient)=
-* **`ambient`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`ambient`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   The ambient color of the light, used by the default Phong lighting model.
 
 (worldbody-light-diffuse)=
-* **`diffuse`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.7 0.7 0.7` ]
+* **`diffuse`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   The color of the light. For the Phong (default) lighting model, this defines the diffuse
    color of the light.
 
 (worldbody-light-specular)=
-* **`specular`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.3 0.3 0.3` ]
+* **`specular`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   The specular color of the light, used by the default Phong lighting model.
 
@@ -3261,13 +3425,13 @@ To create a fixed light that does not move with any body, define it in the world
 <div class="motphys-extension-label">MPEX</div>
 
 (worldbody-light-innerangle)=
-* **`innerangle`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `35.0` ]
+* **`innerangle`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   ----------Motphys Only----------
    Cutoff angle for spotlights in degrees as inner angle. Motphys-only extension.
 
 (worldbody-light-nearz)=
-* **`nearz`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.1` ]
+* **`nearz`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The distance from the light to the near Z plane in the shadow map. Motphys-only extension.
 
@@ -3280,6 +3444,18 @@ To create a fixed light that does not move with any body, define it in the world
 * **`normalbias`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Shadow query normal offset scaled by shadow texel size. Motphys-only extension.
+
+</div>
+
+<div class="motphys-extension-block">
+<div class="motphys-extension-label">MPEX</div>
+
+<p class="motphys-pro-license-note">🔒 This feature requires a commercial or academic license. <a class="pro-license-btn">Contact Motphys</a></p>
+
+(worldbody-light-cast3dgsshadow)=
+* **`cast3dgsshadow`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
+
+  Whether 3D Gaussian splats contribute to this light's shadow map in High and Proxy modes.
 
 </div>
 
@@ -3346,7 +3522,7 @@ Sites do not participate in collision detection. Only a subset of geom types are
   Defaults class for setting unspecified attributes.
 
 (worldbody-site-type)=
-* **`type`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `sphere` ]
+* **`type`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `sphere` | `capsule` | `cylinder` | `box` ]
 
@@ -3354,7 +3530,7 @@ Sites do not participate in collision detection. Only a subset of geom types are
    zone for touch sensors.
 
 (worldbody-site-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Integer group to which the site belongs. This attribute can be used for custom tags. It is
    also used by the visualizer to enable and disable the rendering of entire groups of sites.
@@ -3365,7 +3541,7 @@ Sites do not participate in collision detection. Only a subset of geom types are
   Material used to specify the visual properties of the site.
 
 (worldbody-site-rgba)=
-* **`rgba`** [ <span class="badge array">real(4)</span> | <span class="badge required">Required</span> | **Default:** `0.5 0.5 0.5 1.0` ]
+* **`rgba`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
 
   Color and transparency. If this value is different from the internal default, it overrides
    the corresponding material properties.
@@ -3387,7 +3563,7 @@ Sites do not participate in collision detection. Only a subset of geom types are
    remaining position and orientation-related attributes are ignored.
 
 (worldbody-site-pos)=
-* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`pos`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Position of the site frame.
 
@@ -3443,7 +3619,7 @@ The most important parameter affecting the speed-accuracy trade-off is `timestep
 **Attributes:**
 
 (option-timestep)=
-* **`timestep`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.002` ]
+* **`timestep`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The simulation time step in seconds. This is the single most important parameter affecting
    the speed-accuracy trade-off which is inherent in every physics simulation. Smaller values
@@ -3456,14 +3632,14 @@ The most important parameter affecting the speed-accuracy trade-off is `timestep
    made as large as possible.
 
 (option-gravity)=
-* **`gravity`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 -9.81` ]
+* **`gravity`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Gravitational acceleration vector. In the default world orientation the Z-axis points up,
    which is the convention used throughout the simulation stack and is not recommended to
    deviate from.
 
 (option-iterations)=
-* **`iterations`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `100` ]
+* **`iterations`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Maximum number of iterations of the constraint solver. When the warmstart flag is enabled
    (which is the default), accurate results are obtained with fewer iterations. Larger and
@@ -3472,7 +3648,7 @@ The most important parameter affecting the speed-accuracy trade-off is `timestep
    simulation data.
 
 (option-tolerance)=
-* **`tolerance`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1e-8` ]
+* **`tolerance`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Tolerance threshold used for early termination of the iterative solver. For PGS, the
    threshold is applied to the cost improvement between two iterations. For CG and Newton, it
@@ -3498,7 +3674,7 @@ The most important parameter affecting the speed-accuracy trade-off is `timestep
    pairs when contact override is enabled.
 
 (option-o_margin)=
-* **`o_margin`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`o_margin`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   This attribute replaces the margin parameter of all active contact pairs when Contact
    override is enabled. Otherwise the element-specific margin attribute of geom or pair is
@@ -3506,13 +3682,13 @@ The most important parameter affecting the speed-accuracy trade-off is `timestep
    have a global override.
 
 (option-sdf_iterations)=
-* **`sdf_iterations`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `10` ]
+* **`sdf_iterations`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Number of iterations per starting point used for finding contacts with Signed Distance
    Field collisions.
 
 (option-sdf_initpoints)=
-* **`sdf_initpoints`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `50` ]
+* **`sdf_initpoints`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Number of starting points used for finding contacts with Signed Distance Field collisions
 
@@ -3520,7 +3696,7 @@ The most important parameter affecting the speed-accuracy trade-off is `timestep
 <div class="motphys-extension-label">MPEX</div>
 
 (option-sdf_max_contacts)=
-* **`sdf_max_contacts`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `12` ]
+* **`sdf_max_contacts`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Maximum number of contact points retained per shape pair in Signed Distance Field
    collisions. Valid values are 1 to 15.
@@ -3551,7 +3727,7 @@ In the XML, the separation between disableflags and enableflags is not made expl
 **Attributes:**
 
 (option-flag-constraint)=
-* **`constraint`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `enable` ]
+* **`constraint`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
@@ -3562,14 +3738,14 @@ In the XML, the separation between disableflags and enableflags is not made expl
    performed.
 
 (option-flag-equality)=
-* **`equality`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `enable` ]
+* **`equality`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
   When set to disable, all standard computations related to equality constraints are skipped.
 
 (option-flag-frictionloss)=
-* **`frictionloss`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `enable` ]
+* **`frictionloss`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
@@ -3577,7 +3753,7 @@ In the XML, the separation between disableflags and enableflags is not made expl
    skipped.
 
 (option-flag-limit)=
-* **`limit`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `enable` ]
+* **`limit`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
@@ -3585,7 +3761,7 @@ In the XML, the separation between disableflags and enableflags is not made expl
    constraints are skipped.
 
 (option-flag-contact)=
-* **`contact`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `enable` ]
+* **`contact`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
@@ -3593,7 +3769,7 @@ In the XML, the separation between disableflags and enableflags is not made expl
    constraints are skipped.
 
 (option-flag-gravity)=
-* **`gravity`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `enable` ]
+* **`gravity`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
@@ -3602,7 +3778,7 @@ In the XML, the separation between disableflags and enableflags is not made expl
    is used again.
 
 (option-flag-actuation)=
-* **`actuation`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `enable` ]
+* **`actuation`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
@@ -3611,14 +3787,14 @@ In the XML, the separation between disableflags and enableflags is not made expl
    simulation.
 
 (option-flag-refsafe)=
-* **`refsafe`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `enable` ]
+* **`refsafe`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
   -
 
 (option-flag-override)=
-* **`override`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `disable` ]
+* **`override`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `disable` | `enable` ]
 
@@ -3674,14 +3850,14 @@ An adhesion actuator's length is always 0. ctrlrange is required and must be non
   Active defaults class for setting unspecified attributes.
 
 (actuator-adhesion-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Integer group to which the actuator belongs. This attribute can be used for custom
    tags. It is also used by the visualizer to enable and disable the rendering of
    entire groups of actuators.
 
 (actuator-adhesion-ctrllimited)=
-* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -3693,7 +3869,7 @@ An adhesion actuator's length is always 0. ctrlrange is required and must be non
    option/flag.
 
 (actuator-adhesion-forcelimited)=
-* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -3717,7 +3893,7 @@ An adhesion actuator's length is always 0. ctrlrange is required and must be non
    autolimits is \"false\" in compiler.
 
 (actuator-adhesion-gear)=
-* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1. 0. 0. 0. 0. 0.` ]
+* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Scales the length (and consequently moment arms, velocity and force) of the
    actuator, for all transmission types. It is different from the gain in the force
@@ -3751,7 +3927,7 @@ An adhesion actuator's length is always 0. ctrlrange is required and must be non
    required.
 
 (actuator-adhesion-gain)=
-* **`gain`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1.0` ]
+* **`gain`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Gain of the adhesion actuator, in units of force. The total adhesion force applied by
    the actuator is the control value multiplied by the gain. This force is distributed
@@ -3785,14 +3961,14 @@ This element creates a general actuator, providing full access to all actuator c
   Active defaults class for setting unspecified attributes.
 
 (actuator-general-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Integer group to which the actuator belongs. This attribute can be used for custom
    tags. It is also used by the visualizer to enable and disable the rendering of
    entire groups of actuators.
 
 (actuator-general-ctrllimited)=
-* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -3804,7 +3980,7 @@ This element creates a general actuator, providing full access to all actuator c
    option/flag.
 
 (actuator-general-forcelimited)=
-* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -3828,7 +4004,7 @@ This element creates a general actuator, providing full access to all actuator c
    autolimits is \"false\" in compiler.
 
 (actuator-general-gear)=
-* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1. 0. 0. 0. 0. 0.` ]
+* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Scales the length (and consequently moment arms, velocity and force) of the
    actuator, for all transmission types. It is different from the gain in the force
@@ -3856,7 +4032,7 @@ This element creates a general actuator, providing full access to all actuator c
    used.
 
 (actuator-general-dyntype)=
-* **`dyntype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `none` ]
+* **`dyntype`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `none` | `integrator` | `filter` | `filterexact` | `muscle` | `user` ]
 
@@ -3866,7 +4042,7 @@ This element creates a general actuator, providing full access to all actuator c
    filterexact (like filter but with exact integration).
 
 (actuator-general-gaintype)=
-* **`gaintype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `fixed` ]
+* **`gaintype`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `fixed` | `affine` | `muscle` | `user` ]
 
@@ -3875,7 +4051,7 @@ This element creates a general actuator, providing full access to all actuator c
    gainprm[1]*length + gainprm[2]*velocity).
 
 (actuator-general-biastype)=
-* **`biastype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `none` ]
+* **`biastype`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `none` | `affine` | `muscle` | `user` ]
 
@@ -3884,7 +4060,7 @@ This element creates a general actuator, providing full access to all actuator c
    biasprm[1]*length + biasprm[2]*velocity).
 
 (actuator-general-dynprm)=
-* **`dynprm`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.` ]
+* **`dynprm`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Activation dynamics parameters. The built-in activation types (except for muscle)
    use only the first parameter, but additional parameters are provided in case user
@@ -3892,7 +4068,7 @@ This element creates a general actuator, providing full access to all actuator c
    by the parser, so the user can enter as many parameters as needed.
 
 (actuator-general-gainprm)=
-* **`gainprm`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.` ]
+* **`gainprm`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Gain parameters. The built-in gain types (except for muscle) use only the first
    parameter, but additional parameters are provided in case user callbacks implement a
@@ -3900,20 +4076,20 @@ This element creates a general actuator, providing full access to all actuator c
    user can enter as many parameters as needed.
 
 (actuator-general-biasprm)=
-* **`biasprm`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `0.; 10` ]
+* **`biasprm`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Bias parameters. The affine bias type uses three parameters. The length of this array
    is not enforced by the parser, so the user can enter as many parameters as needed.
 
 (actuator-general-actearly)=
-* **`actearly`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`actearly`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   If true, force computation will use the next value of the activation variable rather
    than the current one. Setting this flag reduces the delay between the control and
    accelerations by one time-step.
 
 (actuator-general-actlimited)=
-* **`actlimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`actlimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -3952,14 +4128,14 @@ This element creates a direct-drive actuator. It is one of the actuator shortcut
   Active defaults class for setting unspecified attributes.
 
 (actuator-motor-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Integer group to which the actuator belongs. This attribute can be used for custom
    tags. It is also used by the visualizer to enable and disable the rendering of
    entire groups of actuators.
 
 (actuator-motor-ctrllimited)=
-* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -3971,7 +4147,7 @@ This element creates a direct-drive actuator. It is one of the actuator shortcut
    option/flag.
 
 (actuator-motor-forcelimited)=
-* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -3995,7 +4171,7 @@ This element creates a direct-drive actuator. It is one of the actuator shortcut
    autolimits is \"false\" in compiler.
 
 (actuator-motor-gear)=
-* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1. 0. 0. 0. 0. 0.` ]
+* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Scales the length (and consequently moment arms, velocity and force) of the
    actuator, for all transmission types. It is different from the gain in the force
@@ -4052,14 +4228,14 @@ This actuator cannot be combined with both ctrlrange and inheritrange simultaneo
   Active defaults class for setting unspecified attributes.
 
 (actuator-position-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Integer group to which the actuator belongs. This attribute can be used for custom
    tags. It is also used by the visualizer to enable and disable the rendering of
    entire groups of actuators.
 
 (actuator-position-ctrllimited)=
-* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -4071,7 +4247,7 @@ This actuator cannot be combined with both ctrlrange and inheritrange simultaneo
    option/flag.
 
 (actuator-position-forcelimited)=
-* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -4095,7 +4271,7 @@ This actuator cannot be combined with both ctrlrange and inheritrange simultaneo
    autolimits is \"false\" in compiler.
 
 (actuator-position-gear)=
-* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1. 0. 0. 0. 0. 0.` ]
+* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Scales the length (and consequently moment arms, velocity and force) of the
    actuator, for all transmission types. It is different from the gain in the force
@@ -4123,7 +4299,7 @@ This actuator cannot be combined with both ctrlrange and inheritrange simultaneo
    used.
 
 (actuator-position-kp)=
-* **`kp`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1.0` ]
+* **`kp`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Position feedback gain. Used internally as gainprm[0] and also negated into
    biasprm[1] to produce a restoring force proportional to position error.
@@ -4156,7 +4332,7 @@ This actuator cannot be combined with both ctrlrange and inheritrange simultaneo
    tendon transmissions which have range defined.
 
 (actuator-position-timeconst)=
-* **`timeconst`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`timeconst`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Time-constant of optional first-order filter. If larger than 0, the actuator will use
    the filterexact dynamics type, if 0 (the default), the actuator will use the none dynamics type.
@@ -4165,7 +4341,7 @@ This actuator cannot be combined with both ctrlrange and inheritrange simultaneo
 <div class="motphys-extension-label">MPEX</div>
 
 (actuator-position-implicit)=
-* **`implicit`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`implicit`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   Whether position stiffness uses implicit integration.
 
@@ -4203,14 +4379,14 @@ In order to create a PD controller, one has to define two actuators: a position 
   Active defaults class for setting unspecified attributes.
 
 (actuator-velocity-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Integer group to which the actuator belongs. This attribute can be used for custom
    tags. It is also used by the visualizer to enable and disable the rendering of
    entire groups of actuators.
 
 (actuator-velocity-ctrllimited)=
-* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`ctrllimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -4222,7 +4398,7 @@ In order to create a PD controller, one has to define two actuators: a position 
    option/flag.
 
 (actuator-velocity-forcelimited)=
-* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`forcelimited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -4246,7 +4422,7 @@ In order to create a PD controller, one has to define two actuators: a position 
    autolimits is \"false\" in compiler.
 
 (actuator-velocity-gear)=
-* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1. 0. 0. 0. 0. 0.` ]
+* **`gear`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   Scales the length (and consequently moment arms, velocity and force) of the
    actuator, for all transmission types. It is different from the gain in the force
@@ -4274,12 +4450,79 @@ In order to create a PD controller, one has to define two actuators: a position 
    used.
 
 (actuator-velocity-kv)=
-* **`kv`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1.0` ]
+* **`kv`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Velocity feedback gain. Used internally as gainprm[0] and also negated into
    biasprm[2] to produce a damping force proportional to velocity.
 
 **Parent Elements**: [`actuator`](#actuator), [`default`](#default)
+
+---
+
+(transmission)=
+### `transmission` <span class="badge mpex">MPEX</span>
+
+<div class="motphys-extension-block">
+
+Native Motrix transmissions between drive coordinates and contact surfaces.
+
+**Parent Elements**: [`mujoco`](#mujoco)
+
+**Child Elements**: [`surface`](#transmission-surface)
+
+</div>
+
+---
+
+(transmission-surface)=
+#### `surface` <span class="badge mpex">MPEX</span>
+
+<div class="motphys-extension-block">
+
+Mapping from a scalar joint velocity to additional geom-local surface motion.
+
+**Attributes:**
+
+(transmission-surface-name)=
+* **`name`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
+
+  Optional diagnostic name.
+
+(transmission-surface-geom)=
+* **`geom`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `""` ]
+
+  Target geometry name.
+
+(transmission-surface-joint)=
+* **`joint`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `""` ]
+
+  Scalar dynamical joint name.
+
+(transmission-surface-motion)=
+* **`motion`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
+
+  **Choice:** [ `translation` | `rotation` ]
+
+  Translation or rotation of the contact surface.
+
+(transmission-surface-axis)=
+* **`axis`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `` ]
+
+  Nonzero geom-local axis, normalized during compilation.
+
+(transmission-surface-origin)=
+* **`origin`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
+
+  Geom-local rotation origin; forbidden for translation.
+
+(transmission-surface-ratio)=
+* **`ratio`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Signed transmission ratio, with units determined by motion and joint type.
+
+**Parent Elements**: [`transmission`](#transmission)
+
+</div>
 
 ---
 
@@ -4303,7 +4546,7 @@ Settings that affect the visualizer.
 
 **Parent Elements**: [`mujoco`](#mujoco)
 
-**Child Elements**: [`headlight`](#visual-headlight), [`global`](#visual-global), [`quality`](#visual-quality), [`map`](#visual-map), [`rgba`](#visual-rgba), [`probe`](#visual-probe), [`ssao`](#visual-ssao), [`ssgi`](#visual-ssgi), [`tonemapping`](#visual-tonemapping)
+**Child Elements**: [`headlight`](#visual-headlight), [`global`](#visual-global), [`quality`](#visual-quality), [`map`](#visual-map), [`rgba`](#visual-rgba), [`fog`](#visual-fog), [`gsplat`](#visual-gsplat), [`probe`](#visual-probe), [`ssao`](#visual-ssao), [`ssgi`](#visual-ssgi), [`tonemapping`](#visual-tonemapping), [`bloom`](#visual-bloom)
 
 ---
 
@@ -4408,8 +4651,13 @@ Settings that affect the quality of rendering.
 
 **Attributes:**
 
+(visual-quality-numquads)=
+* **`numquads`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
+
+  Number of quads along each axis of a rendered plane.
+
 (visual-quality-shadowsize)=
-* **`shadowsize`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `1024` ]
+* **`shadowsize`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   This attribute specifies the size of the square texture used for directional and spot light
    shadow mapping. Higher values result is smoother shadows. The size of the area over
@@ -4417,7 +4665,7 @@ Settings that affect the quality of rendering.
    adjusted jointly.
 
 (visual-quality-pointshadowsize)=
-* **`pointshadowsize`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `512` ]
+* **`pointshadowsize`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   This attribute specifies the size of the square texture used for point light shadow
    mapping. Higher values result is smoother shadows. The size of the area over which a
@@ -4441,14 +4689,14 @@ Scaling quantities and fog settings that affect both visualization and built-in 
 **Attributes:**
 
 (visual-map-fogstart)=
-* **`fogstart`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`fogstart`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The start position of the linear fog, as a multiplier of the model extent. The visualizer
    can simulate linear fog, in the sense of OpenGL. The start position of the fog is the
    model extent multiplied by the value of this attribute.
 
 (visual-map-fogend)=
-* **`fogend`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`fogend`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The end position of the linear fog, as a multiplier of the model extent. The end position
    of the fog is the model extent multiplied by the value of this attribute.
@@ -4491,7 +4739,7 @@ Color and transparency settings for various decorative objects in the visualizer
 **Attributes:**
 
 (visual-rgba-fog)=
-* **`fog`** [ <span class="badge array">real(4)</span> | <span class="badge required">Required</span> | **Default:** `` ]
+* **`fog`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
 
   When fog is enabled, the color of all pixels fades towards the color specified here. The
    spatial extent of the fading is controlled by the fogstart and fogend attributes of the
@@ -4528,6 +4776,133 @@ Color and transparency settings for various decorative objects in the visualizer
 
 ---
 
+(visual-fog)=
+#### `fog` <span class="badge mpex">MPEX</span>
+
+<div class="motphys-extension-block">
+
+Distance fog settings in world length units.
+
+```{note}
+This Motphys extension overrides the official map and rgba fog fields as a whole.
+ Colors are sRGB artistic controls; atmospheric visibility uses 5% contrast.
+```
+
+**Attributes:**
+
+(visual-fog-mode)=
+* **`mode`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
+
+  **Choice:** [ `disabled` | `linear` | `atmospheric` ]
+
+  Mutually exclusive distance fog mode.
+
+(visual-fog-color)=
+* **`color`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
+
+  Fog color and opacity.
+
+(visual-fog-start)=
+* **`start`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Linear fog start distance in world length units.
+
+(visual-fog-end)=
+* **`end`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Linear fog end distance in world length units.
+
+(visual-fog-visibility)=
+* **`visibility`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Atmospheric visibility distance in world length units.
+
+(visual-fog-extinction)=
+* **`extinction`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
+
+  Atmospheric extinction color, an sRGB artistic control rather than density.
+
+(visual-fog-inscattering)=
+* **`inscattering`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
+
+  Atmospheric inscattering color, an sRGB artistic control rather than density.
+
+(visual-fog-directionallightcolor)=
+* **`directionallightcolor`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
+
+  Directional-light scattering color and opacity; zero opacity disables the contribution.
+
+(visual-fog-directionallightexponent)=
+* **`directionallightexponent`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Nonnegative exponent controlling the directional-light scattering lobe.
+
+**Parent Elements**: [`visual`](#visual)
+
+</div>
+
+---
+
+(visual-gsplat)=
+#### `gsplat` <span class="badge mpex">MPEX</span>
+
+<div class="motphys-extension-block">
+
+<p class="motphys-pro-license-note">🔒 This feature requires a commercial or academic license. <a class="pro-license-btn">Contact Motphys</a></p>
+
+Rendering path for Gaussian splats.
+
+**Attributes:**
+
+(visual-gsplat-quality)=
+* **`quality`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
+
+  **Choice:** [ `high` | `low` | `proxy` ]
+
+  Selects compute, rasterized, or mesh-proxy rendering.
+
+(visual-gsplat-occlusioncull)=
+* **`occlusioncull`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
+
+  Use historical depth to cull occluded splats during High camera projection.
+
+(visual-gsplat-selfshadow)=
+* **`selfshadow`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
+
+  Allow Gaussian splats to receive light shadows cast by Gaussian clouds during relighting.
+
+(visual-gsplat-opacitycull)=
+* **`opacitycull`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Cull splats whose opacity after instance scaling falls below this threshold.
+
+(visual-gsplat-cast3dgsshadow)=
+* **`cast3dgsshadow`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
+
+  Allow scene lights to include Gaussian casters in their shadow maps.
+
+(visual-gsplat-relighting)=
+* **`relighting`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
+
+  Shade Gaussian splats with scene PBR lighting. When off, modulate captured color by mesh
+   shadows.
+
+(visual-gsplat-brightnessmultiplier)=
+* **`brightnessmultiplier`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Multiply the linear RGB of Gaussian pixels during relighting.
+
+(visual-gsplat-nearcull)=
+* **`nearcull`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Distance from the near plane within which compute projection discards a splat.
+
+**Parent Elements**: [`visual`](#visual)
+
+</div>
+
+---
+
 (visual-probe)=
 #### `probe` <span class="badge mpex">MPEX</span>
 
@@ -4545,12 +4920,12 @@ Reflection probe settings.
   Texture asset name used as the reflection source for this probe.
 
 (visual-probe-position)=
-* **`position`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`position`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Position of the probe in world space.
 
 (visual-probe-scale)=
-* **`scale`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `1.0 1.0 1.0` ]
+* **`scale`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Scale of the probe's influence volume.
 
@@ -4572,7 +4947,7 @@ Screen-space ambient occlusion (SSAO) settings.
 **Attributes:**
 
 (visual-ssao-active)=
-* **`active`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`active`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   Whether SSAO post-processing is active.
 
@@ -4594,55 +4969,55 @@ Screen-space global illumination (SSGI) settings.
 **Attributes:**
 
 (visual-ssgi-active)=
-* **`active`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `false` ]
+* **`active`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   Whether SSGI post-processing is active.
 
 (visual-ssgi-resolutionscale)=
-* **`resolutionscale`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`resolutionscale`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Control the quality of the fast GI lighting.
    Higher resolution scale uses less memory (buffer size = 1 / resolutionscale).
    Value in 1, 2, 4 input other value will set as 2
 
 (visual-ssgi-raycount)=
-* **`raycount`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`raycount`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Amount of GI ray to trace for each pixel
 
 (visual-ssgi-stepcount)=
-* **`stepcount`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`stepcount`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Amount of screen sample per GI ray
 
 (visual-ssgi-thickness)=
-* **`thickness`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`thickness`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Geometric thickness of the surfaces when computing fast GI and ambient occlusion.
    Reduces light leaking and missing contact occlusion.
 
 (visual-ssgi-intensity)=
-* **`intensity`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`intensity`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   GI intensity.
 
 (visual-ssgi-gidenoiseoffset)=
-* **`gidenoiseoffset`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`gidenoiseoffset`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   GI denoise pixel offset size, 0 mean no denoise.
 
 (visual-ssgi-rraycount)=
-* **`rraycount`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`rraycount`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Amount of screen sample per reflection ray
 
 (visual-ssgi-rdenoiseoffset)=
-* **`rdenoiseoffset`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`rdenoiseoffset`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Reflection denoise pixel offset size, 0 mean no denoise.
 
 (visual-ssgi-roughnessthreshold)=
-* **`roughnessthreshold`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`roughnessthreshold`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Skip reflection raytrcaing when Roughness greater than roughness threshold default 0.3.
 
@@ -4664,11 +5039,43 @@ Tonemapping settings.
 **Attributes:**
 
 (visual-tonemapping-method)=
-* **`method`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `none` ]
+* **`method`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
 
   **Choice:** [ `none` | `aces` ]
 
   The tonemapping method to apply during rendering.
+
+**Parent Elements**: [`visual`](#visual)
+
+</div>
+
+---
+
+(visual-bloom)=
+#### `bloom` <span class="badge mpex">MPEX</span>
+
+<div class="motphys-extension-block">
+
+Bloom post-processing settings.
+
+ Controls bright-region light scattering for ordinary RGB cameras.
+
+**Attributes:**
+
+(visual-bloom-threshold)=
+* **`threshold`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Brightness threshold used to extract bloom source pixels.
+
+(visual-bloom-thresholdsoftness)=
+* **`thresholdsoftness`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Softness of the brightness threshold.
+
+(visual-bloom-intensity)=
+* **`intensity`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
+
+  Bloom scattering intensity.
 
 **Parent Elements**: [`visual`](#visual)
 
@@ -4719,7 +5126,7 @@ The body-based and site-based specifications are mutually exclusive and cannot b
   Defaults class for setting unspecified attributes.
 
 (equality-connect-active)=
-* **`active`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `true` ]
+* **`active`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   If this attribute is set to \"true\", the constraint is active and the constraint
    solver will try to enforce it. This value is used to initialize the runtime constraint activation state, which is user-settable at
@@ -4732,7 +5139,7 @@ The body-based and site-based specifications are mutually exclusive and cannot b
    → See [solver parameters](#solver-attrs-solref).
 
 (equality-connect-solimp)=
-* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Solver impedance parameters for equality constraints.
    → See [solver parameters](#solver-attrs-solimp).
@@ -4806,7 +5213,7 @@ Omitting joint2 is equivalent to setting x = x0, in which case the constraint re
   Defaults class for setting unspecified attributes.
 
 (equality-joint-active)=
-* **`active`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `true` ]
+* **`active`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   If this attribute is set to \"true\", the constraint is active and the constraint
    solver will try to enforce it. This value is used to initialize the runtime constraint activation state, which is user-settable at
@@ -4819,7 +5226,7 @@ Omitting joint2 is equivalent to setting x = x0, in which case the constraint re
    → See [solver parameters](#solver-attrs-solref).
 
 (equality-joint-solimp)=
-* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Solver impedance parameters for equality constraints.
    → See [solver parameters](#solver-attrs-solimp).
@@ -4883,7 +5290,7 @@ Two bodies can also be welded together rigidly by defining one body as a child o
   Defaults class for setting unspecified attributes.
 
 (equality-weld-active)=
-* **`active`** [ <span class="badge bool">bool</span> | <span class="badge required">Required</span> | **Default:** `true` ]
+* **`active`** [ <span class="badge bool">bool</span> | <span class="badge optional">Optional</span> ]
 
   If this attribute is set to \"true\", the constraint is active and the constraint
    solver will try to enforce it. This value is used to initialize the runtime constraint activation state, which is user-settable at
@@ -4896,7 +5303,7 @@ Two bodies can also be welded together rigidly by defining one body as a child o
    → See [solver parameters](#solver-attrs-solref).
 
 (equality-weld-solimp)=
-* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Solver impedance parameters for equality constraints.
    → See [solver parameters](#solver-attrs-solimp).
@@ -4915,7 +5322,7 @@ Two bodies can also be welded together rigidly by defining one body as a child o
    the runtime constraint activation state can be used to fix the body temporarily.
 
 (equality-weld-anchor)=
-* **`anchor`** [ <span class="badge array">real(3)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0 0.0` ]
+* **`anchor`** [ <span class="badge array">real(3)</span> | <span class="badge optional">Optional</span> ]
 
   Coordinates of the weld point relative to body2. If relpose is not specified, the
    meaning of this parameter is the same as for connect constraints except that it is
@@ -4940,7 +5347,7 @@ Two bodies can also be welded together rigidly by defining one body as a child o
    specified, site1 must also be specified. See the site1 description for more details.
 
 (equality-weld-relpose)=
-* **`relpose`** [ <span class="badge array">real(7)</span> | <span class="badge required">Required</span> | **Default:** `0.0 1.0 0.0 0.0 0.0 0.0 0.0` ]
+* **`relpose`** [ <span class="badge array">real(7)</span> | <span class="badge optional">Optional</span> ]
 
   This attribute specifies the relative pose (3D position followed by 4D quaternion
    orientation) of body2 relative to body1. If the quaternion part (the last 4
@@ -4948,7 +5355,7 @@ Two bodies can also be welded together rigidly by defining one body as a child o
    the relative pose is the one corresponding to the model reference pose in qpos0.
 
 (equality-weld-torquescale)=
-* **`torquescale`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `1.0` ]
+* **`torquescale`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   A constant that scales the angular residual (angular constraint violation). Intuitively
    this coefficient defines how much the weld cares about rotational displacements versus
@@ -5011,12 +5418,12 @@ This element creates a predefined geom pair which will be checked for collision.
    does not affect the physics.
 
 (contact-pair-condim)=
-* **`condim`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `3` ]
+* **`condim`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   The dimensionality of the contacts generated by this geom pair.
 
 (contact-pair-friction)=
-* **`friction`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `1.0 1.0 0.005 0.0001 0.0001` ]
+* **`friction`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   The friction coefficients of the contacts generated by this geom pair. Making the first two
    coefficients different results in anisotropic tangential friction. Making the last two
@@ -5028,18 +5435,18 @@ This element creates a predefined geom pair which will be checked for collision.
    consumed.
 
 (contact-pair-solref)=
-* **`solref`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `0.02 1.0` ]
+* **`solref`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   Solver reference parameters for contact simulation. Exactly two values must be authored.
    → See [solver parameters](#solver-attrs-solref).
 
 (contact-pair-solimp)=
-* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Solver impedance parameters for contact simulation. Exactly five values must be authored.
 
 (contact-pair-solreffriction)=
-* **`solreffriction`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `0.0 0.0` ]
+* **`solreffriction`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   Solver reference parameters for friction dimensions. Exactly two values must be authored.
    In MJCF, this attribute has the same semantics as other solref attributes, with two
@@ -5052,13 +5459,13 @@ This element creates a predefined geom pair which will be checked for collision.
    form.
 
 (contact-pair-margin)=
-* **`margin`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`margin`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Distance threshold below which contacts are detected and included in the global array
    the contact data.
 
 (contact-pair-gap)=
-* **`gap`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`gap`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Used to enable the generation of inactive contacts, i.e., contacts that are ignored by the
    constraint solver but are included in the contact data for the purpose of custom
@@ -5127,14 +5534,14 @@ Abstract tendon whose length is defined as a linear combination of joint positio
 **Attributes:**
 
 (tendon-fixed-group)=
-* **`group`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `0` ]
+* **`group`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Integer group to which the tendon belongs. This attribute can be used for custom
    tags. It is also used by the visualizer to enable and disable the rendering of
    entire groups of tendons.
 
 (tendon-fixed-limited)=
-* **`limited`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `auto` ]
+* **`limited`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `false` | `true` | `auto` ]
 
@@ -5155,31 +5562,31 @@ Abstract tendon whose length is defined as a linear combination of joint positio
    → See [solver parameters](#solver-attrs-solref).
 
 (tendon-fixed-solimplimit)=
-* **`solimplimit`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimplimit`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Solver impedance parameters for tendon limits.
    → See [solver parameters](#solver-attrs-solimp).
 
 (tendon-fixed-frictionloss)=
-* **`frictionloss`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`frictionloss`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Friction loss caused by dry friction. To enable friction loss, set this attribute
    to a positive value.
 
 (tendon-fixed-solreffriction)=
-* **`solreffriction`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `0.02 1.0` ]
+* **`solreffriction`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   Solver reference parameters for tendon dry friction.
    → See [solver parameters](#solver-attrs-solref).
 
 (tendon-fixed-solimpfriction)=
-* **`solimpfriction`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimpfriction`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Solver impedance parameters for tendon dry friction.
    → See [solver parameters](#solver-attrs-solimp).
 
 (tendon-fixed-margin)=
-* **`margin`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`margin`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The limit constraint becomes active when the absolute value of the difference
    between the tendon length and either limit of the specified range falls below this
@@ -5188,13 +5595,13 @@ Abstract tendon whose length is defined as a linear combination of joint positio
    always negative when the constraint is active.
 
 (tendon-fixed-width)=
-* **`width`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.003` ]
+* **`width`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Radius of the cross-section area of the spatial tendon, used for rendering. Parts
    of the tendon that wrap around geom obstacles are rendered with reduced width.
 
 (tendon-fixed-rgba)=
-* **`rgba`** [ <span class="badge array">real(4)</span> | <span class="badge required">Required</span> | **Default:** `0.5 0.5 0.5 1.` ]
+* **`rgba`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
 
   Color and transparency of the tendon. When this value is different from the
    internal default, it overrides the corresponding material properties. If a material
@@ -5359,13 +5766,13 @@ Common sensor data for sensors that attach to a site.
   Name of the sensor.
 
 (sensor-touch-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-touch-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5403,13 +5810,13 @@ Common sensor data for sensors that attach to a site.
   Name of the sensor.
 
 (sensor-accelerometer-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-accelerometer-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5447,13 +5854,13 @@ Common sensor data for sensors that attach to a site.
   Name of the sensor.
 
 (sensor-velocimeter-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-velocimeter-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5491,13 +5898,13 @@ Common sensor data for sensors that attach to a site.
   Name of the sensor.
 
 (sensor-gyro-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-gyro-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5537,13 +5944,13 @@ Common sensor data for sensors that attach to a scalar joint.
   Name of the sensor.
 
 (sensor-jointpos-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-jointpos-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5583,13 +5990,13 @@ Common sensor data for sensors that attach to a scalar joint.
   Name of the sensor.
 
 (sensor-jointvel-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-jointvel-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5623,7 +6030,7 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
 **Attributes:**
 
 (sensor-framepos-objtype)=
-* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `body` ]
+* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
 
   **Choice:** [ `body` | `xbody` | `geom` | `site` | `camera` ]
 
@@ -5659,13 +6066,13 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
   Name of the sensor.
 
 (sensor-framepos-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-framepos-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5699,7 +6106,7 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
 **Attributes:**
 
 (sensor-framequat-objtype)=
-* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `body` ]
+* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
 
   **Choice:** [ `body` | `xbody` | `geom` | `site` | `camera` ]
 
@@ -5735,13 +6142,13 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
   Name of the sensor.
 
 (sensor-framequat-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-framequat-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5775,7 +6182,7 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
 **Attributes:**
 
 (sensor-framexaxis-objtype)=
-* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `body` ]
+* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
 
   **Choice:** [ `body` | `xbody` | `geom` | `site` | `camera` ]
 
@@ -5811,13 +6218,13 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
   Name of the sensor.
 
 (sensor-framexaxis-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-framexaxis-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5851,7 +6258,7 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
 **Attributes:**
 
 (sensor-frameyaxis-objtype)=
-* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `body` ]
+* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
 
   **Choice:** [ `body` | `xbody` | `geom` | `site` | `camera` ]
 
@@ -5887,13 +6294,13 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
   Name of the sensor.
 
 (sensor-frameyaxis-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-frameyaxis-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -5927,7 +6334,7 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
 **Attributes:**
 
 (sensor-framezaxis-objtype)=
-* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `body` ]
+* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
 
   **Choice:** [ `body` | `xbody` | `geom` | `site` | `camera` ]
 
@@ -5963,13 +6370,13 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
   Name of the sensor.
 
 (sensor-framezaxis-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-framezaxis-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -6003,7 +6410,7 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
 **Attributes:**
 
 (sensor-framelinvel-objtype)=
-* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `body` ]
+* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
 
   **Choice:** [ `body` | `xbody` | `geom` | `site` | `camera` ]
 
@@ -6039,13 +6446,13 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
   Name of the sensor.
 
 (sensor-framelinvel-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-framelinvel-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -6079,7 +6486,7 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
 **Attributes:**
 
 (sensor-frameangvel-objtype)=
-* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `body` ]
+* **`objtype`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `-` ]
 
   **Choice:** [ `body` | `xbody` | `geom` | `site` | `camera` ]
 
@@ -6115,13 +6522,13 @@ Both `ref_type` and `ref_name` must be set together; providing one without the o
   Name of the sensor.
 
 (sensor-frameangvel-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-frameangvel-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -6158,13 +6565,13 @@ Common sensor data for sensors that are rooted at a body.
   Name of the sensor.
 
 (sensor-subtreecom-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-subtreecom-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -6201,13 +6608,13 @@ Common sensor data for sensors that are rooted at a body.
   Name of the sensor.
 
 (sensor-subtreelinvel-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-subtreelinvel-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -6244,13 +6651,13 @@ Common sensor data for sensors that are rooted at a body.
   Name of the sensor.
 
 (sensor-subtreeangmom-noise)=
-* **`noise`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`noise`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The standard deviation of zero-mean Gaussian noise added to the sensor output. Noise
    is added in the same units as the sensor output.
 
 (sensor-subtreeangmom-cutoff)=
-* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`cutoff`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   The cutoff value for the sensor output. If the sensor output exceeds this value in
    absolute terms, it is clipped to this value.
@@ -6337,20 +6744,20 @@ Exactly one of the following filter groups may be used at a time: (geom1, geom2)
    be considered. Cannot be combined with geom, body, or subtree filters.
 
 (sensor-contact-num)=
-* **`num`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `1` ]
+* **`num`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   The maximum number of contacts to detect and report. When more contacts are found
    than this value, only the first contacts (up to this limit) are used, unless a
    reduction method is specified.
 
 (sensor-contact-data)=
-* **`data`** [ <span class="badge array">real(n)</span> | <span class="badge required">Required</span> | **Default:** `found` ]
+* **`data`** [ <span class="badge array">real(n)</span> | <span class="badge optional">Optional</span> ]
 
   The type or types of contact data to report in the sensor output. Multiple data
    types may be listed in sequence.
 
 (sensor-contact-reduce)=
-* **`reduce`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `none` ]
+* **`reduce`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `none` | `mindist` | `maxforce` | `netforce` ]
 
@@ -6392,7 +6799,7 @@ This is a MotrixSim extension to MJCF. Model and scan attributes are defined by 
    required on sensor instances and is not supplied by `asset/lidar`.
 
 (sensor-lidar-exclude)=
-* **`exclude`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `parentbody` ]
+* **`exclude`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `none` | `parentbody` | `parentsubtree` ]
 
@@ -6443,24 +6850,24 @@ MotrixSim extension, independent of rendering cameras and LiDAR profiles. Pixels
   Mounting site defining the optical frame.
 
 (sensor-raycastcamera-width)=
-* **`width`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `1` ]
+* **`width`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Number of pixel columns.
 
 (sensor-raycastcamera-height)=
-* **`height`** [ <span class="badge int">int</span> | <span class="badge required">Required</span> | **Default:** `1` ]
+* **`height`** [ <span class="badge int">int</span> | <span class="badge optional">Optional</span> ]
 
   Number of pixel rows.
 
 (sensor-raycastcamera-projection)=
-* **`projection`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `pinhole` ]
+* **`projection`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `pinhole` | `orthographic` ]
 
   Camera projection determining the local ray geometry.
 
 (sensor-raycastcamera-intrinsics)=
-* **`intrinsics`** [ <span class="badge array">real(4)</span> | <span class="badge required">Required</span> | **Default:** `1.0 1.0 0.5 0.5` ]
+* **`intrinsics`** [ <span class="badge array">real(4)</span> | <span class="badge optional">Optional</span> ]
 
   Pinhole-only intrinsics in pixels, ordered fx, fy, cx, cy.
 
@@ -6470,22 +6877,22 @@ MotrixSim extension, independent of rendering cameras and LiDAR profiles. Pixels
   Orthographic-only positive spacing between adjacent pixel origins in x and y.
 
 (sensor-raycastcamera-near)=
-* **`near`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`near`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Minimum accepted optical-axis depth.
 
 (sensor-raycastcamera-far)=
-* **`far`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `100.0` ]
+* **`far`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Maximum accepted optical-axis depth.
 
 (sensor-raycastcamera-update_period)=
-* **`update_period`** [ <span class="badge real">real</span> | <span class="badge required">Required</span> | **Default:** `0.0` ]
+* **`update_period`** [ <span class="badge real">real</span> | <span class="badge optional">Optional</span> ]
 
   Snapshot period in simulation seconds; zero samples every physics step.
 
 (sensor-raycastcamera-exclude)=
-* **`exclude`** [ <span class="badge string">string</span> | <span class="badge required">Required</span> | **Default:** `parentbody` ]
+* **`exclude`** [ <span class="badge string">string</span> | <span class="badge optional">Optional</span> ]
 
   **Choice:** [ `none` | `parentbody` | `parentsubtree` ]
 
@@ -6648,7 +7055,7 @@ Constraint solver parameters shared by contacts, joint limits, equality constrai
 **Attributes:**
 
 (solver-attrs-solref)=
-* **`solref`** [ <span class="badge array">real(2)</span> | <span class="badge required">Required</span> | **Default:** `0.02 1.0` ]
+* **`solref`** [ <span class="badge array">real(2)</span> | <span class="badge optional">Optional</span> ]
 
   Constraint reference parameters, with two elements `[timeconst, dampratio]`.
   
@@ -6665,7 +7072,7 @@ Constraint solver parameters shared by contacts, joint limits, equality constrai
      are set directly without taking the constraint-space inertia into account.
 
 (solver-attrs-solimp)=
-* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge required">Required</span> | **Default:** `0.9 0.95 0.001 0.5 2.0` ]
+* **`solimp`** [ <span class="badge array">real(5)</span> | <span class="badge optional">Optional</span> ]
 
   Constraint impedance parameters, with up to five elements
    `[dmin, dmax, width, midpoint, power]`.

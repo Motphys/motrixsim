@@ -1,0 +1,134 @@
+<motrix>
+  <compiler angle="radian" autolimits="true" />
+  <option gravity="0 0 0" timestep="0.001" sdf_iterations="14" sdf_initpoints="36" iterations="60" />
+  <statistic center="0 0.003 0.032" extent="0.04309523809523809" />
+  <visual>
+    <global azimuth="74" elevation="-16" />
+    <quality shadowsize="4096" />
+    <map envmapintensity=".68" />
+    <tonemapping method="aces" />
+    <ssao active="true" />
+    <headlight ambient=".39 .42 .46" diffuse=".18 .19 .22" />
+  </visual>
+  <asset>
+    <mesh name="floor_mesh" file="studio_floor.glb" />
+    <texture name="motphys_floor" type="2d" file="../../common/motphys-ground-dark.png" />
+    <material name="floor_mat" texture="motphys_floor" texuniform="true" texrepeat="2.64 2.88" rgba="1 1 1 1" roughness=".96" metallic="0" />
+    <material name="jade" rgba=".1 .76 .52 1" metallic="0.27" roughness="0.35" />
+    <material name="gold" rgba=".99 .72 .29 1" metallic="0.35" roughness="0.28" />
+    <material name="red" rgba=".93 .33 .22 1" metallic="0.29" roughness="0.28" />
+    <material name="blue" rgba=".19 .44 .67 .23" metallic="0" roughness=".3" alpha_mode="blend" castshadow="false" />
+    <material name="steel" rgba=".68 .80 .90 1" metallic="0.56" roughness="0.26" />
+    <material name="ink" rgba=".12 .21 .31 1" metallic=".48" roughness=".43" />
+    <material name="glass" rgba=".38 .73 .88 .12" metallic="0" roughness=".43" alpha_mode="blend" castshadow="false" />
+    <material name="ice" rgba=".44 .8 1 .25" metallic="0" roughness=".43" alpha_mode="blend" castshadow="false" />
+    <mesh name="plug" file="studio_plug.glb" />
+    <mesh name="shell" file="studio_shell.glb" />
+    <mesh name="retaining_shackle" file="studio_retaining_shackle.glb" />
+    <mesh name="return_cam" file="studio_return_cam.glb" />
+    <mesh name="keeper" file="studio_keeper.glb" />
+    <mesh name="retaining_case" file="studio_retaining_case.glb" />
+    <mesh name="driver" file="studio_driver.glb" />
+    <mesh name="pin1" file="studio_pin1.glb" />
+    <mesh name="pin2" file="studio_pin2.glb" />
+    <mesh name="pin3" file="studio_pin3.glb" />
+    <mesh name="pin4" file="studio_pin4.glb" />
+    <mesh name="pin5" file="studio_pin5.glb" />
+    <mesh name="pin6" file="studio_pin6.glb" />
+    <mesh name="pin7" file="studio_pin7.glb" />
+  </asset>
+  <worldbody>
+    <light name="studio" type="spot" pos="-0.0625 0 0.25" dir=".25 0 -1" diffuse="1 .97 .93" intensity="195" range="0.5" cutoff="42" innerangle="10" castshadow="false" />
+    <light name="light0" type="directional" dir=".50 .65 -1" diffuse="1 .97 .93" intensity="1500" castshadow="true" depthbias=".00005" normalbias=".12" />
+    <light name="light1" type="directional" dir="-.75 .5 -.28" diffuse=".76 .87 1" intensity="800" castshadow="false" />
+    <light name="rim" type="directional" dir=".45 -.54 -.75" diffuse=".85 .95 1" intensity="1050" castshadow="false" />
+    <geom name="ground" type="mesh" mesh="floor_mesh" pos="0 0 -0.025" material="floor_mat" contype="0" conaffinity="0" />
+    <camera name="overview" pos="-0.0479576934 -0.164248353 0.0818903614" xyaxes="0.961261696 -0.275637356 0 0.0759759519 0.264959632 0.961261696" fovy="41" />
+    <geom name="shell" type="sdf" mesh="shell" material="glass" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="16" conaffinity="15" />
+    <geom name="housing" type="sdf" mesh="retaining_case" material="blue" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="32" conaffinity="195" />
+    <body name="hand" pos="0 0 0">
+      <joint name="insert" type="slide" axis="1 0 0" damping="8" armature="0.075" range="0 .041" solreflimit=".003 1" />
+      <joint name="turn" type="hinge" axis="1 0 0" damping="0.00048" armature="4.5e-05" range="-0.05 1.7" />
+      <geom name="key" type="sdf" mesh="key" material="key_mat" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="6" />
+    </body>
+    <body name="rotor" pos="0 0 0">
+      <joint name="plug" type="hinge" axis="1 0 0" damping="0.0015" armature="3e-05" stiffness=".008" springref="-.4" range="0 1.61" solreflimit=".003 1" />
+      <geom name="plug" type="sdf" mesh="plug" material="ice" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="2" conaffinity="9" />
+      <geom name="cam" type="sdf" mesh="return_cam" material="jade" pos="0.042 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="64" conaffinity="160" />
+      <body name="pin1" pos="0.0045 0 -0.001">
+        <joint name="pin1" type="slide" axis="0 0 1" damping="0.11" armature="0.00065" stiffness="4" springref="-.0005" range="0 .005" solreflimit=".003 1" />
+        <geom name="pin1" type="sdf" mesh="pin1" material="red" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="4" conaffinity="9" />
+      </body>
+      <body name="pin2" pos="0.009 0 -0.001">
+        <joint name="pin2" type="slide" axis="0 0 1" damping="0.11" armature="0.00065" stiffness="4" springref="-.0005" range="0 .005" solreflimit=".003 1" />
+        <geom name="pin2" type="sdf" mesh="pin2" material="red" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="4" conaffinity="9" />
+      </body>
+      <body name="pin3" pos="0.0135 0 -0.001">
+        <joint name="pin3" type="slide" axis="0 0 1" damping="0.11" armature="0.00065" stiffness="4" springref="-.0005" range="0 .005" solreflimit=".003 1" />
+        <geom name="pin3" type="sdf" mesh="pin3" material="red" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="4" conaffinity="9" />
+      </body>
+      <body name="pin4" pos="0.018 0 -0.001">
+        <joint name="pin4" type="slide" axis="0 0 1" damping="0.11" armature="0.00065" stiffness="4" springref="-.0005" range="0 .005" solreflimit=".003 1" />
+        <geom name="pin4" type="sdf" mesh="pin4" material="red" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="4" conaffinity="9" />
+      </body>
+      <body name="pin5" pos="0.0225 0 -0.001">
+        <joint name="pin5" type="slide" axis="0 0 1" damping="0.11" armature="0.00065" stiffness="4" springref="-.0005" range="0 .005" solreflimit=".003 1" />
+        <geom name="pin5" type="sdf" mesh="pin5" material="red" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="4" conaffinity="9" />
+      </body>
+      <body name="pin6" pos="0.027 0 -0.001">
+        <joint name="pin6" type="slide" axis="0 0 1" damping="0.11" armature="0.00065" stiffness="4" springref="-.0005" range="0 .005" solreflimit=".003 1" />
+        <geom name="pin6" type="sdf" mesh="pin6" material="red" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="4" conaffinity="9" />
+      </body>
+      <body name="pin7" pos="0.0315 0 -0.001">
+        <joint name="pin7" type="slide" axis="0 0 1" damping="0.11" armature="0.00065" stiffness="4" springref="-.0005" range="0 .005" solreflimit=".003 1" />
+        <geom name="pin7" type="sdf" mesh="pin7" material="red" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="4" conaffinity="9" />
+      </body>
+    </body>
+    <body name="upper1" pos="0.0045 0 0.00659">
+      <joint name="upper1" type="slide" axis="0 0 1" damping="0.12" armature="0.0006" stiffness="7" springref="-.0006" range="0 .006" />
+      <geom name="cap1" type="sdf" mesh="driver" material="steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="8" conaffinity="6" />
+    </body>
+    <body name="upper2" pos="0.009 0 0.00539">
+      <joint name="upper2" type="slide" axis="0 0 1" damping="0.12" armature="0.0006" stiffness="7" springref="-.0006" range="0 .006" />
+      <geom name="cap2" type="sdf" mesh="driver" material="steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="8" conaffinity="6" />
+    </body>
+    <body name="upper3" pos="0.0135 0 0.00619">
+      <joint name="upper3" type="slide" axis="0 0 1" damping="0.12" armature="0.0006" stiffness="7" springref="-.0006" range="0 .006" />
+      <geom name="cap3" type="sdf" mesh="driver" material="steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="8" conaffinity="6" />
+    </body>
+    <body name="upper4" pos="0.018 0 0.00494">
+      <joint name="upper4" type="slide" axis="0 0 1" damping="0.12" armature="0.0006" stiffness="7" springref="-.0006" range="0 .006" />
+      <geom name="cap4" type="sdf" mesh="driver" material="steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="8" conaffinity="6" />
+    </body>
+    <body name="upper5" pos="0.0225 0 0.00639">
+      <joint name="upper5" type="slide" axis="0 0 1" damping="0.12" armature="0.0006" stiffness="7" springref="-.0006" range="0 .006" />
+      <geom name="cap5" type="sdf" mesh="driver" material="steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="8" conaffinity="6" />
+    </body>
+    <body name="upper6" pos="0.027 0 0.00519">
+      <joint name="upper6" type="slide" axis="0 0 1" damping="0.12" armature="0.0006" stiffness="7" springref="-.0006" range="0 .006" />
+      <geom name="cap6" type="sdf" mesh="driver" material="steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="8" conaffinity="6" />
+    </body>
+    <body name="upper7" pos="0.0315 0 0.00594">
+      <joint name="upper7" type="slide" axis="0 0 1" damping="0.12" armature="0.0006" stiffness="7" springref="-.0006" range="0 .006" />
+      <geom name="cap7" type="sdf" mesh="driver" material="steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="8" conaffinity="6" />
+    </body>
+    <body name="shackle" pos="0 0 0">
+      <joint name="shackle" type="slide" axis="0 0 1" damping="0.72" armature="0.012" stiffness="6" springref=".033" range="-.002 .032" />
+      <geom name="shackle" type="sdf" mesh="retaining_shackle" material="steel" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="128" conaffinity="112" />
+      <joint name="swivel" type="hinge" axis="0 0 1" pos=".009 .0165 0" armature=".00012" damping=".001" />
+    </body>
+    <body name="keeper">
+      <joint name="keeper" type="slide" axis="1 0 0" damping="0.42" armature="0.003" stiffness="24" springref="-.0018" range="0 .0019" solreflimit=".003 1" />
+      <geom name="keeper" type="sdf" mesh="keeper" material="gold" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="256" conaffinity="240" />
+    </body>
+  </worldbody>
+  <actuator>
+    <general name="travel" joint="insert" gainprm="600" biastype="affine" biasprm="24.6 -600 -12" ctrlrange="-.041 0" forcerange="-.6 .6" />
+    <motor name="key_torque" joint="turn" ctrlrange="0 .04" />
+    <position name="swing" joint="swivel" kp=".14" kv=".012" forcerange="-.05 .05" />
+    <motor name="press" joint="shackle" ctrlrange="-3 0" forcerange="-3 0" />
+  </actuator>
+  <keyframe>
+    <key name="home" ctrl="-.041 0 0 0" />
+  </keyframe>
+</motrix>

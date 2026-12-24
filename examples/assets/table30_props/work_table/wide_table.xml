@@ -1,0 +1,24 @@
+<mujoco model="wide_table">
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+  <asset>
+    <texture type="2d" colorspace="sRGB" name="V_table_Bake1_PBR_Diffuse" file="V_table_Bake1_PBR_Diffuse.jpg"/>
+    <texture type="2d" colorspace="linear" name="V_table_Bake1_PBR_Normal" file="V_table_Bake1_PBR_Normal.jpg"/>
+    <texture type="2d" colorspace="linear" name="V_table_Bake1_PBR_Diffuse_orm" file="V_table_Bake1_PBR_Diffuse_orm.jpg"/>
+    <material name="MI_table" rgba="1 1 1 1" reflectance="0.5" metallic="1.0" roughness="1.0" texrepeat="1.0 1.0" texuniform="true">
+      <layer texture="V_table_Bake1_PBR_Diffuse" role="rgb"/>
+      <layer texture="V_table_Bake1_PBR_Normal" role="normal"/>
+      <layer texture="V_table_Bake1_PBR_Diffuse_orm" role="orm"/>
+    </material>
+    <mesh name="V_table_wide" file="V_table_wide.glb"/>
+  </asset>
+  <worldbody>
+    <body name="B_wide_table" pos="0 0 0" quat="1 0 0 0">
+      <geom name="V_table_wide" type="mesh" mesh="V_table_wide" material="MI_table" pos="0 0 0.564679" quat="1 0 0 0" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="C_Cube_001" type="box" rgba="1 1 1 1" size="0.5 0.8 0.0695238" quat="1 0 0 0" pos="0 0 0.6681" density="1000.0" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_Cylinder_001" type="cylinder" rgba="1 1 1 1" size="0.0320001 0.3685" quat="1 0 0 0" pos="0.435146 -0.749808 0.368829" density="1000.0" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_Cylinder_002" type="cylinder" rgba="1 1 1 1" size="0.0320001 0.3685" quat="1 0 0 0" pos="0.435146 0.751897 0.368829" density="1000.0" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_Cylinder_003" type="cylinder" rgba="1 1 1 1" size="0.0320001 0.3685" quat="1 0 0 0" pos="-0.435146 -0.749808 0.368829" density="1000.0" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_Cylinder_004" type="cylinder" rgba="1 1 1 1" size="0.0320001 0.3685" quat="1 0 0 0" pos="-0.435146 0.751897 0.368829" density="1000.0" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,93 @@
+<mujoco>
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+
+  <asset>
+
+    <!-- Textures -->
+    <texture type="2d" colorspace="sRGB" name="trash_can_rgb" file="trash_can_rgb.jpg"/>
+    <texture type="2d" colorspace="linear" name="trash_can_normal" file="trash_can_normal.jpg"/>
+    <texture type="2d" colorspace="linear" name="trash_can_orm" file="trash_can_orm.jpg"/>
+
+    <!-- Materials -->
+    <material name="MAT_trash_can_dark" rgba="0.00261 0.00261 0.00261 1.0" reflectance="0.5" metallic="0.0" roughness="0.8"/>
+    <material name="MAT_trash_can_body" rgba="1 1 1 1" reflectance="0.5" metallic="0.0" roughness="1.0">
+      <layer texture="trash_can_rgb" role="rgb"/>
+      <layer texture="trash_can_normal" role="normal"/>
+      <layer texture="trash_can_orm" role="orm"/>
+    </material>
+
+    <!-- Visual meshes -->
+    <mesh name="V_trash_can_01" file="V_trash_can_01.glb"/>
+    <mesh name="V_trash_can_02" file="V_trash_can_02.glb"/>
+  </asset>
+
+  <default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/>
+      </default>
+      <default class="collision">
+        <geom rgba="1 1 1 1" group="3" contype="1" conaffinity="1"/>
+          <default class="C_trash_can_000">
+            <geom type="cylinder" size="0.07175 0.003" quat="1 0 0 0" pos="0 0 -0.064061" density="150"/>
+          </default>
+          <default class="C_trash_can_001">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.719129 0.694876 0 0" pos="0 -0.059384 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_002">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.694625 0.671199 0.179847 0.186124" pos="0.029692 -0.051428 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_003">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.622784 0.601781 0.347438 0.359565" pos="0.051428 -0.029692 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_004">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.508501 0.491352 0.491352 0.508501" pos="0.059384 0 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_005">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.359564 0.347438 0.601781 0.622784" pos="0.051428 0.029692 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_006">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.186124 0.179847 0.671199 0.694625" pos="0.029692 0.051428 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_007">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0 0 -0.694876 -0.719129" pos="0 0.059384 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_008">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.186124 0.179847 -0.671199 -0.694625" pos="-0.029692 0.051428 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_009">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.359564 0.347438 -0.601781 -0.622784" pos="-0.051428 0.029692 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_010">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.508501 0.491352 -0.491352 -0.508501" pos="-0.059384 0 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_011">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.622784 0.601781 -0.347438 -0.359564" pos="-0.051428 -0.029692 0.012105" density="150"/>
+          </default>
+          <default class="C_trash_can_012">
+            <geom type="box" size="0.01898 0.076045 0.008848" quat="0.694625 0.671199 -0.179847 -0.186124" pos="-0.029692 -0.051428 0.012105" density="150"/>
+          </default>
+      </default>
+  </default>
+
+  <worldbody>
+
+    <body name="B_trash_can" pos="0 0 0" quat="1 0 0 0">
+      <freejoint name="JNT_trash_can_free"/>
+      <geom name="C_trash_can_000" class="C_trash_can_000" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_001" class="C_trash_can_001" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_002" class="C_trash_can_002" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_003" class="C_trash_can_003" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_004" class="C_trash_can_004" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_005" class="C_trash_can_005" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_006" class="C_trash_can_006" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_007" class="C_trash_can_007" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_008" class="C_trash_can_008" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_009" class="C_trash_can_009" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_010" class="C_trash_can_010" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_011" class="C_trash_can_011" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="C_trash_can_012" class="C_trash_can_012" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="150"/>
+      <geom name="V_trash_can_01" class="visual" group="2" contype="0" conaffinity="0" density="0" mesh="V_trash_can_01" pos="0 0 0" quat="1 0 0 0" material="MAT_trash_can_dark"/>
+      <geom name="V_trash_can_02" class="visual" group="2" contype="0" conaffinity="0" density="0" mesh="V_trash_can_02" pos="0 0 0" quat="1 0 0 0" material="MAT_trash_can_body"/>
+    </body>
+  </worldbody>
+</mujoco>

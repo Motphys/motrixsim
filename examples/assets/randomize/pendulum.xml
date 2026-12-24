@@ -1,16 +1,17 @@
-<mujoco>
-    <include file="../common/materials.xml" />
+<motrix model="joint friction loss">
+    <visual><global fovy="12" /></visual>
+    <include file="pendulum_stage.xml" />
     <option timestep="0.005" />
     <worldbody>
-        <light pos="0 0 3" dir="0 0 -1" directional="true" />
-        <geom name="floor" size="0 0 0.01" type="plane" material="motphys-ground" />
         <body name="pivot" pos="0 0 2">
             <geom type="sphere" size="0.07" rgba="0.5 0.5 0.5 1" />
             <body name="pendulum" euler="0 -80 0">
                 <joint name="pendulum_hinge" type="hinge" axis="0 1 0" />
-                <geom type="capsule" size="0.05 0.5" pos="0 0 -0.5" rgba="0.7 0.5 0.2 1" />
-                <geom type="sphere" size="0.15" pos="0 0 -1.1" rgba="0.2 0.4 0.8 1" />
+                <geom type="capsule" size="0.05 0.5" pos="0 0 -0.5" material="servo_rod" />
+                <geom type="sphere" size="0.15" pos="0 0 -1.1" material="servo_bob" />
             </body>
         </body>
+        <geom type="box" pos="0 0.4 1.45" size="1.65 0.04 1.9" rgba="0.065 0.10 0.15 1"
+              contype="0" conaffinity="0" />
     </worldbody>
-</mujoco>
+</motrix>

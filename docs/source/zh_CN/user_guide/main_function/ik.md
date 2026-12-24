@@ -112,6 +112,8 @@ IK Solver在进行求解时，可能会遇到无法收敛的情况，原因是�
 
 _查看完整代码请见 [examples/control/ik.py](../../../../examples/control/ik.py)_
 
+如需在复杂障碍物环境中基于 `IkChain` 生成无碰撞平滑轨迹，请继续阅读[运动规划](motion_planning.md)。
+
 [`IkChain`]: motrixsim.ik.IkChain
 [`GaussNewtonSolver`]: motrixsim.ik.GaussNewtonSolver
 [`DlsSolver`]: motrixsim.ik.DlsSolver

@@ -82,10 +82,13 @@ SDF 能够表达这些非凸结构，适合碰撞行为依赖局部形状的场�
 
 ## 网格和场景要求
 
-- **网格应围成闭合的实体。** 表面应能明确区分内部和外部。避免破面、缺失面和自相交；只有单层表面、没有厚度的模型不适合作为 SDF 碰撞体。带通孔的实体也可以是闭合网格，只要孔壁与外表面完整相连。
+- **使用闭合且三角面绕向一致的表面。** 每个连通分支都必须闭合，相邻三角面的绕向必须一致。带通孔的实体只要孔壁与外表面完整相连，就满足闭合要求。
+- **共面三角形不得有正面积重叠。** 即使各部件分别闭合，重复面或两个实体贴合时保留的内部面也可能产生正面积重叠。部分重叠同样会导致校验失败。仅在点或边上接触可以通过重叠检查。对于面贴合的实体，可导出布尔并集的外边界，或为各部件分别设置碰撞体。
 - **保留需要参与碰撞的几何细节。** 凹槽、孔壁和齿形需要体现在网格中，仅靠贴图或材质表现的细节不会参与碰撞。
 - **检查尺寸、厚度和间隙。** 网格单位与场景缩放应一致。对于很薄的壁面、很窄的间隙或相对整体尺寸很小的细节，应先验证接触效果；不能仅凭渲染外观判断碰撞精度。
 - **检查碰撞双方的配置。** 双方都应启用碰撞，且未被碰撞过滤规则排除；另一方的几何类型需要在上述支持范围内。
+
+表面校验失败且能拟合出有效包围盒时，MotrixSim 使用该包围盒作为碰撞体。若只检测到非共面疑似自交，MotrixSim 会记录告警并继续烘焙。
 
 ## 在 MJCF 中使用
 
@@ -159,17 +162,128 @@ model = load_model("scene.usda")
 
 将两个网格都设为 `"sdf"` 后，可以使用 SDF 与 SDF 碰撞。仅设置 `"convexHull"` 或保留默认网格碰撞配置，不会启用 SDF。其他 USD 导入说明见 [USD 支持参考](../../getting_started/usd_reference.md)。
 
+(sdf-running-examples)=
 ## 运行示例
+
+前七个示例共用 [`_common.py`](../../../../../examples/physics/sdf/_common.py)，并从 [`examples/assets/`](https://github.com/Motphys/motrixsim-docs/tree/main/examples/assets) 加载模型和贴图。请按 {ref}`克隆仓库运行示例 <install-from-repository>` 准备环境，保留仓库的目录结构。
+
+在仓库根目录运行以下命令。前七个示例的右侧面板显示模型设定的物理步长（ms）和实测渲染循环帧率（FPS）。
 
 ### 齿轮碰撞
 
-在示例项目目录下运行齿轮碰撞演示：
-
 ```bash
-uv run examples/physics/sdf_collision.py
+uv run examples/physics/sdf/sdf_collision.py
 ```
 
-该示例展示两个齿轮之间的 SDF 碰撞，并可查看接触位置和接触法向。完整代码见 [`examples/physics/sdf_collision.py`](../../../../../examples/physics/sdf_collision.py)。
+该示例展示两个齿轮之间的 SDF 碰撞，并可查看接触位置和接触法向。示例入口见 [`examples/physics/sdf/sdf_collision.py`](../../../../../examples/physics/sdf/sdf_collision.py)。
+
+### 行星齿轮
+
+```bash
+uv run examples/physics/sdf/planetary.py
+```
+
+从太阳轮、内齿圈和行星架中任选两项，分别输入目标角速度（rad/s）并按回车确认。第三项自动变为只读，显示由齿面接触带动的实测角速度。
+
+例如，将太阳轮设为 `1`、内齿圈设为 `0`，观察行星架随动。要改为驱动行星架，清空内齿圈的输入并按回车，再输入行星架的目标角速度并按回车。输入 `0` 会使驱动器维持零速，清空并确认才会解除驱动。
+
+```{video} /_static/videos/planetary_gear.mp4
+:poster: /_static/images/poster/planetary_gear.jpg
+:preload: none
+:caption: 行星轮与太阳轮、内齿圈的啮合
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### 蜗轮蜗杆
+
+```bash
+uv run examples/physics/sdf/worm.py
+```
+
+在「蜗杆目标角速度」中输入 −10 至 10 rad/s 的数值，按回车确认。默认值为 `5`。试着输入 `-2.5` 让蜗杆反转，再输入 `0` 停转，观察蜗轮的角速度变化。
+
+```{video} /_static/videos/worm_wheel.mp4
+:poster: /_static/images/poster/worm_wheel.jpg
+:preload: none
+:caption: 蜗杆带动蜗轮旋转
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### 棘轮与棘爪
+
+```bash
+uv run examples/physics/sdf/ratchet.py
+```
+
+在「棘轮驱动力矩」中输入 −0.05 至 0.05 N·m 的数值，按回车确认。默认力矩为 `0.032` N·m。输入 `-0.05` 施加反向力矩，观察棘爪如何阻止棘轮倒转。输入 `0` 撤去驱动力矩。
+
+```{video} /_static/videos/ratchet.mp4
+:poster: /_static/images/poster/ratchet.jpg
+:preload: none
+:caption: 棘爪阻止棘轮倒转
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### 挂锁
+
+```bash
+uv run examples/physics/sdf/padlock.py
+```
+
+闭锁时点击「试错钥匙」，观察第三颗下弹子与套筒的接触。等错钥匙拔出后，点击「开锁」，待锁梁弹起后点击「关锁」。
+
+```{video} /_static/videos/padlock.mp4
+:poster: /_static/images/poster/padlock.jpg
+:preload: none
+:caption: 钥匙插入时锁芯内弹子的移动
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### 螺栓与螺母的螺纹接触
+
+```bash
+uv run examples/bench/sdf_screw/screw.py
+```
+
+[示例程序](../../../../../examples/bench/sdf_screw/screw.py) 加载[自由关节场景](../../../../../examples/assets/sdf/scraw/scene_freejoint_sdf.xml)中的 `upper_spin_down` 关键帧。螺栓和两颗螺母各有六个自由度。内外螺纹都使用 SDF 碰撞几何体，螺纹表面的接触使零件在下落时旋转。
+
+观察左侧螺栓与垫圈之间的间隙，再对比右侧两颗螺母的下移距离。粗牙丝杠上的黄铜螺母先到底，细牙丝杠上的钢螺母继续旋转下移。点击「重新加载关键帧」可重复观察。
+
+```{video} /_static/videos/screw.mp4
+:poster: /_static/images/poster/screw.jpg
+:preload: none
+:caption: 螺栓旋入透明块，两颗螺母沿不同螺距的丝杠旋转下移
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### 拧入灯泡并点亮
+
+```bash
+uv run examples/physics/sdf/bulb.py
+```
+
+[示例程序](../../../../../examples/physics/sdf/bulb.py) 启动后，速度驱动器带动灯泡旋转。透过灯座前方的半透明观察窗，可以看到灯头沿螺纹逐渐拧入。[场景](../../../../../examples/assets/sdf/bulb/scene.xml)中的观察窗只改变灯座的外观，SDF 碰撞计算仍使用完整的内螺纹。
+
+观察右侧面板的「下移距离」。灯泡下移约 26.8 mm 时，程序将目标角速度设为零并点亮灯泡，暖光照亮灯座和地面。点击「重新拧入」可重复观察。
+
+```{video} /_static/videos/bulb.mp4
+:poster: /_static/images/poster/bulb.jpg
+:preload: none
+:caption: 灯头沿螺纹旋入灯座，拧紧后灯泡亮起
+:playsinline:
+:muted:
+:width: 100%
+```
 
 ### 灵巧手抓苹果
 
@@ -195,6 +309,23 @@ uv run examples/control/apple_grasp.py
 SDF 描述碰撞形状，接触参数则影响接触响应。
 
 完整代码见 [`examples/control/apple_grasp.py`](../../../../../examples/control/apple_grasp.py)，场景和接触配置见 [`examples/assets/apple_grasp/scene.xml`](../../../../../examples/assets/apple_grasp/scene.xml)。
+
+### GPU 并行齿轮传动
+
+```bash
+uv run --extra gpu python examples/gpu/sdf_gear_train.py
+```
+
+[示例程序](../../../../../examples/gpu/sdf_gear_train.py) 在 GPU 上并行运行 128 个独立随机化环境的 4 级一字啮合齿轮传动链（共 512 只齿轮）。每组仅由电机驱动蓝色主动轮，其余三只纯靠 GPU SDF–SDF 齿面接触传递扭矩，各组目标转速与转向独立随机。
+
+```{video} /_static/videos/gpu_sdf_gears.mp4
+:poster: /_static/images/examples/thumbs/sdf_gear_train.jpg
+:preload: none
+:caption: 128 个并行环境的 4 级 SDF 齿轮传动链：从齿面啮合特写到三组实测转速对比与完整阵列
+:playsinline:
+:muted:
+:width: 100%
+```
 
 ### USD 配置
 

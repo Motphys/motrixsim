@@ -1,0 +1,36 @@
+<mujoco model="panda pick and place">
+  <compiler angle="radian" assetdir="assets"/>
+  <statistic center="0.3 0 0.4" extent="1"/>
+
+  <visual>
+    <headlight diffuse="0.0 0.0 0.0" ambient="0.0 0.0 0.0" specular="0 0 0"/>
+    <rgba haze="0.3 0.3 0.3 1"/>
+    <global azimuth="120" elevation="-20"/>
+    <ssgi active="false" resolutionscale="4" rraycount="32"/>
+  </visual>
+
+  <asset>
+    <texture type="envhdr" colorspace="linear" name="empty_warehouse_2k" file="../../hdr/assets/empty_warehouse_2k.hdr"/>
+    <texture type="skybox" builtin="gradient" rgb1="0.6 0.6 0.6" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="motphys-ground" type="2d" file="motphys-ground.png"/>
+    <material name="motphys-ground" texture="motphys-ground" texuniform="true" rgba="0.5 0.5 0.5 1.0" texrepeat="0.4 0.4"/>
+    <model name="props" file="./props_panda.xml"/>
+    <model name="panda" file="../franka_emika_panda/panda.xml"/>
+  </asset>
+
+  <worldbody>
+    <light name="LIT_Sun" pos="0.0 0.0 2.0" dir="0.509739 0.4656973 -0.7233894" type="directional" diffuse="1.0 1.0 1.0" intensity="6830.0" castshadow="true" mode="fixed"/>
+    <camera name="CAM_Camera" pos="-0.8 3.5 2.2" quat="-0.081069748330 -0.056012124226 0.565667535552 0.818724970346" fovy="36" mode="fixed"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="motphys-ground"/>
+    <body name="panda_pedestal" pos="-0.4 -0.05 0.14">
+      <geom type="box" size="0.14 0.14 0.14" rgba="0.25 0.30 0.36 1" contype="0" conaffinity="0"/>
+    </body>
+    <frame name="FRM_panda" pos="-0.4 -0.05 0.28" quat="0 0 0 1">
+      <attach model="panda" prefix=""/>
+    </frame>
+    <frame name="FRM_props" pos="0 0 0" quat="0 0 0 1">
+      <attach model="props" prefix="props_"/>
+    </frame>
+    <site name="place_target" pos="0.0851121 -0.1 0.915" size="0.01" rgba="0.2 0.5 1 1"/>
+  </worldbody>
+</mujoco>

@@ -8,7 +8,7 @@
 
 `SceneData` 是 MotrixSim 仿真系统中的**动态数据容器**，存储了系统在运行过程中的所有变化量。这些数据不限于关节的位置和速度，还包括物体在空间中的位置和姿态、传感器的数值等。
 
-`SceneData` 中的状态更新需要通过调用运动学函数来更新系统状态。
+在 CPU 上同时读取关节和连杆状态时，见{ref}`仿真步进与观测时序 <step-observation-timing>`。
 
 ## 创建数据
 
@@ -36,8 +36,8 @@ MotrixSim 支持基于同一个 `SceneModel` 创建多个独立的实例数据�
 `SceneData` 提供了直接访问系统状态数组的方式：
 
 ```python
-pos = data.dof_pos_array
-vel = data.dof_vel_array
+pos = data.dof_pos
+vel = data.dof_vel
 ```
 
 详细的 `SceneData` 属性，请参阅：[**API 快速参考 - SceneData**](../../api_reference/api_quick_reference.md#-scenedata---状态数据)
@@ -54,6 +54,8 @@ vel = data.dof_vel_array
 ```
 
 完整的示例代码请参见 [`examples/physics/body.py`](../../../../examples/physics/body.py)。
+
+需要在每步收集固定观测或更新多个目标时，参见[批量读写仿真数据](../performance/batch_io.md)，了解如何编译并复用读写计划。
 
 ## API Reference
 

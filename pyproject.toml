@@ -1,13 +1,13 @@
 [project]
 name = "motrixsim-docs"
-version = "1.0.0"
+version = "1.1.0"
 description = "A high-performance physics simulation engine designed for multibody dynamics and robotics simulation."
 authors = [{ name = "Motphys", email = "developers@motphys.com" }]
 requires-python = ">=3.13,<3.14"
 readme = "README.md"
 license = "Apache-2.0"
 dependencies = [
-    "motrixsim==1.0.0",
+    "motrixsim==1.1.0",
     "onnxruntime>=1.23,<1.24",
     "numpy-quaternion>=2024.0.8",
     "imageio[ffmpeg]>=2.37.2",
@@ -18,10 +18,11 @@ dependencies = [
 
 [project.optional-dependencies]
 gpu = [
-    "motrixsim[gpu]"
+    "motrixsim[gpu]",
+    "pyglet>=2,<3"
 ]
-usd = [
-    "motrixsim[usd]"
+tactile = [
+    "motrixsim-tactile>=0.1.0b0; sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
 docs = [
     "sphinx",

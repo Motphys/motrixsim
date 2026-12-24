@@ -134,7 +134,9 @@ def main():
 
             if phase == 1:
                 # The local +Z force rotates with the box.
-                gizmos.draw_arrow(start=com, end=com + rot @ np.array([0.0, 0.0, LIFT * FORCE_SCALE]), color=Color.rgb(1, 0.9, 0.2))
+                gizmos.draw_arrow(
+                    start=com, end=com + rot @ np.array([0.0, 0.0, LIFT * FORCE_SCALE]), color=Color.rgb(1, 0.9, 0.2)
+                )
             elif phase == 2:
                 # Torque drawn as an arrow along its axis (right-hand rule).
                 gizmos.draw_arrow(start=com, end=com + rot @ np.array([0.0, 0.0, 0.5]), color=Color.rgb(0.2, 1.0, 0.4))
@@ -142,14 +144,21 @@ def main():
                 # The offset point and the local +X force both rotate with the box.
                 point = pose[:3] + rot @ np.array(POINT)
                 gizmos.draw_sphere(0.03, point, color=Color.rgb(1, 1, 1))
-                gizmos.draw_arrow(start=point, end=point + rot @ np.array([PUSH * FORCE_SCALE, 0.0, 0.0]), color=Color.rgb(1, 0.4, 0.2))
+                gizmos.draw_arrow(
+                    start=point,
+                    end=point + rot @ np.array([PUSH * FORCE_SCALE, 0.0, 0.0]),
+                    color=Color.rgb(1, 0.4, 0.2),
+                )
 
             # Console summary at most once every PRINT_INTERVAL physics steps.
             if frame - last_print >= PRINT_INTERVAL:
                 last_print = frame
                 v = np.asarray(box_link.get_linear_velocity(data))
                 w = np.asarray(box_link.get_angular_velocity(data))
-                print(f"t = {frame * dt:5.1f}s phase {phase}  z = {pose[2]:4.2f} m  |v| = {np.linalg.norm(v):4.2f} m/s  |w| = {np.linalg.norm(w):4.2f} rad/s")
+                print(
+                    f"t = {frame * dt:5.1f}s phase {phase}  z = {pose[2]:4.2f} m  "
+                    f"|v| = {np.linalg.norm(v):4.2f} m/s  |w| = {np.linalg.norm(w):4.2f} rad/s"
+                )
             # Sync render objects from physic world
             render.sync(data)
 

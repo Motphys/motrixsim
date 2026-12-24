@@ -1,0 +1,53 @@
+<motrix model="02_worm">
+  <compiler angle="radian" autolimits="true" />
+  <option gravity="0 0 0" timestep="0.0005" sdf_iterations="14" sdf_initpoints="42" iterations="60" />
+  <statistic center="0 -0.018 0" extent="0.02952380952380952" />
+  <visual>
+    <global azimuth="76" elevation="-49" />
+    <quality shadowsize="4096" />
+    <map envmapintensity=".68" />
+    <tonemapping method="aces" />
+    <ssao active="true" />
+    <headlight ambient=".39 .42 .46" diffuse=".18 .19 .22" />
+  </visual>
+  <asset>
+    <mesh name="floor_mesh" file="studio_floor.glb" />
+    <texture name="motphys_floor" type="2d" file="../../common/motphys-ground-dark.png" />
+    <material name="floor_mat" texture="motphys_floor" texuniform="true" texrepeat="2.64 2.64" rgba="1 1 1 1" roughness=".96" metallic="0" />
+    <material name="jade" rgba=".1 .76 .52 1" metallic="0.27" roughness="0.35" />
+    <material name="gold" rgba=".99 .72 .29 1" metallic="0.35" roughness="0.28" />
+    <material name="red" rgba=".93 .33 .22 1" metallic="0.29" roughness="0.28" />
+    <material name="blue" rgba=".20 .56 .84 1" metallic="0.32" roughness="0.34" />
+    <material name="steel" rgba=".68 .80 .90 1" metallic="0.56" roughness="0.26" />
+    <material name="ink" rgba=".12 .21 .31 1" metallic=".48" roughness=".43" />
+    <material name="glass" rgba=".38 .73 .88 .17" metallic="0" roughness=".43" alpha_mode="blend" castshadow="false" />
+    <material name="ice" rgba=".44 .8 1 .17" metallic="0" roughness=".43" alpha_mode="blend" castshadow="false" />
+    <mesh name="worm" file="studio_worm.glb" />
+    <mesh name="wheel" file="studio_wheel.glb" />
+    <mesh name="shaft" file="studio_shaft.glb" />
+  </asset>
+  <worldbody>
+    <light name="studio" type="spot" pos="-0.04 0 0.16" dir=".25 0 -1" diffuse="1 .97 .93" intensity="108" range="0.32" cutoff="42" innerangle="10" castshadow="false" />
+    <light name="light0" type="directional" dir=".50 .65 -1" diffuse="1 .97 .93" intensity="1500" castshadow="true" depthbias=".00005" normalbias=".12" />
+    <light name="light1" type="directional" dir="-.75 .5 -.28" diffuse=".76 .87 1" intensity="800" castshadow="false" />
+    <light name="rim" type="directional" dir=".45 -.54 -.75" diffuse=".85 .95 1" intensity="1050" castshadow="false" />
+    <geom name="ground" type="mesh" mesh="floor_mesh" pos="0 0 -0.019" material="floor_mat" contype="0" conaffinity="0" />
+    <camera name="overview" pos="-0.0196806654 -0.0969348377 0.0935839879" xyaxes="0.970295726 -0.241921896 0 0.182580772 0.73229148 0.656059029" fovy="41" />
+    <body name="screw" pos="0 -0.032 0">
+      <joint name="worm" type="hinge" axis="1 0 0" damping="1e-05" armature="0.0012" />
+      <geom name="worm" type="sdf" mesh="worm" material="red" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+      <geom name="right" type="mesh" mesh="shaft" material="steel" pos="0.02881637061 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="0" conaffinity="0" />
+      <geom name="left" type="mesh" mesh="shaft" material="steel" pos="-0.02881637061 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="0" conaffinity="0" />
+    </body>
+    <body name="wheel" pos="0 0 0">
+      <joint name="wheel" type="hinge" axis="0 0 1" damping="0.00055" armature="8e-05" />
+      <geom name="wheel" type="sdf" mesh="wheel" material="gold" pos="0 0 0" euler="0 0 0" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="worm_speed" joint="worm" kv="1.5" ctrlrange="-10 10" />
+  </actuator>
+  <keyframe>
+    <key name="home" ctrl="5" />
+  </keyframe>
+</motrix>

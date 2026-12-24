@@ -92,3 +92,14 @@ Each component access method returns the corresponding component object, providi
 | [`RenderApp`](motrixsim.render.RenderApp)       | Main Renderer | Model loading, scene synchronization |
 | [`RenderGizmos`](motrixsim.render.RenderGizmos) | Gizmo Drawing | Drawing spheres, cubes, etc.         |
 | [`Input`](motrixsim.render.Input)               | Input Handler | Keyboard, mouse, ray detection       |
+
+---
+
+## 🧭 Motion Planning Module - [`motrixsim.planner`](planner/index.md)
+
+| Object/Method | Category | Main Functionality |
+| --- | --- | --- |
+| [`MotionPlanner`](motrixsim.planner.MotionPlanner) | Planner | Collision-free trajectory planning, static collision queries, attached bodies, and geom/body exclusions |
+| [`MotionPlanRequest`](motrixsim.planner.MotionPlanRequest) | Request | Configure goals, multi-seed IK options, and per-request collision exclusions |
+| [`JointGoal`](motrixsim.planner.JointGoal) / [`CartesianGoal`](motrixsim.planner.CartesianGoal) | Goal | Joint-space goals and Cartesian end-effector goals (position + free or quaternion orientation) |
+| [`JointTrajectory`](motrixsim.planner.JointTrajectory) | Trajectory | Evaluate position, velocity, acceleration, and jerk or batch-sample (`linear` / `quintic_stop`) trajectories |

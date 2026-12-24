@@ -1,4 +1,4 @@
-<mujoco model="cabinet_sektion">
+<motrix model="cabinet_sektion">
   <compiler angle="radian" assetdir="assets" />
   <default>
     <default class="robot">
@@ -195,4 +195,4 @@
     <exclude body1="drawer_handle_bottom" body2="door_left_link" />
     <exclude body1="drawer_handle_bottom" body2="door_left_nob_link" />
   </contact>
-</mujoco>
+</motrix>

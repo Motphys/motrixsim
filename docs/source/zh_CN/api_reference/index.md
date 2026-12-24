@@ -6,7 +6,7 @@ MotrixSim 提供 CPU 和 GPU 两套版本，针对不同的使用场景优化。
 
 | 版本    | 包名            | 适用场景                                 |
 | ------- | --------------- | ---------------------------------------- |
-| **CPU** | `motrixsim`     | 机器人控制、强化学习、可视化调试、IK/OSC |
+| **CPU** | `motrixsim`     | 机器人控制、强化学习、可视化调试、IK/OSC/运动规划 |
 | **GPU** | `motrixsim.gpu` | 强化学习大规模并行训练                   |
 
 ```{toctree}
@@ -15,10 +15,12 @@ MotrixSim 提供 CPU 和 GPU 两套版本，针对不同的使用场景优化。
 
 api_quick_reference
 core/index
+batch_io
 msd/index
 rendering/index
 ik/index
 osc/index
+planner/index
 ```
 
 ```{toctree}

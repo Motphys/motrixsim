@@ -1,0 +1,117 @@
+<!-- Panda-specific props: translated origin layout, shelf closer to the arm, and 0.58x cans. -->
+<mujoco>
+  <compiler angle="radian" assetdir="assets/props" />
+  <asset>
+    <texture type="2d" colorspace="sRGB" name="metal_painted_white_basecolor" file="metal_painted_white_basecolor.jpg" />
+    <texture type="2d" colorspace="sRGB" name="T_CardBoxA_D" file="T_CardBoxA_D.jpg" />
+    <texture type="2d" colorspace="linear" name="T_CardBoxA_N" file="T_CardBoxA_N.jpg" />
+    <texture type="2d" colorspace="linear" name="T_CardBoxA_ORM" file="T_CardBoxA_ORM.jpg" />
+    <texture type="2d" colorspace="sRGB" name="Can_415g_baseColor" file="Can_415g_baseColor.jpg" />
+    <texture type="2d" colorspace="linear" name="Can_415g_normal" file="Can_415g_normal.jpg" />
+    <texture type="2d" colorspace="linear" name="Can_415g_metallicRoughness" file="Can_415g_metallicRoughness.jpg" />
+    <material name="Metal_White" rgba="0.7977377 0.7977377 0.7977377 1.0" reflectance="0.5" roughness="0.3" metallic="0.0">
+      <layer texture="metal_painted_white_basecolor" role="rgb" />
+    </material>
+    <material name="cardbox" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="1.0" metallic="1.0">
+      <layer texture="T_CardBoxA_D" role="rgb" />
+      <layer texture="T_CardBoxA_N" role="normal" />
+      <layer texture="T_CardBoxA_ORM" role="orm" />
+    </material>
+    <material name="Can_415g" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="1.0" metallic="1.0">
+      <layer texture="Can_415g_baseColor" role="rgb" />
+      <layer texture="Can_415g_normal" role="normal" />
+      <layer texture="Can_415g_metallicRoughness" role="orm" />
+    </material>
+    <mesh name="V_Shelf_FrameA" file="V_Shelf_FrameA.glb" />
+    <mesh name="V_Shelf_Plat" file="V_Shelf_Plat.glb" />
+    <mesh name="CardBoxA_01" file="CardBoxA_01.glb" />
+    <mesh name="CardBoxA_01_002" file="CardBoxA_01_002.glb" />
+    <mesh name="CardBoxA_01_004" file="CardBoxA_01_004.glb" />
+    <mesh name="CardBoxA_01_001" file="CardBoxA_01_001.glb" />
+    <mesh name="CardBoxA_01_003" file="CardBoxA_01_003.glb" />
+    <mesh name="Can_415g_Can_415g_0" file="Can_415g_Can_415g_0.glb" scale="0.58 0.58 0.58" />
+  </asset>
+  <worldbody>
+    <body name="LNK_Shelf" pos="-0.1900000 0.3500000 0.0000000" quat="0.7071068 0.0 0.0 0.7071068">
+      <geom name="V_Shelf_Frame" pos="-1e-07 0.1964834 0.0" quat="1.0 0.0 0.0 2e-07" type="mesh" mesh="V_Shelf_FrameA" material="Metal_White" group="2" contype="0" conaffinity="0" density="0.0" />
+      <geom name="V_Shelf_Plat_000" pos="-1e-07 0.1624837 0.8629001" quat="1.0 0.0 0.0 2e-07" type="mesh" mesh="V_Shelf_Plat" material="Metal_White" group="2" contype="0" conaffinity="0" density="0.0" />
+      <geom name="V_Shelf_Plat_001" pos="-1e-07 0.1624837 1.3229001" quat="1.0 0.0 0.0 2e-07" type="mesh" mesh="V_Shelf_Plat" material="Metal_White" group="2" contype="0" conaffinity="0" density="0.0" />
+      <geom name="V_Shelf_Plat_002" pos="-2e-07 0.1624835 1.6829001" quat="1.0 0.0 0.0 1e-07" type="mesh" mesh="V_Shelf_Plat" material="Metal_White" group="2" contype="0" conaffinity="0" density="0.0" />
+      <geom name="V_Shelf_Plat_003" pos="-1e-07 0.1624837 0.5029001" quat="1.0 0.0 0.0 2e-07" type="mesh" mesh="V_Shelf_Plat" material="Metal_White" group="2" contype="0" conaffinity="0" density="0.0" />
+      <geom name="COL_Shelf_000" pos="0.0 0.0 0.0969001" quat="1.0 0.0 0.0 2e-07" type="box" size="0.3999999 0.2264834 0.0969001" group="3" />
+      <geom name="COL_Shelf_001" pos="-0.0 0.1949916 1.0989003" quat="1.0 0.0 0.0 2e-07" type="box" size="0.3999999 0.0314917 0.9051" group="3" />
+      <geom name="COL_Shelf_002" pos="-0.0 -0.012008 0.8529001" quat="1.0 0.0 0.0 2e-07" type="box" size="0.3950001 0.1755083 0.0109" group="3" />
+      <geom name="COL_Shelf_003" pos="-0.3930001 -0.0213741 0.8314907" quat="0.9989005 -0.0468811 0.0 2e-07" type="box" size="0.001 0.1755083 0.016281" group="3" />
+      <geom name="COL_Shelf_004" pos="0.3929999 -0.0213739 0.8314907" quat="0.9989005 -0.0468811 0.0 2e-07" type="box" size="0.001 0.1755083 0.016281" group="3" />
+      <geom name="COL_Shelf_005" pos="-0.0 -0.012008 1.3129001" quat="1.0 0.0 0.0 2e-07" type="box" size="0.3950001 0.1755083 0.0109" group="3" />
+      <geom name="COL_Shelf_006" pos="-0.3930001 -0.0120082 1.2910511" quat="0.9989005 -0.0468811 0.0 2e-07" type="box" size="0.001 0.1755083 0.016281" group="3" />
+      <geom name="COL_Shelf_007" pos="0.3929999 -0.012008 1.2910511" quat="0.9989005 -0.0468811 0.0 2e-07" type="box" size="0.001 0.1755083 0.016281" group="3" />
+      <geom name="COL_Shelf_008" pos="-1e-07 -0.0120082 1.6729001" quat="1.0 0.0 0.0 1e-07" type="box" size="0.3950001 0.1755083 0.0109" group="3" />
+      <geom name="COL_Shelf_009" pos="-0.3930002 -0.0120084 1.651051" quat="0.9989005 -0.0468811 0.0 1e-07" type="box" size="0.001 0.1755083 0.016281" group="3" />
+      <geom name="COL_Shelf_010" pos="0.3929998 -0.0120082 1.651051" quat="0.9989005 -0.0468811 0.0 1e-07" type="box" size="0.001 0.1755083 0.016281" group="3" />
+      <geom name="COL_Shelf_011" pos="-0.0 -0.012008 0.4929001" quat="1.0 0.0 0.0 2e-07" type="box" size="0.3950001 0.1755083 0.0109" group="3" />
+      <geom name="COL_Shelf_012" pos="-0.3930001 -0.0213741 0.4714907" quat="0.9989005 -0.0468811 0.0 2e-07" type="box" size="0.001 0.1755083 0.016281" group="3" />
+      <geom name="COL_Shelf_013" pos="0.3929999 -0.0213739 0.4714907" quat="0.9989005 -0.0468811 0.0 2e-07" type="box" size="0.001 0.1755083 0.016281" group="3" />
+    </body>
+    <body name="LNK_Can_CardBox" pos="0.2261561 -0.5617983 0.1650001" quat="0.9659258 0.0 0.0 -0.258819">
+      <geom name="GEO_Can_CardBox" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="CardBoxA_01" material="cardbox" group="2" contype="0" conaffinity="0" />
+      <geom name="GEO_Can_CardBox_leaf_b" pos="0.1890001 0.0 0.2024029" quat="0.6408566 -0.6408563 -0.2988364 -0.298836" type="mesh" mesh="CardBoxA_01_002" material="cardbox" group="2" contype="0" conaffinity="0" />
+      <geom name="GEO_Can_CardBox_leaf_f" pos="-0.1889999 0.0 0.202403" quat="0.2988362 0.2988361 -0.6408564 0.6408564" type="mesh" mesh="CardBoxA_01_004" material="cardbox" group="2" contype="0" conaffinity="0" />
+      <geom name="GEO_Can_CardBox_leaf_l" pos="0.0 -0.094 0.202403" quat="0.2418447 -0.6644631 0.241845 -0.6644629" type="mesh" mesh="CardBoxA_01_001" material="cardbox" group="2" contype="0" conaffinity="0" />
+      <geom name="GEO_Can_CardBox_leaf_r" pos="0.0 0.094 0.202403" quat="0.664463 -0.2418447 -0.664463 0.2418448" type="mesh" mesh="CardBoxA_01_003" material="cardbox" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_CardBox_000" pos="0.0 -0.1285148 0.1704085" quat="0.2418447 -0.6644631 0.2418449 -0.6644629" type="box" size="0.00231 0.047 0.189" group="3" />
+      <geom name="COL_Can_CardBox_001" pos="0.2507173 0.0 0.1475934" quat="0.6408566 -0.6408563 -0.2988364 -0.2988359" type="box" size="0.00231 0.0825 0.0907" group="3" />
+      <geom name="COL_Can_CardBox_002" pos="0.0 0.1285148 0.1704085" quat="0.664463 -0.2418447 -0.664463 0.2418448" type="box" size="0.00231 0.047 0.189" group="3" />
+      <geom name="COL_Can_CardBox_003" pos="-0.2507173 0.0 0.1475935" quat="0.2988362 0.2988361 -0.6408564 0.6408564" type="box" size="0.00231 0.0825 0.0907" group="3" />
+      <geom name="COL_Can_CardBox_004" pos="0.186 0.0 0.0187018" quat="1.0 0.0 0.0 0.0" type="box" size="0.003 0.094 0.1835" group="3" />
+      <geom name="COL_Can_CardBox_005" pos="-0.186 0.0 0.0187018" quat="1.0 0.0 0.0 0.0" type="box" size="0.003 0.094 0.1835" group="3" />
+      <geom name="COL_Can_CardBox_006" pos="1e-07 -0.091 0.0187018" quat="1.0 0.0 0.0 0.0" type="box" size="0.189 0.003 0.1835" group="3" />
+      <geom name="COL_Can_CardBox_007" pos="0.0 0.0909956 0.0187018" quat="1.0 0.0 0.0 0.0" type="box" size="0.189 0.003 0.1835" group="3" />
+      <geom name="COL_Can_CardBox_008" pos="0.0 0.0 -0.1619997" quat="1.0 0.0 0.0 0.0" type="box" size="0.189 0.094 0.003" group="3" />
+    </body>
+    <body name="LNK_Can_007" pos="0.2790462 -0.5923346 0.3850000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <joint name="JNT_Joint" pos="0.0 -0.0 0.0" axis="0.0 0.0 1.0" type="free" />
+      <geom name="GEO_Can_415g_006" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" density="0.0" />
+      <geom name="COL_Can_007" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" mass="0.1" density="0.0" />
+    </body>
+    <body name="LNK_Can_004" pos="0.2460000 -0.5733000 0.3269000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_003" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_004" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+    <body name="LNK_Can_003" pos="0.1800000 -0.5500000 0.1950000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_002" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_003" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+    <body name="LNK_Can_006" pos="0.3121000 -0.6114000 0.3269000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_005" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_006" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+    <body name="LNK_Can_002" pos="0.2700000 -0.6020000 0.1950000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_001" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_002" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+    <body name="LNK_Can_005" pos="0.3500000 -0.6000000 0.2620000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_004" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_005" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+    <body name="LNK_Can_001" pos="0.1300000 -0.5400000 0.2620000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_000" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_001" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+    <body name="LNK_Can_010" pos="0.1400000 -0.5120000 0.0650000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_010" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_010" pos="0.0 -0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+    <body name="LNK_Can_009" pos="0.3100000 -0.6100000 0.0650000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_009" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_009" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+    <body name="LNK_Can_008" pos="0.2250000 -0.5618000 0.0650000" quat="0.6830127 -0.6830127 0.1830127 -0.1830127">
+      <geom name="GEO_Can_415g_008" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="Can_415g_Can_415g_0" material="Can_415g" group="2" contype="0" conaffinity="0" />
+      <geom name="COL_Can_008" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0347999 0.0503189" group="3" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="LNK_Can_007" body2="LNK_Can_CardBox" />
+  </contact>
+</mujoco>

@@ -1,0 +1,217 @@
+{
+  "units": "metres",
+  "up_axis": "Z",
+  "color_space": "linear",
+  "meshes": {
+    "conveyor_alloy": {
+      "file": "conveyor_alloy.glb",
+      "material": "alloy",
+      "rgba": [0.53, 0.6, 0.64, 1],
+      "metallic": 0.82,
+      "roughness": 0.29,
+      "bounds": [
+        [-3.069999933242798, -0.6804999709129333, -0.2770000100135803],
+        [3.069999933242798, 0.5299999713897705, -0.008999999612569809]
+      ],
+      "vertices": 8568,
+      "normals": 8568,
+      "triangles": 6652
+    },
+    "conveyor_frame": {
+      "file": "conveyor_frame.glb",
+      "material": "frame",
+      "rgba": [0.045, 0.13, 0.16, 1],
+      "metallic": 0.45,
+      "roughness": 0.34,
+      "bounds": [
+        [-3.059999942779541, -0.6800000071525574, -0.24400000274181366],
+        [3.059999942779541, 0.5274999737739563, -0.027000000700354576]
+      ],
+      "vertices": 7104,
+      "normals": 7104,
+      "triangles": 6624
+    },
+    "conveyor_labels": {
+      "file": "conveyor_labels.glb",
+      "material": "labels",
+      "rgba": [0.85, 0.88, 0.85, 1],
+      "metallic": 0.0,
+      "roughness": 0.48,
+      "bounds": [
+        [-1.2457480430603027, -0.677079975605011, -0.1321440041065216],
+        [1.0843679904937744, -0.5369200110435486, -0.06483200192451477]
+      ],
+      "vertices": 4040,
+      "normals": 4040,
+      "triangles": 3128
+    },
+    "conveyor_polymer": {
+      "file": "conveyor_polymer.glb",
+      "material": "polymer",
+      "rgba": [0.015, 0.021, 0.028, 1],
+      "metallic": 0.05,
+      "roughness": 0.42,
+      "bounds": [
+        [-3.0309998989105225, -0.6959999799728394, -0.2150000035762787],
+        [3.0309998989105225, 0.5360000133514404, -0.039000000804662704]
+      ],
+      "vertices": 5472,
+      "normals": 5472,
+      "triangles": 4884
+    },
+    "conveyor_rubber": {
+      "file": "conveyor_rubber.glb",
+      "material": "rubber",
+      "rgba": [0.026, 0.034, 0.041, 1],
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "bounds": [
+        [-3.069000005722046, -0.550000011920929, -0.30000001192092896],
+        [3.069000005722046, 0.550000011920929, -0.0010000000474974513]
+      ],
+      "vertices": 2248,
+      "normals": 2248,
+      "triangles": 3304
+    },
+    "conveyor_safety": {
+      "file": "conveyor_safety.glb",
+      "material": "safety",
+      "rgba": [0.95, 0.56, 0.035, 1],
+      "metallic": 0.15,
+      "roughness": 0.34,
+      "bounds": [
+        [-3.0950000286102295, -0.6825000047683716, -0.13600000739097595],
+        [3.0950000286102295, 0.5270000100135803, -0.004000000189989805]
+      ],
+      "vertices": 2496,
+      "normals": 2496,
+      "triangles": 1508
+    },
+    "conveyor_steel": {
+      "file": "conveyor_steel.glb",
+      "material": "steel",
+      "rgba": [0.4, 0.46, 0.5, 1],
+      "metallic": 0.9,
+      "roughness": 0.23,
+      "bounds": [
+        [-3.0549283027648926, -0.5529999732971191, -0.289000004529953],
+        [3.0549283027648926, 0.5529999732971191, -0.04619560018181801]
+      ],
+      "vertices": 6072,
+      "normals": 6072,
+      "triangles": 11932
+    },
+    "parcel_cardboard": {
+      "file": "parcel_cardboard.glb",
+      "material": "cardboard",
+      "rgba": [0.43, 0.25, 0.115, 1],
+      "metallic": 0.0,
+      "roughness": 0.84,
+      "bounds": [
+        [-0.1599999964237213, -0.15950000286102295, -0.10000000149011612],
+        [0.1599999964237213, 0.15950000286102295, 0.09920000284910202]
+      ],
+      "vertices": 384,
+      "normals": 384,
+      "triangles": 188
+    },
+    "parcel_ink": {
+      "file": "parcel_ink.glb",
+      "material": "ink",
+      "rgba": [0.012, 0.016, 0.019, 1],
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "bounds": [
+        [0.01549999974668026, -0.15997999906539917, -0.013500000350177288],
+        [0.10649999976158142, 0.02560099959373474, 0.10000000149011612]
+      ],
+      "vertices": 2838,
+      "normals": 2838,
+      "triangles": 1936
+    },
+    "parcel_label": {
+      "file": "parcel_label.glb",
+      "material": "label",
+      "rgba": [0.88, 0.89, 0.84, 1],
+      "metallic": 0.0,
+      "roughness": 0.65,
+      "bounds": [
+        [0.00800000037997961, -0.1597999930381775, -0.03999999910593033],
+        [0.12349999696016312, 0.03500000014901161, 0.0997999981045723]
+      ],
+      "vertices": 768,
+      "normals": 768,
+      "triangles": 376
+    },
+    "parcel_tape": {
+      "file": "parcel_tape.glb",
+      "material": "tape",
+      "rgba": [0.65, 0.43, 0.21, 1],
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "bounds": [
+        [-0.0823500007390976, -0.1599999964237213, -0.09650000184774399],
+        [0.0823500007390976, 0.1599999964237213, 0.09969999641180038]
+      ],
+      "vertices": 1200,
+      "normals": 1200,
+      "triangles": 588
+    },
+    "turntable_alloy": {
+      "file": "turntable_alloy.glb",
+      "material": "alloy",
+      "rgba": [0.53, 0.6, 0.64, 1],
+      "metallic": 0.82,
+      "roughness": 0.29,
+      "bounds": [
+        [-0.9660000205039978, -0.9660000205039978, -0.14499999582767487],
+        [0.9660000205039978, 0.9660000205039978, -0.006000000052154064]
+      ],
+      "vertices": 2738,
+      "normals": 2738,
+      "triangles": 1536
+    },
+    "turntable_frame": {
+      "file": "turntable_frame.glb",
+      "material": "frame",
+      "rgba": [0.045, 0.13, 0.16, 1],
+      "metallic": 0.45,
+      "roughness": 0.34,
+      "bounds": [
+        [-0.6600000262260437, -0.6600000262260437, -0.28200000524520874],
+        [0.6600000262260437, 0.6600000262260437, -0.12600000202655792]
+      ],
+      "vertices": 2112,
+      "normals": 2112,
+      "triangles": 1900
+    },
+    "turntable_rubber": {
+      "file": "turntable_rubber.glb",
+      "material": "rubber",
+      "rgba": [0.026, 0.034, 0.041, 1],
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "bounds": [
+        [-0.968999981880188, -0.968999981880188, -0.30000001192092896],
+        [0.968999981880188, 0.968999981880188, -0.03200000151991844]
+      ],
+      "vertices": 2186,
+      "normals": 2186,
+      "triangles": 2288
+    },
+    "turntable_steel": {
+      "file": "turntable_steel.glb",
+      "material": "steel",
+      "rgba": [0.4, 0.46, 0.5, 1],
+      "metallic": 0.9,
+      "roughness": 0.23,
+      "bounds": [
+        [-0.8606603145599365, -0.8617826104164124, -0.2879999876022339],
+        [0.8606603145599365, 0.8617826104164124, -0.10450000315904617]
+      ],
+      "vertices": 1920,
+      "normals": 1920,
+      "triangles": 3772
+    }
+  }
+}

@@ -1,4 +1,4 @@
-<mujoco>
+<motrix>
   <compiler autolimits="true" angle="degree"/>
   <visual>
     <headlight diffuse="0.0 0.0 0.0" ambient="0.0 0.0 0.0" specular="0 0 0"/>
@@ -21,4 +21,4 @@
     <texture name="env_spec" type="envspec" file="spec.ktx2"/>
   </asset>
   
-</mujoco>
+</motrix>

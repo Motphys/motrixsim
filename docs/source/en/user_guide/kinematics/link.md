@@ -4,7 +4,7 @@
 
 We refer to the rigid components in a multibody system as links. In MotrixSim, a link is an important concept representing each rigid part of a multibody system. Each link can have different properties and behaviors, and is connected to other links via joints.
 
-![link](../../../_static/images/link.png)
+![link](/_static/images/link.png)
 
 ## MJCF Mapping
 
@@ -18,6 +18,8 @@ The `<worldbody>` element in MJCF is not treated as a Link object.
 
 ## Main Interfaces
 
+On the CPU, link poses and velocities after a default step refer to the start of the last step. For endpoint values, see {ref}`Simulation Stepping and Observation Timing <step-observation-timing>`.
+
 In MotrixSim, you can access Link objects as follows:
 
 -   [`model.num_links`]: Get the number of Link objects in the current world.
@@ -25,6 +27,8 @@ In MotrixSim, you can access Link objects as follows:
 -   [`model.get_link(key)`]: Get a specific Link object by name or index.
 
 Once you have a Link object, you can manipulate it using a variety of properties and methods. For more detailed APIs, refer to the [`Link API`].
+
+To apply a one-step disturbance or a steady push to a link, see [External Forces and Torques](../main_function/external_force.md).
 
 ## Example
 

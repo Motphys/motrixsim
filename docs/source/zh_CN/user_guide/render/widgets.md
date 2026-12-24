@@ -131,13 +131,13 @@ layout = Layout(left=10, top="60%", width=320, height=240)
 -   [`Layout`]
 -   [`CameraViewport`]
 -   [`ImageWidget`]
--   [`Image`]
+-   [`Texture`]
 -   [`RenderWidgets`]
 
 [`Layout`]: motrixsim.render.Layout
 [`CameraViewport`]: motrixsim.render.widgets.CameraViewport
 [`ImageWidget`]: motrixsim.render.widgets.ImageWidget
-[`Image`]: motrixsim.render.Image
+[`Texture`]: motrixsim.render.Texture
 [`RenderWidgets`]: motrixsim.render.RenderWidgets
 
 GPU 后端暂不支持 `CameraViewport` 多视口；托管查看器 `motrixsim.viewer.launch()` 仅 CPU 版本提供。

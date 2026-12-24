@@ -84,3 +84,14 @@ MotrixSim 的 Named Access 支持两种访问方式：
 | [`RenderApp`](motrixsim.render.RenderApp)       | 主渲染器 | 模型加载、场景同步   |
 | [`RenderGizmos`](motrixsim.render.RenderGizmos) | 即时绘制 | 球体、立方体绘制     |
 | [`Input`](motrixsim.render.Input)               | 输入处理 | 键盘、鼠标、射线检测 |
+
+---
+
+## 🧭 运动规划模块 - [`motrixsim.planner`](planner/index.md)
+
+| 对象/方法 | 类别 | 主要功能 |
+| --- | --- | --- |
+| [`MotionPlanner`](motrixsim.planner.MotionPlanner) | 规划器 | 无碰撞轨迹规划、静态碰撞查询、附着物挂载与几何/刚体排除 |
+| [`MotionPlanRequest`](motrixsim.planner.MotionPlanRequest) | 规划请求 | 配置规划目标、多初值 IK 参数与单次请求碰撞排除 |
+| [`JointGoal`](motrixsim.planner.JointGoal) / [`CartesianGoal`](motrixsim.planner.CartesianGoal) | 目标定义 | 关节空间目标与末端位姿目标（位置 + 自由/四元数姿态） |
+| [`JointTrajectory`](motrixsim.planner.JointTrajectory) | 轨迹输出 | 位置、速度、加速度、Jerk 求值与批量采样（支持 `linear` / `quintic_stop`） |

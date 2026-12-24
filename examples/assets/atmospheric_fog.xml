@@ -1,0 +1,94 @@
+<motrix model="Sunset ruins">
+  <statistic center="-0.8 17 3.1" extent="7.4"/>
+  <visual>
+    <global azimuth="87" elevation="1" fovy="51"/>
+    <map znear="0.002" zfar="50"/>
+    <headlight diffuse="0.22 0.225 0.25" ambient="0.22 0.24 0.3"/>
+    <ssgi active="true" resolutionscale="2" intensity="3"/>
+    <fog mode="atmospheric" color="0.48 0.53 0.66 1" visibility="110"
+         extinction="0.35 0.5 0.66" inscattering="0.92 0.87 0.91"
+         directionallightcolor="1 0.86 0.66 0.6" directionallightexponent="30"/>
+  </visual>
+  <asset>
+    <!-- The skybox sun points along (0.32, 1, 0.19), opposite the incoming light. -->
+    <texture type="skybox" file="ruins/sunset.ktx2"/>
+    <texture name="limestone" type="2d" file="ruins/limestone.jpg"/>
+    <material name="stone" texture="limestone" roughness="0.76"/>
+    <material name="paving" texture="limestone" rgba="0.92 0.87 0.8 1" roughness="0.43"/>
+    <material name="earth" texture="limestone" rgba="0.62 0.54 0.4 1" texuniform="true" texrepeat="0.24 0.24" roughness="0.92"/>
+    <material name="pine" rgba="0.13 0.22 0.15 1" roughness="0.86"/>
+    <material name="ochre" rgba="0.65 0.45 0.16 1" roughness="0.9" both_side="true"/>
+    <material name="mountain" rgba="0.56 0.5 0.46 1" roughness="0.9" both_side="true"/>
+    <mesh name="plinth" file="ruins/plinth.obj"/>
+    <mesh name="drum" file="ruins/drum.obj"/>
+    <mesh name="capital" file="ruins/capital.obj"/>
+    <mesh name="fracture" file="ruins/fracture.obj"/>
+    <mesh name="lintel" file="ruins/lintel.obj"/>
+    <mesh name="arch" file="ruins/arch.obj"/>
+    <mesh name="slab" file="ruins/slab.obj"/>
+    <mesh name="cypress" file="ruins/cypress.obj"/>
+    <mesh name="grass" file="ruins/grass.obj"/>
+    <mesh name="rubble" file="ruins/rubble.obj"/>
+    <mesh name="ridge" file="ruins/ridge.obj"/>
+  </asset>
+  <worldbody>
+    <light name="sun" type="directional" dir="-0.32 -1 -0.19" diffuse="1 0.63 0.32" intensity="19500" castshadow="true"/>
+    <geom name="ground" type="plane" size="0 0 0.1" material="earth"/>
+    <geom type="mesh" mesh="ridge" pos="0 135 4" material="mountain" contype="0" conaffinity="0"/>
+    <geom type="mesh" mesh="ridge" pos="-34 82 -2" material="mountain" contype="0" conaffinity="0"/>
+
+    <!-- Compare the same fluted columns at increasing distances. -->
+    <replicate count="8" offset="0 6.4 0">
+      <geom type="mesh" mesh="plinth" pos="-4.6 0 0" material="stone"/>
+      <replicate count="4" offset="0 0 1.64">
+        <geom type="mesh" mesh="drum" pos="-4.6 0 0.8" material="stone"/>
+      </replicate>
+      <geom type="mesh" mesh="capital" pos="-4.6 0 7.36" material="stone"/>
+    </replicate>
+    <replicate count="3" offset="0 6.4 0">
+      <geom type="mesh" mesh="lintel" pos="-4.6 3.2 8.2" material="stone"/>
+    </replicate>
+    <replicate count="2" offset="0 12.8 0">
+      <geom type="mesh" mesh="plinth" pos="4.6 0 0" material="stone"/>
+      <geom type="mesh" mesh="drum" pos="4.6 0 0.8" material="stone"/>
+      <geom type="mesh" mesh="fracture" pos="4.6 0 2.44" material="stone"/>
+      <geom type="mesh" mesh="rubble" pos="3.5 0.9 0.12" material="stone"/>
+    </replicate>
+    <replicate count="2" offset="0 19.2 0">
+      <geom type="mesh" mesh="plinth" pos="4.6 25.6 0" material="stone"/>
+      <replicate count="4" offset="0 0 1.64">
+        <geom type="mesh" mesh="drum" pos="4.6 25.6 0.8" material="stone"/>
+      </replicate>
+      <geom type="mesh" mesh="capital" pos="4.6 25.6 7.36" material="stone"/>
+      <geom type="mesh" mesh="arch" pos="0 25.6 8.2" material="stone"/>
+    </replicate>
+    <geom type="mesh" mesh="plinth" pos="4.6 38.4 0" material="stone"/>
+    <geom type="mesh" mesh="fracture" pos="4.6 38.4 0.8" material="stone"/>
+    <geom type="mesh" mesh="drum" pos="4.1 6 0.77" euler="90 -38 0" material="stone"/>
+    <geom type="mesh" mesh="fracture" pos="-3.9 10 0.77" euler="90 39 0" material="stone"/>
+
+    <replicate count="20" offset="0 3 0">
+      <geom type="mesh" mesh="slab" pos="0 -10 0" material="paving"/>
+      <geom type="mesh" mesh="slab" pos="0 -8.5 0" euler="0 0 180" material="stone"/>
+    </replicate>
+    <replicate count="3" offset="0 14 0">
+      <geom type="mesh" mesh="grass" pos="-2.4 -2 0" material="ochre"/>
+      <geom type="mesh" mesh="grass" pos="-2.8 -2.3 0" material="pine"/>
+      <geom type="mesh" mesh="grass" pos="2.2 2.6 0" material="ochre"/>
+      <geom type="mesh" mesh="grass" pos="2.7 2.8 0" material="ochre"/>
+      <geom type="mesh" mesh="rubble" pos="5.9 -1 0.08" material="paving"/>
+      <geom type="mesh" mesh="rubble" pos="-5.6 -1.4 0.08" material="paving"/>
+    </replicate>
+    <replicate count="5" offset="0 10.5 0">
+      <geom type="mesh" mesh="rubble" pos="-2.7 0 0.08" material="paving"/>
+      <geom type="mesh" mesh="rubble" pos="2.65 -3 0.08" euler="0 0 75" material="stone"/>
+      <geom type="mesh" mesh="grass" pos="2.1 -2 0" material="ochre"/>
+      <geom type="mesh" mesh="grass" pos="-1.98 1 0" material="ochre"/>
+      <geom type="mesh" mesh="grass" pos="-2.9 4 0" material="pine"/>
+      <geom type="mesh" mesh="grass" pos="2.5 5 0" material="pine"/>
+      <geom type="mesh" mesh="cypress" pos="-9 2 -1.1" material="pine"/>
+      <geom type="mesh" mesh="cypress" pos="9 6 -1.4" material="pine"/>
+      <geom type="mesh" mesh="cypress" pos="11 4 -0.3" material="pine"/>
+    </replicate>
+  </worldbody>
+</motrix>

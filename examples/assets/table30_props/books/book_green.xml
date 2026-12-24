@@ -1,0 +1,21 @@
+<mujoco model="book_green">
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+  <asset>
+    <texture type="2d" colorspace="sRGB" name="book_green_rgb" file="book_green.jpg"/>
+    <material name="MI_book_green" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="0.5" metallic="0.0">
+      <layer texture="book_green_rgb" role="rgb"/>
+    </material>
+    <mesh name="V_book" file="V_book.glb"/>
+  </asset>
+  <worldbody>
+    <body name="B_book_green" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <freejoint name="JNT_book_green_free"/>
+      <geom name="V_book_green" type="mesh" mesh="V_book" material="MI_book_green" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="C_book_green" type="box" size="0.085 0.0035 0.1195" group="3" contype="1" conaffinity="1" density="300.0" friction="2.0 0.005 0.0001"/>
+    </body>
+  </worldbody>
+  <sensor>
+    <framepos name="book_green_position" objtype="body" objname="B_book_green"/>
+    <framequat name="book_green_orientation" objtype="body" objname="B_book_green"/>
+  </sensor>
+</mujoco>

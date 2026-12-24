@@ -48,7 +48,7 @@ with RenderApp() as render:
         pass
 ```
 
-场景使用 MJCF XML 描述。这里先认识四项配置：
+场景使用 MJCF XML 描述，根元素为 MJCF 标准的 `<mujoco>` 标签（使用 MotrixSim 扩展条目时改用 `<motrix>` 标签，见 {ref}`MJCF 参考 · 根标签 <mujoco>`）。这里先认识四项配置：
 
 | 配置 | 含义 |
 | --- | --- |

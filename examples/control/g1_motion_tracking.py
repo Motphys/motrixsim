@@ -102,12 +102,12 @@ def _build_parser() -> argparse.ArgumentParser:
 def _build_follow_camera(base_link_name: str):
     pos = " ".join(str(value) for value in CAMERA_POSITION)
     xyaxes = " ".join(f"{value:.17g}" for value in _build_camera_xyaxes(CAMERA_POSITION))
-    camera_mjcf = f"""<mujoco model="camera">
+    camera_mjcf = f"""<motrix model="camera">
   <worldbody>
     <camera name="follower" pos="{pos}" xyaxes="{xyaxes}"
       mode="targetbody" target="{base_link_name}" trackposspeed="2" trackrotspeed="2" />
   </worldbody>
-</mujoco>"""
+</motrix>"""
     return msd.from_str(camera_mjcf)
 
 

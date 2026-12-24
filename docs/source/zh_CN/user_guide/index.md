@@ -3,6 +3,7 @@
 第一次使用时，请从[安装 Python SDK](getting_started/installation.md)和[快速入门](getting_started/hello_motrixsim.md)开始，再阅读[模型](main_function/scene_model.md)与[数据](main_function/scene_data.md)，了解仿真的基本组成。
 
 - **建模与物理仿真**：加载与构建模型、管理状态、配置物理参数和控制算法。
+- **性能优化**：通过批量读写减少仿真循环中的数据访问开销。
 - **可视化与交互**：检查模型、显示仿真状态、配置相机并采集图像。
 - **示例与实践**：准备示例运行环境，查找完整程序和仿真用例。
 
@@ -41,14 +42,26 @@ overview/case_comparison
 
 main_function/scene_model
 main_function/scene_data
+main_function/step_timing
+main_function/external_force
 main_function/model_building
+main_function/deformable
 main_function/options
+overview/conveyor
 main_function/acd
 main_function/ik
 main_function/osc
+main_function/motion_planning
 main_function/parallel
 main_function/randomization
 getting_started/usd_reference
+```
+
+```{toctree}
+:caption: 性能优化
+:maxdepth: 1
+
+performance/batch_io
 ```
 
 ```{toctree}
@@ -59,7 +72,10 @@ main_function/managed_viewer
 main_function/render
 render/camera
 render/widgets
-render/advanced
+render/gi
+render/lighting_materials
+render/fog
+render/bloom
 render/3dgs
 render/headless_cpu
 ```

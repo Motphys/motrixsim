@@ -11,6 +11,8 @@
 
 那么 `MSD` 就是第 1 阶段的核心工具，负责把 MJCF、URDF 和 USD 资产组织、变换、组合后，构建成可仿真的 [`SceneModel`](scene_model.md)。
 
+要在场景中加入可变形的物体，请参阅[使用 MSD 构建柔性体](deformable.md#deformable-modeling)。
+
 ## 它解决了什么问题
 
 在机器人或多体系统开发中，常见需求是：

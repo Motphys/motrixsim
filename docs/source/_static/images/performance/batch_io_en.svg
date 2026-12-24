@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-field read performance</title>
+  <desc id="desc">Time per call in microseconds; lower is better. Each group adds fields to the previous group. Component getters plus packing versus QueryProgram: joint position and velocity, 25.70 versus 26.02; add controls, 34.86 versus 27.61; add link position and quaternion, 109.73 versus 35.65; add link linear and angular velocity, 180.04 versus 50.05.</desc>
+  <rect width="1000" height="500" rx="12" fill="#ffffff"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#172b4d">
+    <text x="64" y="47" font-size="26" font-weight="700">Multi-field read performance</text>
+    <g font-size="17">
+      <rect x="64" y="74" width="16" height="16" rx="3" fill="#64748b"/>
+      <text x="90" y="89">Component getters + packing</text>
+      <rect x="433" y="74" width="16" height="16" rx="3" fill="#007f88"/>
+      <text x="459" y="89">QueryProgram</text>
+    </g>
+    <text x="64" y="131" font-size="16">μs / call ↓</text>
+    <g stroke="#e2e8f0">
+      <path d="M64 392H956 M64 332H956 M64 272H956 M64 212H956 M64 152H956"/>
+    </g>
+    <g font-size="15" text-anchor="end" fill="#526278">
+      <text x="50" y="397">0</text>
+      <text x="50" y="337">50</text>
+      <text x="50" y="277">100</text>
+      <text x="50" y="217">150</text>
+      <text x="50" y="157">200</text>
+    </g>
+    <g fill="#64748b">
+      <rect x="110" y="361.160" width="58" height="30.840" rx="3"/>
+      <rect x="334" y="350.168" width="58" height="41.832" rx="3"/>
+      <rect x="558" y="260.324" width="58" height="131.676" rx="3"/>
+      <rect x="782" y="175.952" width="58" height="216.048" rx="3"/>
+    </g>
+    <g fill="#007f88">
+      <rect x="182" y="360.776" width="58" height="31.224" rx="3"/>
+      <rect x="406" y="358.868" width="58" height="33.132" rx="3"/>
+      <rect x="630" y="349.220" width="58" height="42.780" rx="3"/>
+      <rect x="854" y="331.940" width="58" height="60.060" rx="3"/>
+    </g>
+    <g font-size="18" font-weight="700" text-anchor="middle">
+      <text x="139" y="350.160">25.70</text>
+      <text x="211" y="349.776">26.02</text>
+      <text x="363" y="339.168">34.86</text>
+      <text x="435" y="347.868">27.61</text>
+      <text x="587" y="249.324">109.73</text>
+      <text x="659" y="338.220">35.65</text>
+      <text x="811" y="164.952">180.04</text>
+      <text x="883" y="320.940">50.05</text>
+    </g>
+    <g font-size="18" text-anchor="middle">
+      <text x="175" y="429"><tspan x="175">Joint position</tspan><tspan x="175" dy="25">+ velocity</tspan></text>
+      <text x="399" y="429">+ Controls</text>
+      <text x="623" y="429"><tspan x="623">+ Link position</tspan><tspan x="623" dy="25">+ quaternion</tspan></text>
+      <text x="847" y="429"><tspan x="847">+ Link linear</tspan><tspan x="847" dy="25">+ angular velocity</tspan></text>
+    </g>
+  </g>
+</svg>

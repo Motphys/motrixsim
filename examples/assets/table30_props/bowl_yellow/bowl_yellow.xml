@@ -1,0 +1,67 @@
+<mujoco>
+  <compiler assetdir="assets" />
+  <asset>
+    <texture type="2d" colorspace="sRGB" name="bowl_yellow_Diffuse" file="bowl_yellow_Diffuse.jpg" />
+    <texture type="2d" colorspace="linear" name="bowl_ORM" file="bowl_ORM.jpg" />
+    <material name="MI_bowl_yellow" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="1.0" metallic="1.0">
+      <layer texture="bowl_yellow_Diffuse" role="rgb" />
+      <layer texture="bowl_ORM" role="orm" />
+    </material>
+    <mesh name="V_bowl_yellow" file="Cylinder_140.glb" />
+  </asset>
+  <worldbody>
+    <body name="B_body_bowl_yellow" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <freejoint name="JNT_bowl_yellow_free" />
+      <geom name="V_bowl_yellow" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_bowl_yellow" material="MI_bowl_yellow" group="2" contype="0" conaffinity="0" density="0" />
+      <geom name="C_Bottom" pos="3e-07 -0.0 -0.027217" quat="0.6715589 -1e-07 -1e-07 -0.7409512" type="cylinder" size="0.028 0.00094" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_0" pos="0.0105406 0.0529914 0.0196809" quat="0.8072666 0.5819908 -0.0573211 -0.0795088" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_1" pos="-0.0105406 -0.0529914 0.0196809" quat="0.0795088 0.0573211 0.5819908 0.8072666" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_10" pos="0.0300172 0.044924 0.0196809" quat="0.7762437 0.5596253 -0.1697604 -0.2354709" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_11" pos="0.0529914 -0.0105406 0.0196809" quat="0.5146025 0.3709976 -0.4520619 -0.6270447" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_12" pos="0.044924 -0.0300172 0.0196809" quat="0.3823842 0.275676 -0.5157535 -0.7153904" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_13" pos="0.0300172 -0.044924 0.0196808" quat="0.235471 0.1697604 -0.5596253 -0.7762437" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_14" pos="0.0105406 -0.0529914 0.0196809" quat="0.0795088 0.0573211 -0.5819908 -0.8072666" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_15" pos="-0.0105406 0.0529914 0.0196809" quat="0.8072666 0.5819908 0.0573211 0.0795088" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_2" pos="-0.0300172 0.044924 0.0196808" quat="0.7762437 0.5596253 0.1697604 0.2354709" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_3" pos="-0.044924 0.0300172 0.0196809" quat="0.7153904 0.5157535 0.275676 0.3823842" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_4" pos="-0.0529914 0.0105406 0.0196809" quat="0.6270447 0.4520619 0.3709976 0.5146025" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_5" pos="-0.0529914 -0.0105406 0.0196809" quat="0.5146025 0.3709976 0.4520619 0.6270447" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_6" pos="-0.0300172 -0.044924 0.0196809" quat="0.235471 0.1697604 0.5596253 0.7762437" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_7" pos="-0.044924 -0.0300172 0.0196808" quat="0.3823842 0.275676 0.5157535 0.7153904" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_8" pos="0.0529914 0.0105406 0.0196809" quat="0.6270447 0.4520619 -0.3709976 -0.5146025" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_one_9" pos="0.044924 0.0300172 0.0196808" quat="0.7153904 0.5157535 -0.275676 -0.3823842" type="box" size="0.0114797 0.0107239 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_0" pos="0.0069909 0.0351454 -0.0177059" quat="0.9382538 0.3317716 -0.0326766 -0.09241" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_1" pos="-0.0069909 0.0351455 -0.0177059" quat="0.9382538 0.3317716 0.0326767 0.09241" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_10" pos="0.0199082 -0.0297948 -0.0177058" quat="0.2736786 0.0967743 -0.3190218 -0.9021972" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_11" pos="0.0297949 -0.0199083 -0.0177058" quat="0.4444299 0.1571527 -0.2940122 -0.8314698" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_12" pos="0.0351457 -0.0069909 -0.0177058" quat="0.5981019 0.211492 -0.2577038 -0.7287894" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_13" pos="0.0351456 0.0069908 -0.0177059" quat="0.7287894 0.2577038 -0.211492 -0.598102" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_14" pos="0.0297948 0.0199082 -0.0177058" quat="0.8314698 0.2940122 -0.1571527 -0.4444298" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_15" pos="0.0199083 0.0297949 -0.0177058" quat="0.9021972 0.3190218 -0.0967743 -0.2736786" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_2" pos="-0.0199082 0.0297948 -0.0177058" quat="0.9021972 0.3190218 0.0967743 0.2736786" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_3" pos="-0.0297949 0.0199083 -0.0177058" quat="0.8314698 0.2940122 0.1571527 0.4444298" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_4" pos="-0.0351454 0.0069909 -0.0177058" quat="0.7287894 0.2577038 0.2114921 0.5981019" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_5" pos="-0.0351456 -0.0069908 -0.0177059" quat="0.5981019 0.211492 0.2577038 0.7287894" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_6" pos="-0.0297948 -0.0199082 -0.0177058" quat="0.4444299 0.1571527 0.2940122 0.8314698" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_7" pos="-0.0199083 -0.0297949 -0.0177058" quat="0.2736786 0.0967743 0.3190218 0.9021972" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_8" pos="-0.0069909 -0.0351457 -0.0177058" quat="0.0924099 0.0326766 0.3317716 0.9382538" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_three_9" pos="0.0069908 -0.0351456 -0.0177059" quat="0.0924099 0.0326766 -0.3317716 -0.9382539" type="box" size="0.0104986 0.0127063 0.00075" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_0" pos="-0.0093096 0.0468028 -0.0002792" quat="0.800162 0.5917208 0.0582794 0.0788091" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_1" pos="0.0093097 -0.0468028 -0.0002792" quat="0.0788091 0.0582794 -0.5917208 -0.800162" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_10" pos="-0.0468028 -0.0093097 -0.0002793" quat="0.5100735 0.3772 0.4596197 0.6215262" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_11" pos="-0.0468028 0.0093096 -0.0002792" quat="0.6215264 0.4596195 0.3771999 0.5100735" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_12" pos="-0.0396775 0.0265117 -0.0002792" quat="0.7090943 0.5243761 0.280285 0.3790189" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_13" pos="-0.0265116 0.0396775 -0.0002792" quat="0.7694122 0.5689813 0.1725985 0.2333986" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_14" pos="-0.0093096 -0.0468028 -0.0002792" quat="0.0788091 0.0582794 0.5917208 0.800162" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_15" pos="0.0093096 0.0468028 -0.0002792" quat="0.800162 0.5917208 -0.0582794 -0.0788091" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_2" pos="0.0265116 -0.0396775 -0.0002792" quat="0.2333986 0.1725986 -0.5689813 -0.7694122" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_3" pos="0.0396775 -0.0265117 -0.0002792" quat="0.3790189 0.2802849 -0.5243761 -0.7090943" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_4" pos="0.0468028 -0.0093096 -0.0002792" quat="0.5100735 0.3771999 -0.4596195 -0.6215264" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_5" pos="0.0265117 0.0396775 -0.0002792" quat="0.7694122 0.5689813 -0.1725985 -0.2333986" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_6" pos="0.0396775 0.0265116 -0.0002792" quat="0.7090943 0.5243761 -0.280285 -0.3790189" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_7" pos="0.0468028 0.0093097 -0.0002792" quat="0.6215262 0.4596196 -0.3772001 -0.5100736" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_8" pos="-0.0396775 -0.0265117 -0.0002792" quat="0.3790189 0.2802849 0.5243761 0.7090943" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+      <geom name="C_two_9" pos="-0.0265117 -0.0396775 -0.0002792" quat="0.2333986 0.1725986 0.5689813 0.7694122" type="box" size="0.0101565 0.0102528 0.0007498" group="3" friction="1.2 0.005 0.0001" contype="1" conaffinity="1" />
+    </body>
+  </worldbody>
+</mujoco>

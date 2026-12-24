@@ -1,5 +1,5 @@
 
-<mujoco model="CAR_CHA">
+<motrix model="CAR_CHA">
   <compiler angle="radian" autolimits="true"/>
   <asset>
     <model name="ZhiDong" file="fixed/ZhiDong/ZD_GUDING.xml"/><!-- 制动系统(不可动) -->
@@ -67,4 +67,4 @@
               stiffness="1" damping="1"/>
 
   </equality>
-</mujoco>
+</motrix>

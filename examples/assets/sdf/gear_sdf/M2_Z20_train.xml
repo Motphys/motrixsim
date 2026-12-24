@@ -1,0 +1,44 @@
+<motrix model="4-stage SDF gear train">
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+
+  <option timestep="0.003" sdf_iterations="10" sdf_initpoints="40"/>
+
+  <asset>
+    <material name="gear_drive" rgba="0.24 0.48 0.78 1.0" metallic="0.82" roughness="0.28"/>
+    <material name="gear_brass" rgba="0.82 0.60 0.22 1.0" metallic="0.86" roughness="0.25"/>
+    <material name="gear_steel" rgba="0.72 0.76 0.80 1.0" metallic="0.85" roughness="0.26"/>
+    <material name="gear_copper" rgba="0.80 0.38 0.22 1.0" metallic="0.84" roughness="0.28"/>
+
+    <mesh name="GB1356_M2_Z20" file="V_GB1356_M2_Z20.obj"/>
+  </asset>
+
+  <worldbody>
+    <!-- Stage 1: Driven gear (motorized) -->
+    <body name="gear_1" pos="0.0 0.0 0.0">
+      <joint name="j_gear_1" type="hinge" axis="0 1 0" limited="false" damping="0.001" armature="0.001"/>
+      <geom name="c_gear_1" mesh="GB1356_M2_Z20" quat="0.7071066498756409 0.70710688829422 0.0 0.0" type="sdf" material="gear_drive" density="7800" mass="1" margin="0.0005" friction="0.3 0.1 0.05"/>
+    </body>
+
+    <!-- Stage 2: Idler gear 1 (9 deg phase offset merged in geom quat) -->
+    <body name="gear_2" pos="4.1 0.0 0.0">
+      <joint name="j_gear_2" type="hinge" axis="0 1 0" limited="false" damping="0.001" armature="0.001"/>
+      <geom name="c_gear_2" mesh="GB1356_M2_Z20" quat="0.704799 0.704799 0.055480 -0.055480" type="sdf" material="gear_brass" density="7800" mass="1" margin="0.0005" friction="0.3 0.1 0.05"/>
+    </body>
+
+    <!-- Stage 3: Idler gear 2 -->
+    <body name="gear_3" pos="8.2 0.0 0.0">
+      <joint name="j_gear_3" type="hinge" axis="0 1 0" limited="false" damping="0.001" armature="0.001"/>
+      <geom name="c_gear_3" mesh="GB1356_M2_Z20" quat="0.7071066498756409 0.70710688829422 0.0 0.0" type="sdf" material="gear_steel" density="7800" mass="1" margin="0.0005" friction="0.3 0.1 0.05"/>
+    </body>
+
+    <!-- Stage 4: Output gear (9 deg phase offset merged in geom quat) -->
+    <body name="gear_4" pos="12.3 0.0 0.0">
+      <joint name="j_gear_4" type="hinge" axis="0 1 0" limited="false" damping="0.001" armature="0.001"/>
+      <geom name="c_gear_4" mesh="GB1356_M2_Z20" quat="0.704799 0.704799 0.055480 -0.055480" type="sdf" material="gear_copper" density="7800" mass="1" margin="0.0005" friction="0.3 0.1 0.05"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="velocity_gear_1" joint="j_gear_1" kv="15" ctrlrange="-100 100"/>
+  </actuator>
+</motrix>

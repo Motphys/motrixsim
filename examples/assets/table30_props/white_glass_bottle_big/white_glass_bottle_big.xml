@@ -1,0 +1,49 @@
+<mujoco model="white_glass_bottle_big">
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+  <asset>
+    <texture type="2d" colorspace="linear" name="V_white_glass_bottle_big_normal" file="V_white_glass_bottle_big_normal.jpg"/>
+    <material name="MI_white_glass_bottle_big" rgba="0.85 0.92 0.90 0.8" reflectance="1.0" metallic="0.0" roughness="0.1" castshadow="false">
+      <layer texture="V_white_glass_bottle_big_normal" role="normal"/>
+    </material>
+    <mesh name="V_white_glass_bottle_big" file="V_white_glass_bottle_big.glb"/>
+  </asset>
+  <worldbody>
+    <body name="B_white_glass_bottle_big" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <freejoint name="JNT_white_glass_bottle_big_free"/>
+      <geom name="V_white_glass_bottle_big" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_white_glass_bottle_big" material="MI_white_glass_bottle_big" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="C_white_glass_bottle_big_cube_000" pos="-0.0246217 0.036849 0.0090969" quat="0.2057632 0.2047601 -0.6750038 -0.6783102" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_001" pos="0.008646 0.0434664 0.0090969" quat="0.0694778 0.0691391 0.7019802 0.7054192" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_002" pos="-0.036849 0.0246217 0.0090969" quat="0.3341413 0.3325125 -0.6220869 -0.6251343" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_003" pos="-0.0434664 0.008646 0.0090969" quat="0.4496787 0.4474865 -0.5452638 -0.5479348" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_004" pos="-0.0434664 -0.008646 0.0090969" quat="0.5479349 0.5452637 -0.4474864 -0.4496785" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_005" pos="-0.036849 -0.0246217 0.0090969" quat="0.6251344 0.6220868 -0.3325124 -0.3341414" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_006" pos="-0.0246217 -0.036849 0.0090969" quat="0.6783102 0.6750038 -0.2047602 -0.2057633" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_007" pos="-0.008646 -0.0434664 0.0090969" quat="0.7054192 0.7019804 -0.069139 -0.0694778" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_008" pos="0.008646 -0.0434664 0.0090969" quat="0.7054193 0.7019802 0.0691392 0.0694778" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_009" pos="0.0246217 -0.036849 0.0090969" quat="0.6783102 0.6750038 0.2047601 0.2057632" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_010" pos="0.036849 -0.0246217 0.0090969" quat="0.6251343 0.622087 0.3325124 0.3341413" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_011" pos="0.0434664 -0.008646 0.0090969" quat="0.5479349 0.5452637 0.4474863 0.4496785" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_012" pos="0.0434664 0.008646 0.0090969" quat="0.4496787 0.4474865 0.5452638 0.5479348" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_013" pos="0.036849 0.0246217 0.0090969" quat="0.3341413 0.3325123 0.6220869 0.6251344" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_014" pos="0.0246217 0.036849 0.0090969" quat="0.2057632 0.2047601 0.6750038 0.6783102" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_015" pos="-0.008646 0.0434664 0.0090969" quat="0.0694778 0.0691391 -0.7019802 -0.7054192" type="box" size="0.0093228 0.12195 0.0019549" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_016" pos="-0.0248455 0.0371839 0.1336564" quat="0.2052623 0.2052623 -0.6766589 -0.676659" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_017" pos="0.0087246 0.0438614 0.1336564" quat="0.0693086 0.0693086 0.7037019 0.7037019" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_018" pos="-0.0371839 0.0248455 0.1336564" quat="0.3333278 0.3333279 -0.6236125 -0.6236125" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_019" pos="-0.0438614 0.0087246 0.1336564" quat="0.4485839 0.4485838 -0.5466009 -0.5466009" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_020" pos="-0.0438614 -0.0087246 0.1336564" quat="0.5466009 0.546601 -0.4485838 -0.4485838" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_021" pos="-0.0371839 -0.0248455 0.1336564" quat="0.6236125 0.6236125 -0.3333279 -0.3333279" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_022" pos="-0.0248455 -0.0371839 0.1336564" quat="0.676659 0.6766589 -0.2052622 -0.2052623" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_023" pos="-0.0087246 -0.0438614 0.1336564" quat="0.7037019 0.7037019 -0.0693086 -0.0693086" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_024" pos="0.0087246 -0.0438614 0.1336564" quat="0.7037019 0.7037019 0.0693086 0.0693086" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_025" pos="0.0248455 -0.0371839 0.1336564" quat="0.676659 0.6766589 0.2052622 0.2052623" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_026" pos="0.0371839 -0.0248455 0.1336564" quat="0.6236125 0.6236125 0.3333279 0.3333279" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_027" pos="0.0438614 -0.0087246 0.1336564" quat="0.5466009 0.546601 0.4485838 0.4485838" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_028" pos="0.0438614 0.0087246 0.1336564" quat="0.4485839 0.4485838 0.5466009 0.5466009" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_029" pos="0.0371839 0.0248455 0.1336564" quat="0.3333278 0.3333279 0.6236125 0.6236125" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_030" pos="0.0248455 0.0371839 0.1336564" quat="0.2052623 0.2052623 0.6766589 0.676659" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cube_031" pos="-0.0087246 0.0438614 0.1336564" quat="0.0693086 0.0693086 -0.7037019 -0.7037019" type="box" size="0.0093228 0.0026015 0.0021481" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_white_glass_bottle_big_cylinder" pos="0.0 0.0 -0.1170921" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0475095 0.00425" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

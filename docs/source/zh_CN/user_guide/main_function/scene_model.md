@@ -19,7 +19,7 @@ MotrixSim 中的模型 `SceneModel` 和数据 `SceneData` 是构建仿真环境�
 
 ### 从文件加载
 
-使用 `motrixsim.load_model(path)` 可以将 MJCF、URDF 或 USD 文件加载为 `SceneModel`。
+使用 `motrixsim.load_model(path)` 可以将 MJCF、URDF 或 USD 文件加载为 `SceneModel`。MJCF 文件的根标签可以是标准的 `<mujoco>` 或 MotrixSim 的 `<motrix>`，两者的区别见 {ref}`MJCF 参考 · 根标签 <mujoco>`。
 
 USD 场景也使用同一个加载入口，但需要安装可选的 `usd` extra：
 

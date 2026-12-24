@@ -1,4 +1,4 @@
-<mujoco model="nav_scene_1">
+<motrix model="nav_scene_1">
   <option gravity="0 0 -9.81" />
   <compiler meshdir="meshes" texturedir="meshes" />
   <asset>
@@ -1759,4 +1759,4 @@
     </body>
     <gsplat name="nav_scene_1_cloud" asset="nav_scene_1_cloud" />
   </worldbody>
-</mujoco>
+</motrix>

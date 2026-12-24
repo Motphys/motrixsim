@@ -32,13 +32,22 @@ GPU 版本的公开 API 与 CPU 版本（`motrixsim`）高度一致，主要差�
 
 ### 🎛️ Per-Environment Override
 
-| API                                           | 说明                    |
-| --------------------------------------------- | ----------------------- |
-| `Geom.set_friction_override(data, ...)`       | 每个 world 的滑动摩擦   |
-| `Link.set_mass_override(data, ...)`           | 每个 world 的刚体质量   |
-| `Link.set_center_of_mass_override(data, ...)` | 每个 world 的质心偏移   |
-| `Actuator.set_kp_override(data, ...)`         | 每个 world 的位置增益   |
-| `Actuator.set_damping_override(data, ...)`    | 每个 world 的执行器阻尼 |
+| API                                              | 说明                      |
+| ------------------------------------------------ | ------------------------- |
+| `Geom.set_friction_override(data, ...)`          | 每个 world 的三通道摩擦 `[slide, spin, roll]` |
+| `Geom.set_size_override(data, ...)`              | 每个 world 的几何体尺寸   |
+| `Geom.set_contact_impedance_override(data, ...)` | 每个 world 的接触阻抗     |
+| `Geom.set_contact_response_override(data, ...)`  | 每个 world 的接触响应     |
+| `Link.set_mass_override(data, ...)`              | 每个 world 的刚体质量     |
+| `Link.set_center_of_mass_override(data, ...)`    | 每个 world 的质心偏移     |
+| `Joint.set_armature_override(data, ...)`         | 每个 world 的电枢惯量     |
+| `Joint.set_frictionloss_override(data, ...)`     | 每个 world 的关节摩擦损耗 |
+| `Joint.set_damping_override(data, ...)`          | 每个 world 的被动关节阻尼 |
+| `Actuator.set_kp_override(data, ...)`            | 每个 world 的位置增益     |
+| `Actuator.set_damping_override(data, ...)`       | 每个 world 的执行器阻尼   |
+| `SceneModel.set_gravity_override(data, ...)`     | 每个 world 的重力向量     |
+
+用对应的 `get_*_override(data)` 方法读取各环境的有效值。例如，`Geom.get_friction_override(data)`、`Geom.get_size_override(data)`、`Geom.get_contact_impedance_override(data)` 和 `Geom.get_contact_response_override(data)` 分别返回形状为 `(batch, 3)`、`(batch, N)`、`(batch, 5)` 和 `(batch, 2)` 的 Warp 数组。尺寸分量数 `N` 取决于几何体类型，详见[参数随机化](../../user_guide/main_function/randomization.md)。
 
 ### 🎮 GPU 特有方法
 

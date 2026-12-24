@@ -1,0 +1,50 @@
+<motrix model="03_ratchet">
+  <compiler angle="radian" autolimits="true" />
+  <option gravity="0 0 0" timestep="0.0005" sdf_iterations="14" sdf_initpoints="64" iterations="60" />
+  <statistic center="0.012 0 0" extent="0.025952380952380952" />
+  <visual>
+    <global azimuth="85" elevation="-62" />
+    <quality shadowsize="4096" />
+    <map envmapintensity=".68" />
+    <tonemapping method="aces" />
+    <ssao active="true" />
+    <headlight ambient=".39 .42 .46" diffuse=".18 .19 .22" />
+  </visual>
+  <asset>
+    <mesh name="floor_mesh" file="studio_floor.glb" />
+    <texture name="motphys_floor" type="2d" file="../../common/motphys-ground-dark.png" />
+    <material name="floor_mat" texture="motphys_floor" texuniform="true" texrepeat="2.7 2.7" rgba="1 1 1 1" roughness=".96" metallic="0" />
+    <material name="jade" rgba=".1 .76 .52 1" metallic="0.27" roughness="0.35" />
+    <material name="gold" rgba=".99 .72 .29 1" metallic="0.35" roughness="0.28" />
+    <material name="red" rgba=".93 .33 .22 1" metallic="0.29" roughness="0.28" />
+    <material name="blue" rgba=".20 .56 .84 1" metallic="0.32" roughness="0.34" />
+    <material name="steel" rgba=".68 .80 .90 1" metallic="0.56" roughness="0.26" />
+    <material name="ink" rgba=".12 .21 .31 1" metallic=".48" roughness=".43" />
+    <material name="glass" rgba=".38 .73 .88 .17" metallic="0" roughness=".43" alpha_mode="blend" castshadow="false" />
+    <material name="ice" rgba=".44 .8 1 .17" metallic="0" roughness=".43" alpha_mode="blend" castshadow="false" />
+    <mesh name="ratchet" file="studio_ratchet.glb" />
+    <mesh name="pawl" file="studio_pawl.glb" />
+  </asset>
+  <worldbody>
+    <light name="studio" type="spot" pos="-0.035 0 0.14" dir=".25 0 -1" diffuse="1 .97 .93" intensity="78" range="0.28" cutoff="42" innerangle="10" castshadow="false" />
+    <light name="light0" type="directional" dir=".50 .65 -1" diffuse="1 .97 .93" intensity="1500" castshadow="true" depthbias=".00005" normalbias=".12" />
+    <light name="light1" type="directional" dir="-.75 .5 -.28" diffuse=".76 .87 1" intensity="800" castshadow="false" />
+    <light name="rim" type="directional" dir=".45 -.54 -.75" diffuse=".85 .95 1" intensity="1050" castshadow="false" />
+    <geom name="ground" type="mesh" mesh="floor_mesh" pos="0 0 -0.014" material="floor_mat" contype="0" conaffinity="0" />
+    <camera name="overview" pos="0.00754003144 -0.0509776739 0.0962412876" xyaxes="0.996194698 -0.0871557427 0 0.0769539533 0.879587711 0.469471563" fovy="41" />
+    <body name="wheel" pos="0 0 0">
+      <joint name="ratchet" type="hinge" axis="0 0 1" damping="0.03" armature="8e-05" />
+      <geom name="ratchet" type="sdf" mesh="ratchet" material="blue" pos="0 0 0" euler="0 0 -0.05125" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+    </body>
+    <body name="lever" pos="0.049 0 0">
+      <joint name="pawl" type="hinge" axis="0 0 1" damping="0.00045" armature="6e-06" stiffness=".026" springref=".0467" range="-.26 .09" />
+      <geom name="pawl" type="sdf" mesh="pawl" material="red" pos="0 0 0" euler="0 0 0.0083" density="7200" condim="3" friction=".025 0 0" solref=".005 1" solimp=".88 .98 .0001" contype="1" conaffinity="1" />
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="torque" joint="ratchet" gear="1" ctrlrange="-.05 .05" forcerange="-.05 .05" />
+  </actuator>
+  <keyframe>
+    <key name="home" ctrl=".032" />
+  </keyframe>
+</motrix>

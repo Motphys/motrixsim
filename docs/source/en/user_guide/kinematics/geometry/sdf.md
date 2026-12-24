@@ -82,10 +82,13 @@ If two complex meshes need to collide, configure both as SDF. To support an SDF 
 
 ## Mesh and Scene Requirements
 
--   **The mesh should enclose a solid volume.** Its surface should clearly separate the inside from the outside. Avoid broken or missing faces and self-intersections. A single surface layer with no thickness is not suitable as an SDF collider. A solid with a through-hole can still have a closed mesh, provided that the hole walls and outer surface are fully connected.
+-   **Use closed surfaces with consistent triangle winding.** Each connected component must be closed, with adjacent faces winding consistently. A solid with a through-hole meets the closure requirement when the hole walls join the outer surface.
+-   **Avoid positive-area overlap between coplanar triangles.** Even if each component is closed, duplicate faces and internal faces left where two solids meet can overlap over a positive area. Partial overlap also fails validation. Contact at a point or along an edge passes this overlap check. For solids that meet face to face, export the boundary of their Boolean union or use separate colliders.
 -   **Include the geometric details needed for collisions.** Grooves, hole walls, and gear teeth must be present in the mesh. Details represented only by textures or materials do not participate in collisions.
 -   **Check dimensions, thicknesses, and clearances.** Mesh units and scene scaling should be consistent. For very thin walls, narrow gaps, or features that are small relative to the overall object, verify contact behavior first. Rendered appearance alone does not establish collision accuracy.
 -   **Check both colliders' settings.** Collision must be enabled for both objects, and collision filtering must not exclude the pair. The other object's geometry type must be within the supported range above.
+
+If surface validation fails and a valid bounding box can be fitted, MotrixSim uses that box as the collider. If the only issue detected is a suspected non-coplanar self-intersection, MotrixSim logs a warning and continues baking.
 
 ## Using SDF in MJCF
 
@@ -159,17 +162,128 @@ model = load_model("scene.usda")
 
 Setting both meshes to `"sdf"` enables SDF-to-SDF collisions. Setting only `"convexHull"` or keeping the default mesh collision settings does not enable SDF. For other USD import details, see the [USD Support Reference](../../getting_started/usd_reference.md).
 
+(sdf-running-examples)=
 ## Running the Examples
+
+The first seven examples share [`_common.py`](../../../../../examples/physics/sdf/_common.py) and load models and textures from [`examples/assets/`](https://github.com/Motphys/motrixsim-docs/tree/main/examples/assets). Follow {ref}`Clone the Repository and Run Examples <install-from-repository>` and keep the repository layout intact.
+
+Run the commands below from the repository root. In the first seven examples, the right panel shows the model’s physics timestep (ms) and the measured render loop frame rate (FPS).
 
 ### Gear Collisions
 
-Run the gear collision demo from the examples project directory:
-
 ```bash
-uv run examples/physics/sdf_collision.py
+uv run examples/physics/sdf/sdf_collision.py
 ```
 
-This example demonstrates SDF collisions between two gears and lets you view contact positions and contact normals. See [`examples/physics/sdf_collision.py`](../../../../../examples/physics/sdf_collision.py) for the complete code.
+This example demonstrates SDF collisions between two gears and lets you view contact positions and contact normals. The entry point is [`sdf_collision.py`](../../../../../examples/physics/sdf/sdf_collision.py).
+
+### Planetary Gears
+
+```bash
+uv run examples/physics/sdf/planetary.py
+```
+
+Choose any two of the sun gear (太阳轮), ring gear (内齿圈), and carrier (行星架). Enter each target angular velocity in rad/s and press Enter to confirm it. The third field becomes read-only and displays the measured speed resulting from tooth contacts.
+
+For example, set the sun gear to `1` and the ring gear to `0` and watch the carrier turn. To drive the carrier instead of the ring gear, clear the ring gear field and press Enter, then enter and confirm a carrier speed. A target of `0` actively holds a member still. Clearing the field and pressing Enter releases it.
+
+```{video} /_static/videos/planetary_gear.mp4
+:poster: /_static/images/poster/planetary_gear.jpg
+:preload: none
+:caption: Planet gears meshing with the sun gear and ring gear
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### Worm Gear
+
+```bash
+uv run examples/physics/sdf/worm.py
+```
+
+Enter a target worm speed between −10 and 10 rad/s in **蜗杆目标角速度** and press Enter. The default is `5`. Try `-2.5` to reverse the worm, then `0` to stop it. Watch how the wheel speed changes.
+
+```{video} /_static/videos/worm_wheel.mp4
+:poster: /_static/images/poster/worm_wheel.jpg
+:preload: none
+:caption: The worm driving the worm wheel
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### Ratchet and Pawl
+
+```bash
+uv run examples/physics/sdf/ratchet.py
+```
+
+Enter a drive torque between −0.05 and 0.05 N·m in **棘轮驱动力矩** and press Enter. The default torque is `0.032` N·m. Enter `-0.05` to apply reverse torque and watch the pawl prevent backward rotation. Enter `0` to remove the drive torque.
+
+```{video} /_static/videos/ratchet.mp4
+:poster: /_static/images/poster/ratchet.jpg
+:preload: none
+:caption: The pawl preventing the ratchet from turning backward
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### Padlock
+
+```bash
+uv run examples/physics/sdf/padlock.py
+```
+
+With the padlock closed, click **试错钥匙** (try the wrong key) and watch the third lower pin contact the sleeve. Once the key retracts, click **开锁** (unlock). When the shackle rises, click **关锁** (lock).
+
+```{video} /_static/videos/padlock.mp4
+:poster: /_static/images/poster/padlock.jpg
+:preload: none
+:caption: Pins moving inside the lock cylinder as the key slides in
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### Thread Contact in a Bolt and Two Nuts
+
+```bash
+uv run examples/bench/sdf_screw/screw.py
+```
+
+The [example](../../../../../examples/bench/sdf_screw/screw.py) loads the `upper_spin_down` keyframe from the [free-joint scene](../../../../../examples/assets/sdf/scraw/scene_freejoint_sdf.xml). The bolt and each nut have six degrees of freedom. Both internal and external threads use SDF collision geometry. Contact between the threads couples rotation to downward motion.
+
+Watch the gap close between the bolt and washer on the left. Use the right panel to compare how far the two nuts have descended. The brass nut on the coarse thread reaches the bottom first while the steel nut on the fine thread continues to spin down. Click **重新加载关键帧** (Reload keyframe) to repeat the simulation.
+
+```{video} /_static/videos/screw.mp4
+:poster: /_static/images/poster/screw.jpg
+:preload: none
+:caption: The bolt threads into the transparent block as the nuts descend along lead screws with different pitches
+:playsinline:
+:muted:
+:width: 100%
+```
+
+### Screwing In a Light Bulb
+
+```bash
+uv run examples/physics/sdf/bulb.py
+```
+
+When the [example](../../../../../examples/physics/sdf/bulb.py) starts, a velocity actuator rotates the bulb. Watch the threads engage through the translucent window at the front of the socket. In the [scene](../../../../../examples/assets/sdf/bulb/scene.xml), the window changes only the visual mesh. SDF contact calculations use the complete internal thread.
+
+Track the downward travel in the right panel. Once the bulb has descended about 26.8 mm, the program sets the target angular velocity to zero and switches on the light. The warm light illuminates the socket and the floor. Click **重新拧入** (Screw in again) to repeat the simulation.
+
+```{video} /_static/videos/bulb.mp4
+:poster: /_static/images/poster/bulb.jpg
+:preload: none
+:caption: The bulb screws into the socket and lights up when seated
+:playsinline:
+:muted:
+:width: 100%
+```
 
 ### Dexterous Hand Grasping an Apple
 
@@ -192,9 +306,26 @@ The scene defines explicit contact pairs between the apple and the index-finger 
 :dedent: 4
 ```
 
-Here, `condim="4"` enables torsional friction around the contact normal in addition to sliding friction. Together with this example's `friction` settings, it reduces wobble while holding the stem. SDF describes the collision shape, while contact parameters affect the contact response. These values are configured for this example; verify them against the dimensions, mass, and controller of other models. See the {ref}`MJCF contact-pair reference <contact-pair-condim>` for parameter definitions.
+The SDF describes the collision shape, while the contact parameters affect the contact response.
 
 See [`examples/control/apple_grasp.py`](../../../../../examples/control/apple_grasp.py) for the complete code and [`examples/assets/apple_grasp/scene.xml`](../../../../../examples/assets/apple_grasp/scene.xml) for the scene and contact settings.
+
+### GPU Parallel Gear Trains
+
+```bash
+uv run --extra gpu python examples/gpu/sdf_gear_train.py
+```
+
+The [example](../../../../../examples/gpu/sdf_gear_train.py) runs 128 independently randomized 4-stage meshing gear trains (512 gears total) in parallel on the GPU. Only the blue gear in each world is motorized; tooth-to-tooth SDF–SDF contact drives the other three across independent random drive speeds and directions.
+
+```{video} /_static/videos/gpu_sdf_gears.mp4
+:poster: /_static/images/examples/thumbs/sdf_gear_train.jpg
+:preload: none
+:caption: 128 parallel 4-stage SDF gear trains: from tooth-mesh close-up through three measured drive speeds to the full array
+:playsinline:
+:muted:
+:width: 100%
+```
 
 ### USD Configuration
 

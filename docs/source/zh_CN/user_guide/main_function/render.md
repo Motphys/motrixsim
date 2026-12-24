@@ -39,6 +39,34 @@ with RenderApp() as renderer:
 
 示例中的 `try` 和 `with` 让程序在关闭窗口后正常退出。
 
+(render-app-lifecycle)=
+
+### 渲染器生命周期
+
+[`RenderApp`] 有三种状态：创建后、首次 [`render.launch(model)`] 之前为**未加载**；`launch()` 返回后为**已加载**；`close()` 之后为**已关闭**。各状态下调用 [`render.launch(model)`]、[`render.sync(data)`] 和 `get_camera()` 的结果如下：
+
+| 状态 | [`render.launch(model)`] | [`render.sync(data)`] | `get_camera()` |
+| --- | --- | --- | --- |
+| 未加载 | 加载模型 | 抛出 `OtherRenderError`，提示先调用 `launch()` | 返回 `None` |
+| 已加载，单世界 | 支持重新加载：可重复加载同一模型，或换成其他模型 | 正常同步 | 返回 [`RenderCamera`]，重新加载后仍可使用 |
+| 已加载，多实例（`batch > 1`） | 不支持重新加载：调用不会报错，但上一次加载的灯光会残留在场景中，画面随每次 `launch()` 变亮 | 正常同步 | 返回 [`RenderCamera`] |
+| 已关闭 | 抛出 [`RenderClosedError`] | 抛出 [`RenderClosedError`] | 返回 `None` |
+
+`close()` 可以在任何状态下调用，不必先加载模型，重复调用没有效果。`with RenderApp()` 退出时会自动 `close()`，块内抛出的 [`RenderClosedError`] 会被吞掉，其他异常正常向外传播。
+
+`launch()` 返回时本次加载的初始化握手已经完成，不会等待上一次加载遗留的消息。单世界场景没有导出缓冲区（export buffer），渲染器会直接告知"不适用"，这也是正常返回。
+
+```{note}
+两种已加载状态之间的切换有以下限制：
+
+- 单世界不能切换到多实例：`launch()` 会等待 10 秒后抛出 `OtherRenderError: Could not get export buffer.`。需要多实例渲染时，请在首次 `launch()` 时就传入 `batch`，或为批量场景新建一个无头 [`RenderApp`]。
+- 多实例加载（`batch > 1`，见[单模型多实例渲染](#single-model-multi-instance)）之后，该实例不能再用于任何重新加载：无论 `batch` 数是否改变、是否切回单世界，灯光都会残留。需要重新加载时请新建 [`RenderApp`]。
+```
+
+需要重新开始时，单世界场景优先在原实例上 [`render.launch(model)`] 新模型，而不是 `close()` 后再创建：在 Linux 上，带窗口的 [`RenderApp`] 每个进程只能创建一次，关闭后再创建会抛出 `PanicException`（`Failed to build event loop: RecreationAttempt`）；无头模式（`headless=True`）不受此限制。因此带窗口的多实例渲染在每个进程中只能 `launch()` 一次，需要反复加载的多实例场景请使用无头模式。
+
+以上行为以 motrixsim 1.0.1 及更新版本为准。更早的版本关闭未加载模型的无头渲染器时不会退出，连续加载单世界模型时 `launch()` 会等待 10 秒后报错。
+
 ## 界面与显示
 
 三维视口 `Viewport` 支持左键拖动旋转、右键拖动平移和滚轮缩放。操作作用于鼠标所在的视口。
@@ -345,7 +373,7 @@ Frame 用于条件分支、控件增删等结构变化。为 `ui.Frame` 声明 b
 
 ### 图像绑定与显示
 
-`ui.Image` 声明显示区域，`renderer.create_image()` 创建图片资源，`set_image()` 将图片绑定到显示区域。
+`ui.Image` 声明显示区域，`renderer.create_texture()` 创建纹理资源（`create_image()` 是它保留的弃用别名），`set_image()` 将纹理绑定到显示区域。
 
 在仓库根目录运行以下示例，将同一张 320×240 的黑色 RGB 图像显示在嵌入区域和独立的 **RGB Preview** 标签中。
 
@@ -368,9 +396,9 @@ blueprint = ui.Tabs([diagnostics, preview])
 
 with RenderApp(blueprint=blueprint) as renderer:
     pixels = np.zeros((240, 320, 3), dtype=np.uint8)
-    image = renderer.create_image(pixels)
-    embedded.set_image(image)
-    preview.set_image(image)
+    texture = renderer.create_texture(pixels)
+    embedded.set_image(texture)
+    preview.set_image(texture)
     renderer.launch(model)
     try:
         run.render_loop(
@@ -385,8 +413,6 @@ with RenderApp(blueprint=blueprint) as renderer:
 
 同步后，两个显示区域都会显示这张黑色图像。将 `pixels` 换成算法输出即可显示处理结果；持续更新的完整示例见 [image_widget.py](../../../../examples/viewer/image_widget.py)。
 
-修改 `image.pixels` 后调用 `sync()`，共享同一图片的显示区域都会更新，无需重建 View。`set_image(None)` 可以清空显示。
-
 在 `ui.View` 或 Frame 中调用 `ui.Image(...)` 会添加嵌入图片，在这些上下文之外调用则创建独立面板，默认标题为 `"Image"`。显示区域可以先保持为空，之后再绑定图片。
 
 嵌入图片默认使用原始像素尺寸。只指定一个尺寸时保持原始比例，同时指定宽高时，由 `keep_aspect_ratio` 决定保持比例完整显示（contain）还是拉伸。
@@ -395,7 +421,9 @@ with RenderApp(blueprint=blueprint) as renderer:
 
 独立图片面板的工具栏提供缩放控件。独立 `ui.Image` 或 `ui.Viewport` 可以通过 `toolbar=False` 初始隐藏工具栏，之后仍可从所属 Tabs 的 **...** 菜单恢复。该参数只声明初始状态，没有对应的 Python 运行期 setter。
 
-相机返回的 CPU 截图也支持共享更新。CPU 截图首次提交时，原 Image 会关联到当前 RenderApp。提交成功后，显示区域只保留图片资源，不会延长 Python Image 或其 RenderApp 的生命周期。
+修改 `texture.pixels` 后调用 `sync()`，共享同一纹理的显示区域都会更新，无需重建 View；`set_image(None)` 可以清空显示。纹理由创建它的 RenderApp 持有，显示区域不会再维持一个 Python 图像对象。相机捕获返回的是 `render.Image` 而不是纹理，它的 CPU 像素还需要上传：先用 `image.to_texture(renderer)` 转成纹理，再用 `set_image()` 绑定。
+
+`set_image` 的 `texture=`（以及按位置传入的参数）只接受 `Texture`，直接传 `Image` 会抛 `TypeError`。`set_image`、`ImageWidget.update`、`create_image_widget` 都保留了一个已弃用的 `image=` 关键字，它同时接受两种类型（传 `Image` 时自动转换并发出弃用告警），是唯一的兼容入口。
 
 ## UI Gallery
 
@@ -505,9 +533,11 @@ _完整代码见 [examples/viewer/gizmos.py](../../../../examples/viewer/gizmos.
 
 更多的相机控制方式请参考 [相机](../render/camera.md)。
 
+(single-model-multi-instance)=
+
 ## 单模型多实例渲染
 
-[`render.launch(model)`] 的 `batch` 指定渲染实例数，须与批量 `SceneData` 的实例数一致。`render_offset` 指定各实例的显示偏移，用于将场景并排显示。
+[`render.launch(model)`] 的 `batch` 指定渲染实例数，须与批量 `SceneData` 的实例数一致。`render_offset` 指定各实例的显示偏移，用于将场景并排显示。多实例加载不支持在同一实例上重复 `launch()`，见[渲染器生命周期](#render-app-lifecycle)。
 
 以下示例创建三个初始状态相同的实例，并沿 Y 轴排列。各实例的数据可以分别修改。
 
@@ -544,6 +574,8 @@ with RenderApp() as renderer:
 :end-before: "# end::init batch data"
 ```
 
+批量导出每个实例的渲染结果时，场景相机提供两条路径：`capture()` 把各实例的相机画面平铺成一张 atlas CPU 图像；`capture_buffer()` 返回形状为 `(batch, 3, height, width)` 的 GPU 张量，其中第 0 维是 batch 维，每个实例各自占一层 `(3, height, width)` 图像（只在 `batch > 1` 的加载中可用）。系统相机用于交互式窗口，在 headless 且多实例加载下不可用，不要使用 `system_camera.capture()`。操作步骤与示例见[批量导出 GPU 图像缓冲](../render/camera.md#camera-capture-buffer)。
+
 ### 实例可见性
 
 `set_scene_vis()` 按从 0 开始的索引设置实例可见性。以下片段用于已调用 `launch()` 的三实例场景，隐藏第 1、2 号实例后，仅显示第 0 号实例：
@@ -579,10 +611,15 @@ _完整代码见 [examples/viewer/partial_rendering.py](../../../../examples/vie
 | 布局中没有 Inspector 或 Properties | 这些面板属于交互式查看器，需要使用 `viewer.launch()` |
 | 自定义视口没有相机画面 | 为 `ui.Viewport` 显式传入 `camera=ui.CameraRef.system()` 或模型相机 |
 | 关窗后出现 RenderClosedError | 在循环外捕获该异常，并用 `with RenderApp()` 释放资源 |
+| `launch()` 等待 10 秒后报 `Could not get export buffer.` | 同一实例不支持从单世界加载切换到多实例加载；在首次 `launch()` 时传入 `batch`，或为批量场景新建无头 `RenderApp` |
+| 多次 `launch()` 后画面一次比一次亮 | 多实例加载（`batch > 1`）不支持重复 `launch()`；新建 `RenderApp` 重新加载 |
+| 创建带窗口的 `RenderApp` 时抛出 `Failed to build event loop: RecreationAttempt` | Linux 上带窗口的 `RenderApp` 每个进程只能创建一次；单世界场景在原实例上重新 `launch()`，多实例场景改用无头模式或重启进程 |
 
 [`RenderApp`]: motrixsim.render.RenderApp
 [`load_model`]: scene_model.md
 [`render.launch(model)`]: motrixsim.render.RenderApp.launch
 [`render.sync(data)`]: motrixsim.render.RenderApp.sync
+[`RenderClosedError`]: motrixsim.render.RenderClosedError
+[`RenderCamera`]: motrixsim.render.RenderCamera
 [`render.input`]: motrixsim.render.RenderApp.input
 [`Input`]: motrixsim.render.Input

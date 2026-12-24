@@ -5,7 +5,7 @@
   only supports SDF x SDF contacts. Increase sdf_iterations / sdf_initpoints
   if contacts become unstable.
 -->
-<mujoco model="trail_ball">
+<motrix model="trail_ball">
   <visual>
     <map zfar="1000" envmapintensity="1.35"/>
     <tonemapping method="aces"/>
@@ -73,4 +73,4 @@
       <geom name="ball_sdf" type="sdf" mesh="C_ball" mass="1" margin="0.0005" material="ball_metal" friction="0.016 0.016 0.016"/>
     </body>
   </worldbody>
-</mujoco>
+</motrix>

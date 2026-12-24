@@ -25,6 +25,7 @@ By configuring sensors, users can more conveniently obtain the state information
 | touch                  | site contact normal force  | site local          | 1                         | tactile perception, collision detection, force feedback               | ✅ | ❌ |
 | contact                | geometric contact info     | local contact frame | variable                  | ground contact detection, grasping force feedback, collision analysis | ✅ | ❌ |
 | lidar                  | collider point cloud       | world               | beam × stride (default 4) | obstacle avoidance, terrain perception, localization and mapping      | ✅ | ❌ |
+| tactile (separate package) | gel surface displacement field | gel local | B × 3 × 48 × 64 | contact shape, pressure distribution, slip sensing | ✅ | ❌ |
 
 ## 🚀 Quick Start
 
@@ -87,4 +88,5 @@ sensor/touch
 sensor/contact
 sensor/lidar
 sensor/raycast_camera
+sensor/tactile
 ```

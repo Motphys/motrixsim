@@ -48,7 +48,7 @@ with RenderApp() as render:
         pass
 ```
 
-The scene uses MJCF XML. Start with these four settings:
+The scene uses MJCF XML with the standard `<mujoco>` root tag (files that use MotrixSim extension entries switch to the `<motrix>` tag instead, see {ref}`Root Tags in the MJCF Reference <mujoco>`). Start with these four settings:
 
 | Setting | Meaning |
 | --- | --- |

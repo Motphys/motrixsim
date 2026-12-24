@@ -8,7 +8,7 @@
 
 ## 配置针孔相机
 
-在 MJCF 的 `<mujoco>` 元素中添加以下配置：
+在根元素为 `<motrix>` 的 MJCF 文件中添加以下配置（`<raycastcamera>` 是 MotrixSim 扩展元素，见 {ref}`MJCF 参考 · 根标签 <mujoco>`）：
 
 ```xml
 <worldbody>
@@ -41,7 +41,7 @@
 
 ### 配置向下采样
 
-在 MJCF 的 `<mujoco>` 元素中添加以下配置：
+在根元素为 `<motrix>` 的 MJCF 文件中添加以下配置：
 
 ```xml
 <worldbody>
@@ -157,13 +157,13 @@ surface_height = np.where(valid, points[..., 2], np.nan)
 
 ### 不推进物理的刷新
 
-`model.forward_kinematic(data)` 更新运动学，不推进模拟时间，也不改变 DoF 位置和速度。相机是否采样取决于是否已有本次初始化或 reset 后的图像：
+`model.forward_kinematic(data)` 更新运动学，不推进模拟时间，也不改变 DoF 位置和速度。在 CPU 上，`skip_collision=True` 跳过采样，见{ref}`仿真步进与观测时序 <step-observation-timing>`。默认调用按当前采样时钟处理：
 
 | 情况                        | 相机行为                         |
 | --------------------------- | -------------------------------- |
 | 新建 `SceneData` 后尚未采样 | 按当前位姿采集首帧               |
 | reset 后尚未采样            | 按 reset 后的当前位姿采集首帧    |
-| 已有图像                    | 保留原图，不绕过 `update_period` |
+| 已有图像                    | 到期时更新，否则保留原图；`update_period=0` 时每次采集 |
 
 FK 生成首帧后，后续物理 step 累计一个采样周期才再次更新。重复调用 FK 不会推进或重启该周期。LiDAR 的行为见[显式 Forward Kinematics](./lidar.md#显式-forward-kinematics)。
 

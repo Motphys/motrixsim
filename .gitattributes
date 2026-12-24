@@ -6,6 +6,7 @@
 *.onnx.json filter=lfs diff=lfs merge=lfs -text
 *.hfield* filter=lfs diff=lfs merge=lfs -text
 *.obj filter=lfs diff=lfs merge=lfs -text
+examples/assets/conveyor/meshes/*.glb filter=lfs diff=lfs merge=lfs -text
 *.onnx filter=lfs diff=lfs merge=lfs -text
 *.PNG filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text

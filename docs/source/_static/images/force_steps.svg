@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="310" viewBox="0 0 800 310" role="img" aria-labelledby="title">
+  <title id="title">One write before ten physics steps: force along X and final velocity</title>
+  <defs>
+    <style>
+      text {font: 21px Arial,sans-serif; fill:#18334c; text-anchor:middle}
+      .head {font-weight:bold} .blue {fill:#1759ad} .green {fill:#006b5c}
+      .code {font:bold 22px monospace; text-anchor:start}
+    </style>
+    <rect id="unit" width="42" height="29" rx="5"/>
+    <g id="row">
+      <use href="#unit"/><use href="#unit" x="50"/><use href="#unit" x="100"/><use href="#unit" x="150"/><use href="#unit" x="200"/>
+      <use href="#unit" x="250"/><use href="#unit" x="300"/><use href="#unit" x="350"/><use href="#unit" x="400"/><use href="#unit" x="450"/>
+    </g>
+  </defs>
+  <rect width="800" height="310" rx="18" fill="#f4f7fb"/>
+  <text x="72" y="37" class="head">Fₓ (N)</text>
+  <text x="708" y="37" class="head">vₓ (m/s)</text>
+  <text y="37" x="161 211 261 311 361 411 461 511 561">123456789</text><text x="611" y="37">10</text>
+  <path d="M20 54H780 M20 128H780 M20 202H780" stroke="#cfdae6"/>
+  <g transform="translate(140 80)">
+    <use href="#row" fill="#dfe7f1"/><use href="#unit" fill="#2768c7"/>
+    <use href="#row" y="74" fill="#087e6e"/>
+    <use href="#row" y="180" fill="#087e6e"/><use href="#unit" y="148" fill="#2768c7"/>
+  </g>
+  <text x="23" y="102" class="code blue">add</text>
+  <text x="23" y="176" class="code green">set</text>
+  <text x="23" y="250" class="code blue">add</text><text x="23" y="282" class="code green">+ set</text>
+  <text x="708" y="102" class="head blue">0.010</text><text x="708" y="176" class="head green">0.100</text><text x="708" y="268" class="head">0.110</text>
+</svg>

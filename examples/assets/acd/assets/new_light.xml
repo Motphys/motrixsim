@@ -1,4 +1,4 @@
-<mujoco>
+<motrix>
   <compiler />
   <worldbody>
     <body name="LNK_Link" pos="2.3988655 4.1777534 3.2000003" quat="1.0 0.0 0.0 0.0">
@@ -21,4 +21,4 @@
       <light name="LIT_bed" pos="-2.1057825 2.4286585 -1.6609569" dir="0.653555 0.1705097 -0.7374226" type="spot" diffuse="1.0 0.7120117 0.2218565" intensity="5433.57" range="40.0" cutoff="54.9999993" innerangle="0.0" attenuation="0.0 0.0 1" bulbradius="1" castshadow="true" mode="fixed" />
     </body>
   </worldbody>
-</mujoco>
+</motrix>

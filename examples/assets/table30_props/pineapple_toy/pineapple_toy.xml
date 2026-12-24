@@ -1,0 +1,51 @@
+<mujoco>
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+
+  <asset>
+
+    <!-- Textures -->
+    <texture type="2d" colorspace="sRGB" name="pineapple_toy_rgb" file="pineapple_toy_Bake1_PBR_Diffuse.jpg"/>
+    <texture type="2d" colorspace="linear" name="pineapple_toy_normal" file="pineapple_toy_Bake1_PBR_Normal.jpg"/>
+
+    <!-- Materials -->
+    <material name="MI_pineapple_body" rgba="1 1 1 1" reflectance="0.5" metallic="0.0" roughness="0.9276">
+      <layer texture="pineapple_toy_rgb" role="rgb"/>
+      <layer texture="pineapple_toy_normal" role="normal"/>
+    </material>
+    <material name="MI_pineapple_leaf" rgba="0.0328 0.3414 0.0216 1" reflectance="0.5" metallic="0.0" roughness="0.5"/>
+
+    <!-- Visual meshes -->
+    <mesh class="visual" name="V_pineapple_toy_000" file="V_pineapple_toy_000.glb"/>
+    <mesh class="visual" name="V_pineapple_toy_001" file="V_pineapple_toy_001.glb"/>
+
+    <!-- Collision meshes -->
+    <mesh class="collision" name="C_pineapple_toy_000" file="C_pineapple_toy_000.stl"/>
+    <mesh class="collision" name="C_pineapple_toy_001" file="C_pineapple_toy_001.stl"/>
+  </asset>
+
+  <default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" rgba="1 1 1 1" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <default class="C_pineapple_toy_000">
+            <geom type="mesh" rgba="1 1 1 1" mesh="C_pineapple_toy_000" quat="1 0 0 0" pos="0.0000504 0 -0.0107276" density="500"/>
+          </default>
+          <default class="C_pineapple_toy_001">
+            <geom type="mesh" rgba="1 1 1 1" mesh="C_pineapple_toy_001" quat="1 0 0 0" pos="0.0000504 0 -0.0107276" density="500"/>
+          </default>
+      </default>
+  </default>
+
+  <worldbody>
+
+    <body name="B_pineapple_toy" pos="0 0 0" quat="1 0 0 0">
+      <freejoint name="JNT_pineapple_toy_free"/>
+      <geom name="C_pineapple_toy_000" class="C_pineapple_toy_000"/>
+      <geom name="C_pineapple_toy_001" class="C_pineapple_toy_001"/>
+      <geom name="V_pineapple_toy_000" class="visual" mesh="V_pineapple_toy_000" pos="0 0 0" quat="1 0 0 0" material="MI_pineapple_body"/>
+      <geom name="V_pineapple_toy_001" class="visual" mesh="V_pineapple_toy_001" pos="0.0000504 0 -0.0107276" quat="1 0 0 0" material="MI_pineapple_leaf"/>
+    </body>
+  </worldbody>
+</mujoco>

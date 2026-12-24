@@ -1,0 +1,25 @@
+<mujoco model="toy_orange">
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+  <asset>
+    <texture type="2d" colorspace="sRGB" name="toy_orange_rgb" file="toy_orange_rgb.jpg"/>
+    <texture type="2d" colorspace="linear" name="toy_orange_normal" file="toy_orange_normal.jpg"/>
+    <texture type="2d" colorspace="linear" name="toy_orange_orm" file="toy_orange_orm.jpg"/>
+    <material name="MI_toy_orange" rgba="1.0 1.0 1.0 1.0" reflectance="0.35" roughness="0.6" metallic="0.0">
+      <layer texture="toy_orange_rgb" role="rgb"/>
+      <layer texture="toy_orange_normal" role="normal"/>
+      <layer texture="toy_orange_orm" role="orm"/>
+    </material>
+    <mesh name="V_toy_orange" file="V_toy_orange.glb"/>
+  </asset>
+  <worldbody>
+    <body name="B_toy_orange" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <freejoint name="JNT_toy_orange_free"/>
+      <geom name="V_toy_orange" pos="0.0004727 0.0000825 -0.0172812" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_toy_orange" material="MI_toy_orange" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="C_toy_orange" pos="0.0 0.0 0.0040" type="sphere" size="0.0301" group="3" contype="1" conaffinity="1" density="570.0"/>
+    </body>
+  </worldbody>
+  <sensor>
+    <framepos name="toy_orange_position" objtype="body" objname="B_toy_orange"/>
+    <framequat name="toy_orange_orientation" objtype="body" objname="B_toy_orange"/>
+  </sensor>
+</mujoco>

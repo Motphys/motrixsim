@@ -1,0 +1,49 @@
+<!-- Generated from table30_props/cup_pink/cup_pink.xml at 0.75x scale for washbasin_panda_demo.py:
+     mesh scale, geom positions and sizes are multiplied by 0.75; meshes and textures stay in table30_props.
+     The full-size cups are wider than the Panda gripper opening, and a two-finger pinch on their thin rim
+     cannot hold the cup level. -->
+<mujoco>
+  <compiler assetdir="../../table30_props/cup_pink/assets"/>
+  <asset>
+    <texture type="2d" colorspace="sRGB" name="cup_Bake1_PBR_Diffuse" file="cup_Bake1_PBR_Diffuse.jpg"/>
+    <texture type="2d" colorspace="linear" name="plastic_cup_ORM" file="plastic_cup_ORM.jpg"/>
+    <material name="plastic_cup" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="1.0" metallic="1.0">
+      <layer texture="cup_Bake1_PBR_Diffuse" role="rgb"/>
+      <layer texture="plastic_cup_ORM" role="orm"/>
+    </material>
+    <mesh name="V_cup" scale="0.75 0.75 0.75" file="V_cup.glb"/>
+  </asset>
+  <worldbody>
+    <body name="B_cup" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <freejoint name="JNT_cup_free"/>
+      <geom name="V_cup" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_cup" material="plastic_cup" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="C_cup_000" pos="3.525e-06 0 -0.02561092" quat="0.0000001 0.0 1.0 0.0" type="cylinder" size="0.0320295 0.0024015" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_001" pos="0.01664872 -0.02491132 0.00822375" quat="0.3297296 -0.6302709 0.3368852 0.6168836" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_002" pos="0.02938837 -0.00584505 0.00822375" quat="0.4437431 0.4533731 -0.5524365 -0.5407022" type="box" size="0.006326925 0.03365445 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_003" pos="0.02491485 -0.0166452 0.00822375" quat="0.3297308 0.3368865 -0.6302702 -0.616883" type="box" size="0.006326925 0.03365445 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_004" pos="0.005848575 -0.02938485 0.00822375" quat="0.4437436 -0.552436 0.4533735 0.5407019" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_005" pos="-0.005841525 -0.02938485 0.00822375" quat="0.5407029 -0.4533722 0.5524371 0.4437424" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_006" pos="-0.01664168 -0.02491132 0.00822375" quat="0.6168834 -0.3368856 0.6302706 0.3297301" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_007" pos="-0.0249078 -0.0166452 0.00822375" quat="0.6693572 -0.2074529 0.6838832 0.2030465" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_008" pos="-0.02938132 -0.00584505 0.00822375" quat="0.4437431 0.4533731 0.5524365 0.5407022" type="box" size="0.006326925 0.03365445 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_009" pos="-0.02938132 0.00584505 0.00822375" quat="0.5407024 0.5524364 0.4533729 0.4437431" type="box" size="0.006326925 0.03365445 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_010" pos="-0.0249078 0.0166452 0.00822375" quat="0.6168829 0.6302702 0.3368865 0.3297308" type="box" size="0.006326925 0.03365445 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_011" pos="-0.01664168 0.02491132 0.00822375" quat="0.3297324 0.6302693 -0.336888 0.6168821" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_012" pos="-0.005841525 0.02938485 0.00822375" quat="0.4437436 0.552436 -0.4533735 0.5407019" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_013" pos="0.005848575 0.02938485 0.00822375" quat="0.5407029 0.4533722 -0.5524371 0.4437424" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_014" pos="0.01664872 0.02491132 0.00822375" quat="0.6168834 0.3368856 -0.6302706 0.3297301" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_015" pos="0.02491485 0.0166452 0.00822375" quat="0.6693572 0.2074529 -0.6838832 0.2030465" type="box" size="0.03365445 0.006326925 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_016" pos="0.02938837 0.00584505 0.00822375" quat="0.5407024 0.5524364 -0.4533729 -0.4437431" type="box" size="0.006326925 0.03365445 0.001125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_000" pos="0.03352305 0 0.02962717" quat="0.4230367 0.5666038 -0.5666039 -0.4230367" type="box" size="0.00280995 0.002228025 0.00333195" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_001" pos="0.03852382 0 0.03268035" quat="0.304083 0.6383834 -0.6383836 -0.304083" type="box" size="0.00280995 0.002228025 0.0035247" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_002" pos="0.03483667 0 -0.01425503" quat="0.5253767 0.4732645 0.4732645 0.5253767" type="box" size="0.00280995 0.002228025 0.00333195" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_003" pos="0.04874025 0 -0.000894075" quat="0.1642382 0.6877687 -0.6877688 -0.1642383" type="box" size="0.00280995 0.002228025 0.005840475" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_004" pos="0.04171965 0 -0.0099849" quat="0.64816 0.2826455 0.2826456 0.6481602" type="box" size="0.00280995 0.002228025 0.00662295" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_005" pos="0.0523038 0 0.01084875" quat="0.7049319 0.0554175 0.0554174 0.7049319" type="box" size="0.00280995 0.002228025 0.007280475" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_006" pos="0.05262472 0 0.02224927" quat="0.7047029 0.058257 -0.0582569 -0.7047029" type="box" size="0.00280995 0.002228025 0.004991325" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_007" pos="0.0505383 0 0.02894333" quat="0.6808108 0.1910408 -0.1910405 -0.680811" type="box" size="0.00280995 0.002228025 0.003002025" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_008" pos="0.0471519 0 0.03237863" quat="0.6189588 0.3418916 -0.3418913 -0.6189591" type="box" size="0.00280995 0.002228025 0.003002025" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_cup_handle_009" pos="0.04252995 0 0.0340458" quat="0.5316275 0.4662321 -0.4662315 -0.5316278" type="box" size="0.00280995 0.002228025 0.003002025" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+    </body>
+  </worldbody>
+</mujoco>

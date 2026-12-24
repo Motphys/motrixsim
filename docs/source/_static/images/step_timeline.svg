@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" role="img" aria-labelledby="title">
+  <title id="title">One CPU step: both paths integrate once. Only the right path refreshes link state at the endpoint.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#48637e"/></marker>
+    <style>
+      text {font: 21px Arial,sans-serif; fill:#172f49; text-anchor:middle}
+      .bold {font-weight:700} .small {font-size:18px;fill:#455e78}
+      .start {fill:#174f9e} .end {fill:#006755}
+      .flow {stroke:#48637e;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="900" height="640" fill="#fff" rx="18"/>
+  <rect x="12" y="58" width="876" height="230" rx="14" fill="#eff5ff"/>
+  <rect x="12" y="296" width="876" height="332" rx="14" fill="#ebfaf5"/>
+  <text x="450" y="35" class="bold">Set controls → model.step(data, …)</text>
+  <text x="82" y="100" class="bold start">t</text><text x="82" y="126" class="small">Start</text>
+  <path class="flow" d="M450 42V71"/>
+  <rect x="198" y="73" width="504" height="44" rx="9" fill="#d7e8ff"/>
+  <text x="450" y="102" class="start bold">1 · FK(t) + kinematic sensors</text>
+  <path class="flow" d="M450 117V136"/>
+  <rect x="198" y="138" width="504" height="44" rx="9" fill="#d7e8ff"/>
+  <text x="450" y="167" class="start">2 · Collision → raycast camera / LiDAR</text>
+  <path class="flow" d="M450 182V201"/>
+  <rect x="198" y="203" width="504" height="44" rx="9" fill="#d7e8ff"/>
+  <text x="450" y="232" class="start">3 · Solve dynamics</text>
+  <path class="flow" d="M450 247V266"/>
+  <path d="M24 292H876" stroke="#526c83" stroke-dasharray="6 5" stroke-width="2"/>
+  <rect x="198" y="268" width="504" height="48" rx="9" fill="#193c60"/>
+  <text x="450" y="299" class="bold" style="fill:#fff">4 · Integrate q, v → t + Δt</text>
+  <text x="82" y="349" class="bold end">t + Δt</text><text x="82" y="375" class="small">End</text>
+  <path class="flow" d="M450 316V335"/>
+  <rect x="198" y="337" width="504" height="44" rx="9" fill="#ceefe4"/>
+  <text x="450" y="366" class="end">Dynamics sensors · acceleration / touch</text>
+  <path class="flow" d="M450 381V401H228V422"/><path class="flow" d="M450 401H672V422"/>
+  <text x="228" y="446" class="bold">post_kinematics=False</text>
+  <text x="672" y="446" class="bold end">post_kinematics=True</text>
+  <path class="flow" d="M228 456V525"/><text x="294" y="495" class="small">Default</text>
+  <path class="flow" d="M672 456V525"/>
+  <rect x="502" y="466" width="340" height="41" rx="9" fill="#b1e7d6"/>
+  <text x="672" y="494" class="bold end">5 · FK + kinematic sensors</text>
+  <rect x="36" y="528" width="384" height="84" rx="12" fill="#fff" stroke="#a2b6c8"/>
+  <rect x="480" y="528" width="384" height="84" rx="12" fill="#fff" stroke="#008369" stroke-width="2"/>
+  <text x="228" y="557" class="bold">Return</text><text x="672" y="557" class="bold end">Return</text>
+  <text x="228" y="592" class="end" style="font-size:18px">q, v: t + Δt<tspan dx="28" class="start">Link / FK sensors: t</tspan></text>
+  <text x="672" y="592" class="end" style="font-size:18px">q, v: t + Δt<tspan dx="28">Link / FK sensors: t + Δt</tspan></text>
+</svg>

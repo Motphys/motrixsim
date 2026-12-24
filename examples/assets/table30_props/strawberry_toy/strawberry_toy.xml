@@ -1,0 +1,37 @@
+<mujoco>
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+
+  <asset>
+
+    <!-- Textures -->
+    <texture type="2d" colorspace="sRGB" name="strawberry_body_rgb" file="V_strawberry_toy_000_Bake1_PBR_Diffuse.jpg"/>
+    <texture type="2d" colorspace="sRGB" name="strawberry_leaf_rgb" file="strawberry_leaf_rgb.jpg"/>
+
+    <!-- Materials -->
+    <material name="MI_strawberry_body" rgba="1 1 1 1" reflectance="0.5" metallic="0.0" roughness="0.5">
+      <layer texture="strawberry_body_rgb" role="rgb"/>
+    </material>
+    <material name="MI_strawberry_leaf" rgba="1 1 1 1" reflectance="0.5" metallic="0.0" roughness="0.5">
+      <layer texture="strawberry_leaf_rgb" role="rgb"/>
+    </material>
+
+    <!-- Visual meshes -->
+    <mesh name="V_strawberry_toy_000" file="V_strawberry_toy_000.glb"/>
+    <mesh name="V_strawberry_toy_001" file="V_strawberry_toy_001.glb"/>
+
+    <!-- Collision meshes -->
+    <mesh name="C_strawberry_toy_000" file="C_strawberry_toy_000.stl"/>
+  </asset>
+
+
+  <worldbody>
+
+    <body name="B_strawberry_toy" pos="0 0 0" quat="1 0 0 0">
+      <freejoint name="JNT_strawberry_toy_free"/>
+      <geom name="C_strawberry_toy_000" pos="-0.002308 0 -0.02328" quat="1 0 0 0" type="mesh" mesh="C_strawberry_toy_000" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="1000"/>
+      <geom name="C_strawberry_toy_001" pos="-0.007991 -0.000398 -0.021819" quat="1 0 0 0" type="cylinder" size="0.01075 0.00158" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="1000"/>
+      <geom name="V_strawberry_toy_000" pos="0 0 0" quat="0.234007 0 -0.972235 0" type="mesh" mesh="V_strawberry_toy_000" material="MI_strawberry_body" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="V_strawberry_toy_001" pos="0.005151 0 0.009626" quat="0.234007 0 -0.972235 0" type="mesh" mesh="V_strawberry_toy_001" material="MI_strawberry_leaf" group="2" contype="0" conaffinity="0" density="0"/>
+    </body>
+  </worldbody>
+</mujoco>

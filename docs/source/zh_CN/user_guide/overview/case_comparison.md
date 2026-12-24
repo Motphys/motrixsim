@@ -113,7 +113,7 @@ uv run examples/bench/gyroscope/gyroscope_mj.py
 <geom _hard="true" _bounciness="1" _erp="0" />
 ```
 
-这里的 `_hard="true"` 表示这是一个硬接触的几何体；此时接触行为由 `_bounciness`（弹性/恢复系数，范围 [0, 1]）和 `_erp`（误差修正参数）控制，取代 soft contact 所用的 `solref`/`solimp`。
+这里的 `_hard="true"` 表示这是一个硬接触的几何体；此时接触行为由 `_bounciness`（弹性/恢复系数，范围 [0, 1]）和 `_erp`（误差修正参数）控制，取代 soft contact 所用的 `solref`/`solimp`。带此类扩展条目的文件因此使用 `<motrix>` 根标签（见 {ref}`MJCF 参考 · 根标签 <mujoco>`）。
 
 您可以通过
 

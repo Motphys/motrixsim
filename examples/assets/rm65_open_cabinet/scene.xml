@@ -1,4 +1,4 @@
-<mujoco model="rm65 scene">
+<motrix model="rm65 scene">
   <include file="mjx_rm65.xml" />
   <include file="sektion_cabinet_2.xml" />
 
@@ -34,4 +34,4 @@
       conaffinity="0" priority="1" friction="0.6" condim="3" />
     <site name="world_origin" pos="0 0 0" size="0.02" rgba="0 0 1 1" />
   </worldbody>
-</mujoco>
+</motrix>

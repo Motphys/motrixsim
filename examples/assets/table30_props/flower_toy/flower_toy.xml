@@ -1,0 +1,135 @@
+<mujoco>
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+
+  <asset>
+
+    <!-- Textures -->
+    <texture type="2d" colorspace="sRGB" name="pot_wrap_rgb" file="pot_wrap_rgb.jpg"/>
+    <texture type="2d" colorspace="linear" name="pot_wrap_normal" file="pot_wrap_normal.jpg"/>
+    <texture type="2d" colorspace="linear" name="pot_wrap_orm" file="pot_wrap_orm.jpg"/>
+    <texture type="2d" colorspace="linear" name="pot_wrap_dark_orm" file="pot_wrap_dark_orm.jpg"/>
+    <texture type="2d" colorspace="sRGB" name="bloom_a_rgb" file="bloom_a_rgb.jpg"/>
+    <texture type="2d" colorspace="linear" name="bloom_a_normal" file="bloom_a_normal.jpg"/>
+    <texture type="2d" colorspace="linear" name="bloom_a_orm" file="bloom_a_orm.jpg"/>
+    <texture type="2d" colorspace="sRGB" name="bloom_b_rgb" file="bloom_b_rgb.jpg"/>
+    <texture type="2d" colorspace="linear" name="bloom_b_normal" file="bloom_b_normal.jpg"/>
+    <texture type="2d" colorspace="linear" name="bloom_b_orm" file="bloom_b_orm.jpg"/>
+    <texture type="2d" colorspace="sRGB" name="stem_rgb" file="stem_rgb.jpg"/>
+    <texture type="2d" colorspace="linear" name="stem_normal" file="stem_normal.jpg"/>
+    <texture type="2d" colorspace="linear" name="stem_orm" file="stem_orm.jpg"/>
+
+    <!-- Materials -->
+    <material name="MI_flower_toy_wrap" rgba="1 1 1 1" reflectance="0.5" metallic="0.0" roughness="1.0" texrepeat="1 1">
+      <layer texture="pot_wrap_rgb" role="rgb"/>
+      <layer texture="pot_wrap_normal" role="normal"/>
+      <layer texture="pot_wrap_orm" role="orm"/>
+    </material>
+    <material name="MI_flower_toy_wrap_dark" rgba="0.0824 0.03592 0.008976 1" reflectance="0.5" metallic="0.0" roughness="1.0">
+      <layer texture="pot_wrap_normal" role="normal"/>
+      <layer texture="pot_wrap_dark_orm" role="orm"/>
+    </material>
+    <material name="MI_flower_toy_bloom_a" rgba="1 1 1 1" reflectance="0.5" metallic="0.0" roughness="1.0" texrepeat="1 1">
+      <layer texture="bloom_a_rgb" role="rgb"/>
+      <layer texture="bloom_a_normal" role="normal"/>
+      <layer texture="bloom_a_orm" role="orm"/>
+    </material>
+    <material name="MI_flower_toy_stem" rgba="1 1 1 1" reflectance="0.5" metallic="0.0" roughness="1.0" texrepeat="1 1">
+      <layer texture="stem_rgb" role="rgb"/>
+      <layer texture="stem_normal" role="normal"/>
+      <layer texture="stem_orm" role="orm"/>
+    </material>
+    <material name="MI_flower_toy_bloom_b" rgba="1 1 1 1" reflectance="0.5" metallic="0.0" roughness="1.0" texrepeat="1 1">
+      <layer texture="bloom_b_rgb" role="rgb"/>
+      <layer texture="bloom_b_normal" role="normal"/>
+      <layer texture="bloom_b_orm" role="orm"/>
+    </material>
+
+    <!-- Visual meshes -->
+    <mesh name="V_flower_toy_001" file="V_flower_toy_001.glb"/>
+    <mesh name="V_flower_toy_002" file="V_flower_toy_002.glb"/>
+    <mesh name="V_flower_toy_003" file="V_flower_toy_003.glb"/>
+    <mesh name="V_flower_toy_004" file="V_flower_toy_004.glb"/>
+    <mesh name="V_flower_toy_005" file="V_flower_toy_005.glb"/>
+    <mesh name="V_flower_toy_006" file="V_flower_toy_006.glb"/>
+    <mesh name="V_flower_toy_007" file="V_flower_toy_007.glb"/>
+    <mesh name="V_flower_toy_008" file="V_flower_toy_008.glb"/>
+    <mesh name="V_flower_toy_009" file="V_flower_toy_009.glb"/>
+    <mesh name="V_flower_toy_010" file="V_flower_toy_010.glb"/>
+    <mesh name="V_flower_toy_011" file="V_flower_toy_011.glb"/>
+    <mesh name="V_flower_toy_012" file="V_flower_toy_012.glb"/>
+    <mesh name="V_flower_toy_013" file="V_flower_toy_013.glb"/>
+    <mesh name="V_flower_toy_014" file="V_flower_toy_014.glb"/>
+    <mesh name="V_flower_toy_015" file="V_flower_toy_015.glb"/>
+    <mesh name="V_flower_toy_016" file="V_flower_toy_016.glb"/>
+    <mesh name="V_flower_toy_017" file="V_flower_toy_017.glb"/>
+    <mesh name="V_flower_toy_018" file="V_flower_toy_018.glb"/>
+    <mesh name="V_flower_toy_019" file="V_flower_toy_019.glb"/>
+    <mesh name="V_flower_toy_020" file="V_flower_toy_020.glb"/>
+    <mesh name="V_flower_toy_021" file="V_flower_toy_021.glb"/>
+    <mesh name="V_flower_toy_022" file="V_flower_toy_022.glb"/>
+    <mesh name="V_flower_toy_023" file="V_flower_toy_023.glb"/>
+    <mesh name="V_flower_toy_024" file="V_flower_toy_024.glb"/>
+    <mesh name="V_flower_toy_025" file="V_flower_toy_025.glb"/>
+    <mesh name="V_flower_toy_026" file="V_flower_toy_026.glb"/>
+    <mesh name="V_flower_toy_027" file="V_flower_toy_027.glb"/>
+    <mesh name="V_flower_toy_028" file="V_flower_toy_028.glb"/>
+    <mesh name="V_flower_toy_029" file="V_flower_toy_029.glb"/>
+    <mesh name="V_flower_toy_030" file="V_flower_toy_030.glb"/>
+  </asset>
+
+  <default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/>
+      </default>
+      <default class="collision">
+        <geom rgba="1 1 1 1" group="3" contype="1" conaffinity="1"/>
+      </default>
+      <default class="C_flower_toy_000"><geom type="box" size="0.0581494 0.0156219 0.0580303" quat="1 0 0 0" pos="-0.0662902 -0.00275893 0.0208194" density="292"/></default>
+      <default class="C_flower_toy_001"><geom type="box" size="0.0581494 0.0257942 0.0580303" quat="0.979749 0.0194457 0.119416 0.159542" pos="0.0490259 0.0120703 0.0110344" density="292"/></default>
+      <default class="C_flower_toy_002"><geom type="box" size="0.0581494 0.0156219 0.0580303" quat="0.996739 0 0 0.080697" pos="-0.00918152 0.00759228 0.0971264" density="292"/></default>
+      <default class="C_flower_toy_003"><geom type="cylinder" size="0.05 0.05" quat="1 0 0 0" pos="-0.0118595 -0.00498072 -0.105157" density="292"/></default>
+      <default class="C_flower_toy_004"><geom type="cylinder" size="0.0130621 0.0675" quat="1 0 0 0" pos="-0.0118595 -0.00498072 0.0115794" density="292"/></default>
+  </default>
+
+  <worldbody>
+
+    <body name="B_flower_toy" pos="0 0 0" quat="1 0 0 0">
+      <freejoint name="JNT_flower_toy_free"/>
+      <geom name="C_flower_toy_000" class="C_flower_toy_000" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="292"/>
+      <geom name="C_flower_toy_001" class="C_flower_toy_001" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="292"/>
+      <geom name="C_flower_toy_002" class="C_flower_toy_002" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="292"/>
+      <geom name="C_flower_toy_003" class="C_flower_toy_003" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="292"/>
+      <geom name="C_flower_toy_004" class="C_flower_toy_004" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" density="292"/>
+      <geom name="V_flower_toy_001" class="visual" mesh="V_flower_toy_001" pos="-0.0646313 -0.00475569 0.0221704" quat="1 0 0 0" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_a"/>
+      <geom name="V_flower_toy_002" class="visual" mesh="V_flower_toy_002" pos="0.0484674 0.00055085 0.00381235" quat="0.988819 0 0 -0.149122" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_a"/>
+      <geom name="V_flower_toy_003" class="visual" mesh="V_flower_toy_003" pos="-0.00911511 -0.00109609 0.0839604" quat="0.996523 -0.0833156 0 -0" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_a"/>
+      <geom name="V_flower_toy_004" class="visual" mesh="V_flower_toy_004" pos="-0.0630413 0.00672788 -0.0128031" quat="0.951825 0 0.306641 0" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_005" class="visual" mesh="V_flower_toy_005" pos="-0.0938076 -0.00387036 -0.00941125" quat="0.71228 -0.1828 0.670035 0.101461" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_006" class="visual" mesh="V_flower_toy_006" pos="-0.104431 -0.00387036 0.0177244" quat="0.44294 -0.218794 0.869443 -0.0017777" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_007" class="visual" mesh="V_flower_toy_007" pos="-0.0370526 0.0109809 -0.00303465" quat="1 0 0 0" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_008" class="visual" mesh="V_flower_toy_008" pos="-0.0960049 -0.00387036 0.0485504" quat="0.0965044 -0.204466 0.970986 0.0778951" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_009" class="visual" mesh="V_flower_toy_009" pos="-0.0640055 0.00124955 0.0612224" quat="0.354616 0.119843 -0.923477 -0.0841141" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_010" class="visual" mesh="V_flower_toy_010" pos="-0.0365186 0.00841418 0.0495334" quat="0.674032 0.0584996 -0.73483 -0.0477803" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_011" class="visual" mesh="V_flower_toy_011" pos="-0.0274541 0.0105871 0.0244254" quat="0.930711 0.0311074 -0.357871 -0.0688294" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_012" class="visual" mesh="V_flower_toy_012" pos="0.0794604 0.00745438 -0.0213923" quat="0.988819 0 0 -0.149122" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_013" class="visual" mesh="V_flower_toy_013" pos="0.0533733 0.0110548 -0.0311611" quat="0.941183 0.045727 0.303213 -0.141938" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_014" class="visual" mesh="V_flower_toy_014" pos="0.0208498 0.0100012 -0.0277691" quat="0.719446 -0.0808387 0.689803 -0.0058899" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_015" class="visual" mesh="V_flower_toy_015" pos="0.0106985 0.0131343 -0.00063365" quat="0.437722 -0.086694 0.892348 -0.06781" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_016" class="visual" mesh="V_flower_toy_016" pos="0.0187502 0.0106492 0.0301924" quat="0.107041 -0.0573839 0.990619 0.0626336" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_017" class="visual" mesh="V_flower_toy_017" pos="0.0508364 0.00610448 0.0428644" quat="0.338107 -0.0192081 -0.931023 -0.136055" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_018" class="visual" mesh="V_flower_toy_018" pos="0.0792138 0.00484432 0.0311764" quat="0.65937 -0.0517339 -0.735338 -0.147759" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_019" class="visual" mesh="V_flower_toy_019" pos="0.0885155 0.00424732 0.00606835" quat="0.910041 -0.0226068 -0.358508 -0.206849" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_020" class="visual" mesh="V_flower_toy_020" pos="0.0184636 0.0102367 0.0564923" quat="0.996523 -0.0833156 0 -0" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_021" class="visual" mesh="V_flower_toy_021" pos="-0.00752506 0.00442052 0.0475654" quat="0.948516 -0.0793019 0.305575 -0.025548" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_022" class="visual" mesh="V_flower_toy_022" pos="-0.0382914 -0.00546731 0.0526694" quat="0.694574 -0.241508 0.676159 0.0452842" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_023" class="visual" mesh="V_flower_toy_023" pos="-0.0489152 -0.0009614 0.0794284" quat="0.423171 -0.254937 0.866272 -0.0742096" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_024" class="visual" mesh="V_flower_toy_024" pos="-0.0404887 0.00415733 0.109826" quat="0.0791337 -0.211795 0.9741 -0.0032738" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_025" class="visual" mesh="V_flower_toy_025" pos="-0.00848931 0.0113104 0.121472" quat="0.363368 0.0898813 -0.927274 -0.0068817" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_026" class="visual" mesh="V_flower_toy_026" pos="0.0189976 0.0164347 0.108756" quat="0.676563 0.0021386 -0.736256 0.0136083" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_027" class="visual" mesh="V_flower_toy_027" pos="0.0280621 0.0144081 0.0836363" quat="0.930067 -0.0465436 -0.362361 -0.0387739" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_bloom_b"/>
+      <geom name="V_flower_toy_028" class="visual" mesh="V_flower_toy_028" pos="-0.0117171 -0.00433917 -0.109442" quat="1 0 0 0" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_wrap"/>
+      <geom name="V_flower_toy_029" class="visual" mesh="V_flower_toy_029" pos="-0.00795465 -0.0049603 -0.00216065" quat="1 0 0 0" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_stem"/>
+      <geom name="V_flower_toy_030" class="visual" mesh="V_flower_toy_030" pos="-0.0098774 -0.00878741 -0.0600162" quat="1 0 0 0" group="2" contype="0" conaffinity="0" density="0" material="MI_flower_toy_wrap_dark"/>
+    </body>
+  </worldbody>
+</mujoco>

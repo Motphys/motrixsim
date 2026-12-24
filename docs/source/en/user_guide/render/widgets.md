@@ -131,13 +131,13 @@ Avoid frequently creating and destroying widgets, as this will affect performanc
 -   [`Layout`]
 -   [`CameraViewport`]
 -   [`ImageWidget`]
--   [`Image`]
+-   [`Texture`]
 -   [`RenderWidgets`]
 
 [`Layout`]: motrixsim.render.Layout
 [`CameraViewport`]: motrixsim.render.widgets.CameraViewport
 [`ImageWidget`]: motrixsim.render.widgets.ImageWidget
-[`Image`]: motrixsim.render.Image
+[`Texture`]: motrixsim.render.Texture
 [`RenderWidgets`]: motrixsim.render.RenderWidgets
 
 The GPU backend does not support `CameraViewport` multi-viewport; the managed viewer `motrixsim.viewer.launch()` is CPU-only.

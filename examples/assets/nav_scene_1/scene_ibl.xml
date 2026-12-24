@@ -1,4 +1,4 @@
-<mujoco model="nav_scene_1_ibl">
+<motrix model="nav_scene_1_ibl">
   <include file="scene.xml" />
   <compiler meshdir="meshes" texturedir="." />
   <asset>
@@ -21,4 +21,4 @@
       rdenoiseoffset="3"
     />
   </visual>
-</mujoco>
+</motrix>

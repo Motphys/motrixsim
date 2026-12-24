@@ -4,6 +4,34 @@
 
 [`RenderApp`] is responsible for basic scene rendering. Typically, you create a [`RenderApp`] instance in your code, load a model using [`load_model`], and then call [`render.launch(model)`] to load the model into the renderer.
 
+(render-app-lifecycle)=
+
+### Renderer Lifecycle
+
+A [`RenderApp`] is **not launched** from creation until the first [`render.launch(model)`], **launched** once `launch()` returns, and **closed** after `close()`. The table shows what [`render.launch(model)`], [`render.sync(data)`], and `get_camera()` do in each state:
+
+| State | [`render.launch(model)`] | [`render.sync(data)`] | `get_camera()` |
+| --- | --- | --- | --- |
+| Not launched | Loads the model | Raises `OtherRenderError` asking you to call `launch()` first | Returns `None` |
+| Launched, single world | Reloading is supported: launch the same model again or a different one | Synchronizes normally | Returns a [`RenderCamera`], which keeps working after a relaunch |
+| Launched, batch (`batch > 1`) | Not supported: the call does not fail, but the lights from the previous load stay in the scene and the picture gets brighter with every `launch()` | Synchronizes normally | Returns a [`RenderCamera`] |
+| Closed | Raises [`RenderClosedError`] | Raises [`RenderClosedError`] | Returns `None` |
+
+`close()` can be called in any state, before any model is loaded, and calling it more than once has no effect. `with RenderApp()` calls `close()` on exit; a [`RenderClosedError`] raised inside the block is swallowed, while any other exception propagates.
+
+`launch()` returns once the initialization handshake of this load has completed; it does not wait on messages left over from the previous load. A single-world scene has no export buffer, and the renderer reports that as "not applicable", which is also a normal return.
+
+```{note}
+Switching between the two launched states is limited:
+
+- A single world cannot be switched to a batch: `launch()` waits 10 seconds and then raises `OtherRenderError: Could not get export buffer.`. To render multiple instances, pass `batch` in the first `launch()` or create a separate headless [`RenderApp`] for the batch scene.
+- After a batch launch (`batch > 1`, see [Multi-Instance Rendering of a Single Model](#multi-instance-rendering-of-a-single-model)), the instance must not be relaunched, whether with the same or a different `batch` count or back to a single world: the lights always stay. To reload, create a new [`RenderApp`].
+```
+
+To start over with a single world, prefer [`render.launch(model)`] on the existing instance over `close()` followed by a new [`RenderApp`]: on Linux, a windowed [`RenderApp`] can be created only once per process, and creating a second one after closing raises `PanicException` (`Failed to build event loop: RecreationAttempt`). Headless mode (`headless=True`) has no such limit. A windowed batch render can therefore be launched only once per process; use headless mode for batch scenes that must be reloaded.
+
+This behavior applies to motrixsim 1.0.1 and later. In earlier versions, closing a headless app that never loaded a model does not return, and relaunching a single-world model makes `launch()` fail after a 10-second wait.
+
 ## Viewport and panels
 
 Inside a **Viewport**, drag with the left mouse button to orbit, drag with the right mouse button to pan, and scroll to zoom. Use the camera selector at the top left of the viewport to switch cameras. Open the gear menu beside it to change the display mode, visibility, or gizmos.
@@ -96,8 +124,9 @@ In the [RenderApp Frame example](../../../../examples/viewer/render_app_frame.py
 from **Position** to **Velocity**. The panel replaces **Target position (rad)** with
 **Target velocity (rad/s)** and adds **Enable velocity limit**.
 
-For images, call `RenderApp.create_image(...)` and pass the result to a `ui.Image` control's
-`set_image()`. The following gallery demonstrates the full API.
+For images, call `RenderApp.create_texture(...)` and pass the returned texture to a `ui.Image`
+control's `set_image()`. `RenderApp.create_image(...)` stays available as a deprecated alias of
+the same entry point. The following gallery demonstrates the full API.
 
 `ui.Viewport()` and `ui.Options()` return `ui.View` objects. Combine them with a custom panel
 using `ui.Tabs([viewport, controls, ui.Options()])`.
@@ -165,8 +194,8 @@ longer invoked. Without calls to `render.sync(data)`, pending UI callbacks are n
 
 `ui.Image(...)` creates an image display. Inside a `ui.View` or Frame it adds an embedded
 image; outside these contexts it creates a standalone panel with the default title `"Image"`.
-The display can start empty. Call `RenderApp.create_image(pixels, ...)` and pass the result to
-`set_image(image)`, or call `set_image(None)` to clear it. An embedded Image uses its original pixel size by default; one explicit dimension preserves the
+The display can start empty. Call `RenderApp.create_texture(pixels, ...)` and pass the result to
+`set_image(texture)`, or call `set_image(None)` to clear it. An embedded Image uses its original pixel size by default; one explicit dimension preserves the
 source aspect ratio, while two dimensions use contain or stretch according to
 `keep_aspect_ratio`. A standalone Image fills the View by default and is centered when fixed
 dimensions are supplied. Its standalone-only `fit_to_size` option defaults to `True`; set it to
@@ -197,9 +226,9 @@ blueprint = ui.Tabs([diagnostics, preview])
 
 with RenderApp(blueprint=blueprint) as renderer:
     pixels = np.zeros((240, 320, 3), dtype=np.uint8)
-    image = renderer.create_image(pixels)
-    embedded.set_image(image)
-    preview.set_image(image)
+    texture = renderer.create_texture(pixels)
+    embedded.set_image(texture)
+    preview.set_image(texture)
     renderer.launch(model)
     try:
         run.render_loop(
@@ -212,11 +241,19 @@ with RenderApp(blueprint=blueprint) as renderer:
         pass
 ```
 
-Assign new pixels to `image.pixels` and call `renderer.sync(data)`. All displays using that image
-show the updated pixels without rebuilding their Views or calling `set_image()` again. This also
-works with CPU images returned by camera capture. On first submission, the original CPU Image
-becomes associated with this RenderApp. After submission, the display retains the image resource
-without keeping the Python Image or its RenderApp alive.
+Assign new pixels to `texture.pixels` and call `renderer.sync(data)`. All displays sharing that
+texture show the updated pixels without rebuilding their Views or calling `set_image()` again, and
+`set_image(None)` clears a display. A texture is owned by the RenderApp that created it, so the
+display keeps no Python image object alive.
+
+A camera capture is not a texture: it returns a `render.Image` whose CPU pixels still need an
+upload. Convert it with `image.to_texture(renderer)`, then bind it with `set_image()`.
+
+`set_image()`'s `texture=` parameter (and its positional argument) accepts a `Texture` only, so
+handing it an `Image` raises `TypeError`. `set_image`, `ImageWidget.update` and
+`create_image_widget` each keep a deprecated `image=` keyword that accepts both types - an `Image`
+is converted automatically and every use reports a `DeprecationWarning` - which is the only
+compatibility path.
 
 ```{literalinclude} ../../../../examples/viewer/ui_gallery.py
 :language: python
@@ -299,7 +336,7 @@ For more camera control methods, please refer to [Camera](../render/camera.md).
 
 ## Multi-Instance Rendering of a Single Model
 
-[`render.launch(model)`] also supports two optional parameters: batch:int and render_offset:List[:3]. These are used to set the number of instances and the offset positions when rendering multiple instances of a single model.
+[`render.launch(model)`] also supports two optional parameters: batch:int and render_offset:List[:3]. These are used to set the number of instances and the offset positions when rendering multiple instances of a single model. A batch launch cannot be repeated on the same instance; see [Renderer Lifecycle](#render-app-lifecycle).
 
 ```{literalinclude} ../../../../examples/parallel/parallelsim.py
 :language: python
@@ -309,6 +346,8 @@ For more camera control methods, please refer to [Camera](../render/camera.md).
 ```
 
 _See the complete code at [examples/parallel/parallelsim.py](../../../../examples/parallel/parallelsim.py)_
+
+To export the rendered result of each instance, a scene camera offers two paths: `capture()` tiles the per-instance camera images into one CPU atlas image, while `capture_buffer()` returns a GPU tensor of shape `(batch, 3, height, width)` whose dimension 0 is the batch dimension, with one `(3, height, width)` image per instance (available only for a `batch > 1` launch). The system camera is for the interactive window, is unavailable in headless mode with a batched launch, and `system_camera.capture()` must not be used there. See [Exporting GPU Image Buffers](../render/camera.md#camera-capture-buffer) for the steps and the example.
 
 ### Instance Visibility
 
@@ -344,5 +383,7 @@ _Full code see [examples/viewer/partial_rendering.py](../../../../examples/viewe
 [`load_model`]: scene_model.md
 [`render.launch(model)`]: motrixsim.render.RenderApp.launch
 [`render.sync(data)`]: motrixsim.render.RenderApp.sync
+[`RenderClosedError`]: motrixsim.render.RenderClosedError
+[`RenderCamera`]: motrixsim.render.RenderCamera
 [`render.input`]: motrixsim.render.RenderApp.input
 [`Input`]: motrixsim.render.Input

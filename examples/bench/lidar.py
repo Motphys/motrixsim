@@ -128,7 +128,7 @@ def build_model(scene_path: Path, hscan: int, vscan: int, cutoff: float, num_lid
         'asset="benchmark_lidar_profile" exclude="parentbody" />'
         for index in range(num_lidars)
     )
-    lidar_mjcf = f"""<mujoco model="lidar_benchmark_mount">
+    lidar_mjcf = f"""<motrix model="lidar_benchmark_mount">
   <asset>
     <lidar name="benchmark_lidar_profile" cutoff="{cutoff:g}" pattern="grid"
       hscan="{hscan}" vscan="{vscan}" hrange="-180 180" vrange="-15 15" />
@@ -141,7 +141,7 @@ def build_model(scene_path: Path, hscan: int, vscan: int, cutoff: float, num_lid
   <sensor>
 {sensors}
   </sensor>
-</mujoco>"""
+</motrix>"""
     scene.attach(msd.from_str(lidar_mjcf))
     return scene.build()
 

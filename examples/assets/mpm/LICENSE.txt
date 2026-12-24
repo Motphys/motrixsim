@@ -1,0 +1,7 @@
+Rubber Duck Toy mesh (`rubber_duck_mpm.npz`)
+Source: Poly Haven (https://polyhaven.com/a/rubber_duck_toy)
+Artist: Plat251
+License: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)
+
+The original glTF geometry was reoriented, scaled, subdivided, and volume-sampled
+for GPU MPM simulation and MLS surface skinning.

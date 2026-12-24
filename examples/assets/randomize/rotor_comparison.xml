@@ -1,0 +1,21 @@
+<motrix model="torsion spring comparison">
+    <option timestep="0.005" />
+    <visual><global fovy="12" /></visual>
+    <asset>
+        <texture name="coating" type="2d" builtin="dynamic" width="128" height="128" _perinstance="true" />
+        <material name="arm" texture="coating" metallic="0.35" roughness="0.28" />
+        <material name="tip" texture="coating" metallic="0.22" roughness="0.22" />
+        <material name="rim" rgba="0.26 0.34 0.44 1" metallic="0.66" roughness="0.35" />
+    </asset>
+    <include file="rotor_mechanism.xml" />
+    <worldbody>
+        <light type="directional" pos="0 -2 4" dir="0.07 0.09 -1" />
+        <light type="directional" pos="2 -1 3" dir="-1 0.5 -0.5" diffuse="0.25 0.28 0.32" castshadow="false" />
+        <geom type="plane" size="0 0 0.01" rgba="0.075 0.11 0.16 1" />
+        <!-- Recessed dial and spindle, outside the collision model. -->
+        <geom type="cylinder" pos="0 0 0.78" size="0.737 0.06" material="rim" contype="0" conaffinity="0" />
+        <geom type="cylinder" pos="0 0 0.84" size="0.718 0.01" rgba="0.028 0.05 0.08 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" pos="0 0 0.9" size="0.104 0.05" material="rim" contype="0" conaffinity="0" />
+        <geom type="cylinder" pos="0 0 1.054" size="0.046 0.005" material="arm" contype="0" conaffinity="0" />
+    </worldbody>
+</motrix>

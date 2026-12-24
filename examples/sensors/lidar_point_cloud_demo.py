@@ -41,7 +41,7 @@ SOLID_STATE_LIDAR_SENSOR_NAME = "solid_state_lidar"
 SOLID_STATE_LIDAR_POSITION = np.array([-1.75, 0.0, 0.75], dtype=np.float32)
 # Keep reusable scan profiles, mounting sites, and sensor instances in MJCF so the configuration
 # can be copied directly into another model. Python below only builds the procedural debug room.
-LIDAR_MJCF = """<mujoco model="lidar_point_cloud_sensors">
+LIDAR_MJCF = """<motrix model="lidar_point_cloud_sensors">
   <asset>
     <lidar name="rotating_16_channel" cutoff="6" pattern="rings"
       hscan="360" hrange="-180 180"
@@ -71,7 +71,7 @@ LIDAR_MJCF = """<mujoco model="lidar_point_cloud_sensors">
     <lidar name="solid_state_lidar" site="solid_state_lidar_site"
       asset="solid_state_grid" exclude="none"/>
   </sensor>
-</mujoco>"""
+</motrix>"""
 ROOM_OBSTACLE_SEED = 20260613
 ROOM_OBSTACLE_COUNT = 14
 SHAPE_GALLERY_RADIUS = 1.35

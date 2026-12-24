@@ -11,6 +11,8 @@ If we split the simulation workflow into two stages:
 
 Then `MSD` is the core tool for stage 1. It organizes, transforms, and combines MJCF, URDF, and USD assets, then builds them into a simulatable [`SceneModel`](scene_model.md).
 
+To add a deformable object to a scene, see [Building a Deformable Body with MSD](deformable.md#deformable-modeling).
+
 ## What Problems It Solves
 
 In robotics and multibody workflows, common needs include:

@@ -34,12 +34,14 @@ def lookat_quat(pos, target, up=(0.0, 0.0, 1.0)):
     trace = np.trace(rotation)
     if trace > 0:
         s = np.sqrt(trace + 1.0) * 2
-        return np.array([
-            (rotation[2, 1] - rotation[1, 2]) / s,
-            (rotation[0, 2] - rotation[2, 0]) / s,
-            (rotation[1, 0] - rotation[0, 1]) / s,
-            0.25 * s,
-        ])
+        return np.array(
+            [
+                (rotation[2, 1] - rotation[1, 2]) / s,
+                (rotation[0, 2] - rotation[2, 0]) / s,
+                (rotation[1, 0] - rotation[0, 1]) / s,
+                0.25 * s,
+            ]
+        )
     i = int(np.argmax(np.diag(rotation)))
     j, k = (i + 1) % 3, (i + 2) % 3
     s = np.sqrt(1 + rotation[i, i] - rotation[j, j] - rotation[k, k]) * 2
@@ -103,8 +105,8 @@ PALETTE = np.array(
 def to_display_pixels(pixels):
     """Convert a captured frame to displayable RGB.
 
-    Colorful captures are RGBA. Id captures hold small per-geom indices
-    (id = geom_id + 1, 0 = background), which would look almost black if
+    Colorful captures are RGB8. Id captures hold per-geom indices
+    (id = geom_index + 1, 0 = background), which would look almost black if
     shown raw, so each distinct id is mapped to a distinct palette color.
     """
     if pixels.ndim == 2 or pixels.shape[-1] == 1:

@@ -1,0 +1,15 @@
+<mujoco>
+    <worldbody>
+        <body name="pivot" pos="0 0 2">
+            <geom type="sphere" size="0.07" rgba="0.5 0.5 0.5 1" />
+            <body name="pendulum">
+                <joint name="hinge" type="hinge" axis="0 1 0" />
+                <geom type="capsule" size="0.05 0.5" pos="0 0 -0.5" material="servo_rod" />
+                <geom type="sphere" size="0.15" pos="0 0 -1.1" material="servo_bob" />
+            </body>
+        </body>
+    </worldbody>
+    <actuator>
+        <position name="servo" joint="hinge" kp="40" kv="5" />
+    </actuator>
+</mujoco>

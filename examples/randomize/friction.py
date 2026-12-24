@@ -13,72 +13,176 @@
 # limitations under the License.
 # ==============================================================================
 
+"""Compare one friction channel at a time in four CPU environments.
 
+Run ``uv run python examples/randomize/friction.py --parameter slide`` from
+this repository. Choose spin or roll for angular friction. Add --headless to
+check the speed ordering without opening a window.
 """
-Geom Friction Randomization on a Ramp
 
-This example demonstrates how per-geom friction overrides affect sliding
-behavior of a box on a 30-degree ramp.
-
-Physical intuition:
-- A box is placed near the top of a 30-degree ramp. Gravity pulls it down.
-- tan(30 deg) ~ 0.577, so slide friction below ~0.577 lets the box slide,
-  and above ~0.577 the box grips and stays put.
-- The 16 batch instances sweep slide friction from 0.01 to 2.0, clearly
-  showing the transition from sliding to static.
-
-Key concepts:
-- Per-geom friction override using `set_friction_override`
-- Batch simulation to compare multiple friction values simultaneously
-
-Mouse controls:
-- Press and hold left button then drag to rotate the camera/view
-- Press and hold right button then drag to pan/translate the view
-"""
+import argparse
+from contextlib import contextmanager
 
 import numpy as np
 
-from motrixsim import SceneData, load_model
-from motrixsim.render import RenderApp
+import motrixsim as mx
+
+if __package__:
+    from ._comparison import ComparisonView, MeasurementPanel
+else:
+    from _comparison import ComparisonView, MeasurementPanel
+
+DURATION = 2.0
+COEFFICIENTS = {
+    "slide": [0.01, 0.04, 0.08, 0.16],
+    "spin": [0.003, 0.014, 0.028, 0.056],
+    "roll": [0.002, 0.008, 0.016, 0.032],
+}
+
+# The vertical joint lets the floor support the weight in all three tests.
+# The spinner rests on a single spherical tip: sliding at the rim of a flat
+# cylinder would also slow it down, obscuring the torsional friction effect.
+OBJECTS = {
+    "slide": """
+      <joint name="travel" type="slide" axis="0 1 0"/>
+      <geom name="sample" type="box" size="0.17 0.17 0.08" pos="0 0 -0.10"
+            priority="1" mass="1" material="enamel"/>
+    """,
+    "spin": """
+      <joint name="rotation" type="hinge" axis="0 0 1"/>
+      <geom name="sample" type="sphere" size="0.055" pos="0 0 -0.125"
+            priority="1" condim="4" mass="0.05" rgba="0.2 0.25 0.3 1"/>
+      <geom type="cylinder" size="0.31 0.055" mass="1" material="enamel" contype="0" conaffinity="0"/>
+      <!-- Massless trim: the spindle and pointer rotate with the disc. -->
+      <geom type="cylinder" size="0.29 0.004" pos="0 0 0.058" mass="0"
+            material="steel" contype="0" conaffinity="0"/>
+      <geom type="cylinder" size="0.282 0.005" pos="0 0 0.063" mass="0"
+            material="dial" contype="0" conaffinity="0"/>
+      <geom type="capsule" fromto="0 0 0.096 0.231 0 0.096" size="0.018" mass="0"
+            material="steel" contype="0" conaffinity="0"/>
+      <geom type="sphere" pos="0.231 0 0.096" size="0.035" mass="0"
+            material="enamel" contype="0" conaffinity="0"/>
+      <geom type="cylinder" size="0.067 0.024" pos="0 0 0.094" mass="0"
+            material="steel" contype="0" conaffinity="0"/>
+      <geom type="cylinder" size="0.05 0.005" pos="0 0 0.122" mass="0"
+            material="dial" contype="0" conaffinity="0"/>
+      <geom type="cylinder" size="0.032 0.005" pos="0 0 0.13" mass="0"
+            material="enamel" contype="0" conaffinity="0"/>
+    """,
+    "roll": """
+      <joint name="travel" type="slide" axis="0 1 0"/>
+      <joint name="rotation" type="hinge" axis="-1 0 0"/>
+      <geom name="sample" type="sphere" size="0.18" priority="1" condim="6" mass="1" material="enamel"/>
+      <geom type="cylinder" size="0.181 0.016" euler="90 0 0" mass="0"
+            rgba="0.035 0.05 0.07 1" contype="0" conaffinity="0"/>
+    """,
+}
+
+MJCF = """
+<motrix model="friction comparison">
+  <option timestep="0.002"/>
+  <visual><global fovy="14"/></visual>
+  <asset>
+    <texture name="coating" type="2d" builtin="dynamic" width="128" height="128" _perinstance="true"/>
+    <material name="enamel" texture="coating" metallic="0.32" roughness="0.36"/>
+    <material name="steel" rgba="0.72 0.8 0.9 1" metallic="0.8" roughness="0.28"/>
+    <material name="dial" rgba="0.022 0.04 0.065 1" metallic="0.3" roughness="0.52"/>
+  </asset>
+  <worldbody>
+    <light pos="0 -2 4" type="directional" dir="0.42 0.35 -1"/>
+    <light type="directional" pos="2 -1 3" dir="-1 0.5 -0.5" diffuse="0.25 0.28 0.32" castshadow="false"/>
+    <geom type="plane" size="0 0 0.1" rgba="0.09 0.13 0.18 1"/>
+    <body name="object" pos="0 0 0.18">
+      <joint type="slide" axis="0 0 1"/>
+      {object}
+    </body>
+  </worldbody>
+</motrix>
+"""
 
 
-def main():
-    with RenderApp() as render:
-        path = "examples/assets/box_on_ramp.xml"
-        model = load_model(path)
+def prepare(parameter):
+    model = mx.load_mjcf_str(MJCF.format(object=OBJECTS[parameter]))
+    data = mx.SceneData(model, batch=(4,))
+    geom = model.get_geom("sample")
+    # Keep traction for rolling; vary only the selected column of [slide, spin, roll].
+    friction = np.tile(np.array([1.0, 0.0, 0.0], dtype=np.float32), (4, 1))
+    friction[:, ("slide", "spin", "roll").index(parameter)] = COEFFICIENTS[parameter]
+    geom.set_friction_override(data, friction)
+    np.testing.assert_allclose(geom.get_friction_override(data), friction)
+    return model, data
 
-        # 16 instances in a 4x4 grid
-        render_offset = []
-        for i in range(4):
-            for j in range(4):
-                render_offset.append([-i * 8.0, j * 8.0, 0])
 
-        render.launch(model, batch=16, render_offset=render_offset)
-        render.system_camera.set_view(lookat=[-12, 12, 1.0], distance=40.0, elevation=-35, azimuth=90)
-        data = SceneData(model, batch=(16,))
+def run(parameter, headless=False):
+    model, data = prepare(parameter)
+    spin = parameter == "spin"
+    joint = model.get_joint("rotation" if spin else "travel")
+    dt = model.options.timestep
+    steps = round(DURATION / dt)
+    speed = 6.0 if spin else 0.6
+    with friction_view(model, parameter, speed, headless) as view:
+        while view is None or not view.render.is_closed:
+            data.reset(model, reset_overrides=False)
+            initial = np.full((4, 1), speed, dtype=np.float32)
+            joint.set_dof_vel(data, initial)
+            if parameter == "roll":
+                # Start in pure rolling contact: angular speed = speed / radius.
+                model.get_joint("rotation").set_dof_vel(data, initial / 0.18)
+            for step in range(steps + 1):
+                if step:
+                    model.step(data)
+                if view and step % view.sample_interval == 0:
+                    if view.render.is_closed:
+                        return
+                    model.forward_kinematic(data)
+                    view.update(data, step * dt, joint.get_dof_vel(data)[:, 0])
+                if headless and step == steps // 4:
+                    values = joint.get_dof_vel(data)[:, 0]
+                    print(parameter, values)
+                    assert np.all(np.diff(values) < 0)
+            if headless:
+                return
 
-        # Override box geom friction per batch
-        box_geom = model.get_geom("box_geom")
-        slide_frictions = np.linspace(0.01, 2.0, 16).astype(np.float32)
-        frictions = np.zeros((16, 3), dtype=np.float32)
-        frictions[:, 0] = slide_frictions
-        box_geom.set_friction_override(data, frictions)
 
-        # Print summary
-        critical = np.tan(np.radians(30))
-        print("\n" + "=" * 60)
-        print(f"Box on 30-deg Ramp (critical friction ~ {critical:.3f})")
-        print("=" * 60)
-        for i in range(16):
-            f = slide_frictions[i]
-            status = "SLIDE" if f < critical else "GRIP"
-            print(f"  Instance {i:2d}: friction = {f:.3f}  -> {status}")
-        print("=" * 60 + "\n")
+def draw_track(gizmos, x, color):
+    for y in np.arange(0, 1.1, 0.1):
+        for side in (-1, 1):
+            edge = x + side * 0.29
+            gizmos.draw_line([edge, y, 0.003], [edge + side * 0.055, y, 0.003], color)
 
-        while True:
-            model.step(data)
-            render.sync(data)
+
+def draw_dial(gizmos, x, color):
+    for angle in np.arange(24) * np.pi / 12:
+        dx, dy = np.cos(angle), np.sin(angle)
+        gizmos.draw_line([x + 0.36 * dx, 0.36 * dy, 0.235], [x + 0.4 * dx, 0.4 * dy, 0.235], color)
+
+
+@contextmanager
+def friction_view(model, parameter, speed, headless):
+    if headless:
+        yield None
+        return
+
+    from motrixsim.render import RenderApp
+
+    spin = parameter == "spin"
+    labels = [f"{value:g}" for value in COEFFICIENTS[parameter]]
+    title = {"slide": "Sliding", "spin": "Torsional", "roll": "Rolling"}[parameter]
+    unit = "rad/s" if spin else "m/s"
+    panel = MeasurementPanel(title, labels, f"Speed ({unit})", unit, DURATION, (-0.04 * speed, 1.05 * speed))
+    offsets = [[i, 0, 0] for i in range(4)]
+    with RenderApp(blueprint=panel.blueprint) as render:
+        render.launch(model, batch=4, render_offset=offsets)
+        panel.apply_coating(render)
+        render.system_camera.set_view(
+            lookat=[1.5, 0 if spin else 0.49, 0.12], distance=5.35, elevation=-65 if spin else -45, azimuth=90
+        )
+        yield ComparisonView(render, panel, offsets, draw_dial if spin else draw_track, model.options.timestep)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--parameter", choices=COEFFICIENTS, default="slide")
+    parser.add_argument("--headless", action="store_true", help="Run one comparison and verify speed ordering.")
+    args = parser.parse_args()
+    run(args.parameter, args.headless)

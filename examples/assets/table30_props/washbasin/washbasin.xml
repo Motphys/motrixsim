@@ -1,0 +1,132 @@
+<mujoco model="washbasin">
+  <compiler angle="radian" assetdir="assets" autolimits="true"/>
+  <asset>
+    <texture type="2d" colorspace="sRGB" name="washbasin_Bake1_PBR_Diffuse" file="washbasin_Bake1_PBR_Diffuse.jpg"/>
+    <texture type="2d" colorspace="linear" name="washbasin_base_metal_ORM" file="washbasin_base_metal_ORM.jpg"/>
+    <texture type="2d" colorspace="sRGB" name="V_washbasin_tiles_Bake1_PBR_Diffuse" file="V_washbasin_tiles_Bake1_PBR_Diffuse.jpg"/>
+    <texture type="2d" colorspace="linear" name="washbasin_base_tiles_ORM" file="washbasin_base_tiles_ORM.jpg"/>
+    <texture type="2d" colorspace="sRGB" name="tap_whole_pbr_diffuse" file="tap_whole_pbr_diffuse.jpg"/>
+    <texture type="2d" colorspace="linear" name="tap_whole_ORM" file="tap_whole_ORM.jpg"/>
+    <material name="MI_washbasin_base_metal" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="1.0" metallic="1.0">
+      <layer texture="washbasin_Bake1_PBR_Diffuse" role="rgb"/>
+      <layer texture="washbasin_base_metal_ORM" role="orm"/>
+    </material>
+    <material name="MI_washbasin_base_tiles" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="1.0" metallic="1.0">
+      <layer texture="V_washbasin_tiles_Bake1_PBR_Diffuse" role="rgb"/>
+      <layer texture="washbasin_base_tiles_ORM" role="orm"/>
+    </material>
+    <material name="MI_tap" rgba="1.0 1.0 1.0 1.0" reflectance="0.5" roughness="1.0" metallic="1.0">
+      <layer texture="tap_whole_pbr_diffuse" role="rgb"/>
+      <layer texture="tap_whole_ORM" role="orm"/>
+    </material>
+    <mesh name="V_washbasin_metal" file="V_washbasin_metal.glb"/>
+    <mesh name="V_washbasin_tiles" file="V_washbasin_tiles.glb"/>
+    <mesh name="V_tap_left_000" file="V_tap_left_000.glb"/>
+    <mesh name="V_tap_left_001" file="V_tap_left_001.glb"/>
+    <mesh name="V_tap_middle_001" file="V_tap_middle_001.glb"/>
+    <mesh name="V_tap_middle_000" file="V_tap_middle_000.glb"/>
+    <mesh name="V_tap_middle_001_001" file="V_tap_middle_001_001.glb"/>
+    <mesh name="V_tap_middle_002" file="V_tap_middle_002.glb"/>
+    <mesh name="V_tap_right_000" file="V_tap_right_000.glb"/>
+    <mesh name="V_tap_right_000_001" file="V_tap_right_000_001.glb"/>
+    <mesh name="V_tap_right_002" file="V_tap_right_002.glb"/>
+  </asset>
+  <worldbody>
+    <body name="B_washbasin" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+      <geom name="V_washbasin_metal" pos="-0.0000007 0.0000004 -0.03924" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_washbasin_metal" material="MI_washbasin_base_metal" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="V_washbasin_tiles" pos="-0.0000007 0.0000005 0.0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_washbasin_tiles" material="MI_washbasin_base_tiles" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="C_washbasin_cube_000" pos="0.3768739 -0.0000005 -0.025" quat="1.0 0.0 0.0 0.0" type="box" size="0.1073738 0.3750929 0.025" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_001" pos="-0.3768729 -0.0000005 -0.025" quat="1.0 0.0 0.0 0.0" type="box" size="0.1073738 0.3750929 0.025" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_002" pos="0.0000005 -0.2732967 -0.025" quat="1.0 0.0 0.0 0.0" type="box" size="0.2694995 0.1017967 0.025" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_003" pos="0.0000005 0.2732956 -0.025" quat="1.0 0.0 0.0 0.0" type="box" size="0.2694995 0.1017967 0.025" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_004" pos="0.0 -0.1764533 -0.1098136" quat="0.6882127 0.725509 0.0 0.0" type="box" size="0.2525 0.0955829 0.005" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_005" pos="-0.2706904 -0.0000005 -0.1100084" quat="0.5224191 0.4765273 0.4765274 0.5224191" type="box" size="0.1544995 0.0958537 0.005" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_006" pos="0.2542288 -0.1636102 -0.1089575" quat="0.6328542 0.6724141 0.2795341 0.2630883" type="box" size="0.0145922 0.0945556 0.005" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_007" pos="0.0 0.0 -0.2114174" quat="0.5 0.5 -0.5 -0.5" type="box" size="0.1765 0.0065165 0.2695" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_008" pos="0.2706904 -0.0000005 -0.1100084" quat="0.5224191 0.4765273 -0.4765274 -0.5224191" type="box" size="0.1544995 0.0958537 0.005" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_009" pos="0.0 0.1764533 -0.1098136" quat="0.0000001 -0.0000001 0.725509 0.6882127" type="box" size="0.2525 0.0955829 0.005" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_010" pos="-0.2542288 -0.1636102 -0.1089575" quat="0.0279668 -0.9229639 0.3836924 -0.0116435" type="box" size="0.0145952 0.005 0.0945552" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_011" pos="0.2542288 0.1636102 -0.1089575" quat="0.0279668 0.9229639 -0.3836924 -0.0116435" type="box" size="0.0145952 0.005 0.0945552" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <geom name="C_washbasin_cube_012" pos="-0.2542288 0.1636102 -0.1089575" quat="0.0115424 0.9239455 -0.3813225 0.0280087" type="box" size="0.005 0.0145952 0.0945552" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+      <body name="B_tap_left" pos="-0.2114 0.2174 0.0" quat="1.0 0.0 0.0 0.0">
+        <geom name="V_tap_left_000" pos="0.0 0.0 0.0076573" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_tap_left_000" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+        <geom name="C_tap_left_cylinder_000" pos="0.0 -0.0 0.00205" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0206 0.00205" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        <geom name="C_tap_left_cylinder_001" pos="0.0 -0.0 0.01405" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.01205 0.00995" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        <body name="B_tap_left_hinge" pos="0.0 0.0 0.024" quat="0.0 0.0 0.0 1.0" gravcomp="1.0">
+          <joint name="JNT_tap_left_hinge" ref="3.141592653589793" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" type="hinge" range="0.0 6.2831853" limited="true" damping="0.003" frictionloss="0.006" armature="0.00002" margin="0.0" solreflimit="0.01 1.5"/>
+          <joint name="JNT_tap_left_slide" pos="0.0 0.0 0.0" axis="0.0 0.0 -1.0" type="slide" range="0.0 0.013" limited="true" stiffness="120.0" springref="0.0" damping="3.0" frictionloss="0.005" armature="0.0001" margin="0.0" solreflimit="0.01 1.5"/>
+          <geom name="V_tap_left_001" pos="-0.0000000 0.0212061 0.0135237" quat="-0.0000000 -0.0000000 0.0000000 1.0000000" type="mesh" mesh="V_tap_left_001" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+          <geom name="C_tap_left_cylinder_002" pos="-0.0000000 0.0000000 0.0144000" quat="-0.0000000 -0.0000000 0.0000000 1.0000000" type="cylinder" size="0.01405 0.0144" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_left_cylinder_003" pos="0.0000000 0.0669987 0.0113859" quat="0.0648333 0.0497489 -0.6067253 0.7906997" type="cylinder" size="0.0030752 0.0120545" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_left_cylinder_004" pos="-0.0000001 0.0351023 0.0144000" quat="-0.5239312 -0.5239317 -0.4748637 0.4748644" type="cylinder" size="0.0030752 0.0210523" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        </body>
+      </body>
+      <body name="B_tap_middle" pos="0.001 0.2148 0.0" quat="1.0 0.0 0.0 0.0">
+        <geom name="V_tap_middle_001" pos="0.0 -0.010193 0.0414875" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_tap_middle_001" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+        <geom name="C_tap_middle_cylinder_000" pos="0.0000001 0.0 0.0572" quat="0.0490691 0.0 0.0 0.9987954" type="cylinder" size="0.0224911 0.0572" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        <geom name="C_tap_middle_cylinder_001" pos="-0.0 -0.0305791 0.0600625" quat="0.4748637 -0.4748633 0.5239323 0.5239316" type="cylinder" size="0.0190453 0.0207301" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        <body name="B_tap_middle_hinge" pos="0.0 0.0 0.1144" quat="0.0 0.0 0.0 1.0">
+          <joint name="JNT_tap_middle_hinge" ref="3.141592653589793" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" type="hinge" range="0.0 6.2831853" limited="true" damping="0.01" frictionloss="0.018" armature="0.0001" margin="0.0" solreflimit="0.01 1.5"/>
+          <geom name="V_tap_middle_000" pos="-0.0000762 0.1978404 0.1161230" quat="-0.7047418 -0.0426690 -0.0436358 0.7068340" type="mesh" mesh="V_tap_middle_000" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+          <geom name="V_tap_middle_001_001" pos="-0.0000001 0.0882143 0.2213983" quat="-0.0000000 -0.0000000 0.0000000 1.0000000" type="mesh" mesh="V_tap_middle_001_001" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+          <geom name="C_tap_middle_cylinder_004" pos="-0.0000001 0.0000000 0.0902208" quat="-0.9987954 -0.0000001 0.0000000 0.0490682" type="cylinder" size="0.0141279 0.0902208" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_005" pos="-0.0000001 0.0070036 0.2069141" quat="-0.9904555 0.1288029 0.0063278 0.0486588" type="cylinder" size="0.0141279 0.0273833" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_006" pos="-0.0000002 0.0317084 0.2497377" quat="-0.9264577 0.3731868 0.0183336 0.0455142" type="cylinder" size="0.0141279 0.0273833" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_007" pos="-0.0000002 0.0738714 0.2739778" quat="-0.7956997 0.6037006 0.0296574 0.0390897" type="cylinder" size="0.0141279 0.0273833" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_008" pos="-0.0000001 0.1213430 0.2725237" quat="-0.0391465 -0.0295824 -0.6021737 0.7968559" type="cylinder" size="0.0141279 0.0273833" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_009" pos="-0.0000001 0.1612597 0.2466547" quat="-0.0456150 -0.0180793 -0.3680193 0.9285226" type="cylinder" size="0.0141279 0.0273833" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_010" pos="-0.0000000 0.1841471 0.2034937" quat="-0.0486740 -0.0062092 -0.1263920 0.9907660" type="cylinder" size="0.0141279 0.0273833" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_011" pos="-0.0000539 0.1955432 0.1348390" quat="-0.0474997 -0.0023118 -0.0609868 0.9970050" type="cylinder" size="0.0263327 0.0455" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        </body>
+        <body name="B_tap_middle_switch" pos="-0.0 -0.0409001 0.0600625" quat="1.0 0.0 0.0 0.0" gravcomp="1.0">
+          <joint name="JNT_tap_middle_switch_hinge_y" pos="0.0 0.0 0.0" axis="0.0 -1.0 -0.0" type="hinge" range="-0.5235988 0.5235988" limited="true" damping="0.008" frictionloss="0.018" armature="0.00002" margin="0.0087266" solreflimit="0.01 1.5"/>
+          <joint name="JNT_tap_middle_switch_x" pos="0.0 0.0 0.0" axis="1.0 0.0 -0.0" type="hinge" range="0.0 0.2617994" limited="true" damping="0.01" frictionloss="0.025" armature="0.00002" margin="0.0" solreflimit="0.01 1.5"/>
+          <geom name="V_tap_middle_002" pos="-0.0 -0.0152682 0.0172985" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_tap_middle_002" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+          <geom name="C_tap_middle_cube_000" pos="-0.0 -0.0230999 0.0412098" quat="0.5 0.5 -0.5 -0.5" type="box" size="0.001 0.0229907 0.0105187" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_002" pos="-0.0 -0.0120499 0.0" quat="0.7071068 0.7071068 0.0 0.0" type="cylinder" size="0.020936 0.01205" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_middle_cylinder_003" pos="-0.0 -0.0230999 0.0642005" quat="0.7071068 0.7071068 0.0 0.0" type="cylinder" size="0.0104905 0.001" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        </body>
+      </body>
+      <body name="B_tap_right" pos="0.2134 0.2138 0.0" quat="1.0 0.0 0.0 0.0">
+        <geom name="V_tap_right_000" pos="0.0 -0.0048261 0.020331" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_tap_right_000" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+        <geom name="C_tap_right_cylinder_000" pos="0.0 0.0 0.03135" quat="0.0490693 0.0 0.0000001 0.9987954" type="cylinder" size="0.0125393 0.02525" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        <geom name="C_tap_right_cylinder_001" pos="0.0 -0.0 0.00305" quat="1.0 0.0 0.0 0.0" type="cylinder" size="0.0204015 0.00305" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        <geom name="C_tap_right_cylinder_002" pos="0.0 -0.0144782 0.0265929" quat="0.7071068 0.7071068 0.0 0.0" type="cylinder" size="0.0113595 0.010522" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        <body name="B_tap_right_hinge" pos="0.0 0.0 0.0566" quat="0.0 0.0 0.0 1.0">
+          <joint name="JNT_tap_right_hinge" ref="3.141592653589793" pos="0.0 0.0 0.0" axis="0.0 0.0 1.0" type="hinge" range="0.0 6.2831853" limited="true" damping="0.006" frictionloss="0.01" armature="0.00005" margin="0.0" solreflimit="0.01 1.5"/>
+          <geom name="V_tap_right_000_001" pos="0.0000000 0.0673741 0.1623531" quat="-0.0000000 -0.0000000 0.0000000 1.0000000" type="mesh" mesh="V_tap_right_000_001" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+          <geom name="C_tap_right_cylinder_006" pos="-0.0000000 -0.0000000 0.0669615" quat="-0.9987954 -0.0000001 0.0000000 0.0490684" type="cylinder" size="0.0053715 0.0669615" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_right_cylinder_007" pos="-0.0000000 0.0045338 0.1519765" quat="-0.9912467 0.1225635 0.0060214 0.0487023" type="cylinder" size="0.0053715 0.018614" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_right_cylinder_008" pos="0.0000000 0.0208655 0.1820965" quat="-0.9309118 0.3619327 0.0177811 0.0457358" type="cylinder" size="0.0053715 0.0181677" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_right_cylinder_009" pos="0.0000000 0.0488632 0.1992090" quat="-0.4459334 -0.5917405 -0.5363167 0.4041669" type="cylinder" size="0.0053715 0.0174682" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_right_cylinder_010" pos="0.0000000 0.0808667 0.1987553" quat="-0.5947893 -0.4418428 -0.4004699 0.5390960" type="cylinder" size="0.0053715 0.0174682" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_right_cylinder_011" pos="0.0000000 0.1082939 0.1802524" quat="-0.0460187 -0.0170212 -0.3464773 0.9367743" type="cylinder" size="0.0053715 0.0185639" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_right_cylinder_012" pos="0.0000000 0.1228865 0.1584963" quat="-0.0483108 -0.0085895 -0.1748245 0.9833761" type="cylinder" size="0.0053715 0.0092678" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        </body>
+        <body name="B_tap_right_switch" pos="0.0 -0.025 0.0265929" quat="1.0 0.0 0.0 0.0" gravcomp="1.0">
+          <joint name="JNT_tap_right_switch_hinge" pos="0.0 0.0 0.0" axis="0.0 -1.0 -0.0" type="hinge" range="0.0 1.5707963" limited="true" damping="0.008" frictionloss="0.02" armature="0.00002" margin="0.0" solreflimit="0.01 1.5"/>
+          <geom name="V_tap_right_002" pos="0.0 -0.0127595 0.0199935" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="V_tap_right_002" material="MI_tap" group="2" contype="0" conaffinity="0" density="0"/>
+          <geom name="C_tap_right_cylinder_003" pos="0.0 -0.0125 0.0" quat="0.7071068 0.7071068 0.0 0.0" type="cylinder" size="0.0142455 0.0125" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_right_cylinder_004" pos="0.0 -0.0128893 0.020166" quat="0.9987955 0.0000001 0.0 0.0490667" type="cylinder" size="0.0035827 0.0066486" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+          <geom name="C_tap_right_cylinder_005" pos="0.0 -0.0128892 0.0400646" quat="0.9987954 0.0 -0.0 0.0490689" type="cylinder" size="0.0038812 0.01325" group="3" contype="1" conaffinity="1" friction="1.2 0.005 0.0001"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude name="EXC_tap_left_hinge_base" body1="B_tap_left_hinge" body2="B_tap_left"/>
+    <exclude name="EXC_tap_left_hinge_washbasin" body1="B_tap_left_hinge" body2="B_washbasin"/>
+    <exclude name="EXC_tap_middle_hinge_base" body1="B_tap_middle_hinge" body2="B_tap_middle"/>
+    <exclude name="EXC_tap_middle_hinge_washbasin" body1="B_tap_middle_hinge" body2="B_washbasin"/>
+    <exclude name="EXC_tap_middle_switch_base" body1="B_tap_middle_switch" body2="B_tap_middle"/>
+    <exclude name="EXC_tap_middle_switch_washbasin" body1="B_tap_middle_switch" body2="B_washbasin"/>
+    <exclude name="EXC_tap_right_hinge_base" body1="B_tap_right_hinge" body2="B_tap_right"/>
+    <exclude name="EXC_tap_right_hinge_washbasin" body1="B_tap_right_hinge" body2="B_washbasin"/>
+    <exclude name="EXC_tap_right_switch_base" body1="B_tap_right_switch" body2="B_tap_right"/>
+    <exclude name="EXC_tap_right_switch_washbasin" body1="B_tap_right_switch" body2="B_washbasin"/>
+  </contact>
+  <sensor>
+    <framepos name="washbasin_position" objtype="body" objname="B_washbasin"/>
+    <framequat name="washbasin_orientation" objtype="body" objname="B_washbasin"/>
+  </sensor>
+</mujoco>

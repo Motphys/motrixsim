@@ -18,7 +18,7 @@ repository materials; keep the skill itself project-independent.
 ## Python environment
 
 - This project is managed with **uv**. Always use `uv run <cmd>` or `.venv/bin/python`.
-- **Never** use system/conda Python — the repo `.venv` pins the correct SDK version (Python 3.10, motrixsim 0.10.x).
+- **Never** use system/conda Python — the repo `.venv` pins the Python and MotrixSim versions declared in `pyproject.toml` and `uv.lock`.
 - Setup: `uv sync`.
 
 ## Common commands
@@ -39,14 +39,16 @@ uv run python examples/bench/equality/accuracy.py --seconds 1
 
 ## Docs editing rules
 
-- Edit only `docs/source/zh_CN/` and `docs/source/en/`. `docs/source/user_guide/` is auto-generated at build time — never edit it directly.
-- Keep `zh_CN/` and `en/` content in sync when changing docs.
+- Before writing, reviewing, or reorganizing user documentation, read [user-documentation](.agents/skills/user-documentation/SKILL.md).
+- Edit Chinese and English content in `docs/source/zh_CN/` and `docs/source/en/` respectively. Keep both versions in sync. Never edit the generated `docs/source/user_guide/` directly.
+- Store images in `docs/source/_static/images/` and videos in `docs/source/_static/videos/`. Both languages must reference the same files using identical `/_static/...` paths. Translate captions and alt text in the pages, not in separate media files.
 - Details (build config, RST/docstring conventions): see `docs/AGENTS.md`.
 
 ## Commit hygiene
 
 - Never commit scratch or process documents: asset provenance notes, debug logs, draft checklists, personal TODOs, generated artifacts. These belong outside the repo (or under a path ignored by `.gitignore`, e.g. `*.local.md`).
 - Before committing, run `git status` and diff the staged set: every staged file should be something a reviewer of this MR needs.
+- When creating an MR, always enable **Delete source branch when merge request is accepted**.
 
 ## Gotchas
 

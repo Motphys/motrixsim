@@ -3,7 +3,7 @@
   Contact test between a nonconvex SDF chute and an analytic ellipsoid, adapted from trail ball.xml in this directory.
   Preserves the original scene's initial state, mass, friction coefficients, contact margin, and solver budget.
 -->
-<mujoco model="trail_ellipsoid">
+<motrix model="trail_ellipsoid">
   <visual>
     <map zfar="1000" envmapintensity="1.35"/>
     <tonemapping method="aces"/>
@@ -70,4 +70,4 @@
       <geom name="ball_ellipsoid" type="ellipsoid" size="0.32 0.24 0.25" mass="1" margin="0.0005" material="ball_metal" friction="0.016 0.016 0.016"/>
     </body>
   </worldbody>
-</mujoco>
+</motrix>

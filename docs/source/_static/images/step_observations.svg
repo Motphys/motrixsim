@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="title">
+  <title id="title">Three 10 ms steps. At each return, default link and kinematic sensor state is one step behind. Endpoint FK aligns link and DoF timestamps.</title>
+  <defs>
+    <style>
+      text {font:21px Arial,sans-serif; text-anchor:middle;fill:#173450}
+      .bold {font-weight:700} .label {text-anchor:start;font-weight:600}
+      .old {fill:#174f9e} .new {fill:#006755} .note {font-size:18px}
+    </style>
+    <g id="current">
+      <rect x="314" y="-20" width="132" height="40" rx="9" fill="#d0f2e6"/>
+      <rect x="514" y="-20" width="132" height="40" rx="9" fill="#d0f2e6"/>
+      <rect x="714" y="-20" width="132" height="40" rx="9" fill="#b4e8d7"/>
+      <text x="380" y="7" class="new">10 ms</text><text x="580" y="7" class="new">20 ms</text><text x="780" y="7" class="new bold">30 ms</text>
+    </g>
+  </defs>
+  <rect width="900" height="470" fill="#f8fafc" rx="18"/>
+  <path d="M180 52H780" stroke="#526e8a" stroke-width="3"/>
+  <path d="M380 52V405M580 52V405M780 52V405" stroke="#9fb2c8" stroke-dasharray="4 5"/>
+  <g fill="#203f60"><circle cx="180" cy="52" r="6"/><circle cx="380" cy="52" r="6"/><circle cx="580" cy="52" r="6"/><circle cx="780" cy="52" r="6"/></g>
+  <text x="280" y="33">step 1</text><text x="480" y="33">step 2</text><text x="680" y="33">step 3</text>
+  <text x="180" y="85">0 ms</text><text x="380" y="85">10 ms</text><text x="580" y="85">20 ms</text><text x="780" y="85">30 ms</text>
+  <text x="30" y="132" class="label">post_kinematics=False</text>
+  <text x="54" y="177" class="label">q, v</text><use href="#current" y="170"/>
+  <text x="54" y="227" class="label">Link + FK sensors</text>
+  <g fill="#dbeafe"><rect x="314" y="200" width="132" height="40" rx="9"/><rect x="514" y="200" width="132" height="40" rx="9"/><rect x="714" y="200" width="132" height="40" rx="9"/></g>
+  <text x="380" y="227" class="old">0 ms</text><text x="580" y="227" class="old">10 ms</text><text x="780" y="227" class="old bold">20 ms</text>
+  <path d="M28 262H872" stroke="#cad7e4"/>
+  <text x="30" y="299" class="label new">post_kinematics=True</text>
+  <text x="54" y="344" class="label">q, v</text><use href="#current" y="337"/>
+  <text x="54" y="394" class="label">Link + FK sensors</text><use href="#current" y="387"/>
+  <rect x="706" y="142" width="148" height="106" rx="14" fill="none" stroke="#426697" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="706" y="309" width="148" height="106" rx="14" fill="none" stroke="#008369" stroke-width="2"/>
+  <text x="450" y="449" class="note new">FK(10 ms) → step 2 start　 ·　 FK(20 ms) → step 3 start</text>
+</svg>

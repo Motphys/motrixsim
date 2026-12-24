@@ -1,0 +1,89 @@
+<mujoco model="panda table sort">
+  <compiler angle="radian" assetdir="assets"/>
+  <statistic center="-0.2 0 0.9" extent="1.2"/>
+
+  <visual>
+    <headlight diffuse="0.0 0.0 0.0" ambient="0.0 0.0 0.0" specular="0 0 0"/>
+    <rgba haze="0.3 0.3 0.3 1"/>
+    <global azimuth="120" elevation="-20"/>
+    <ssgi active="false" resolutionscale="4" rraycount="32"/>
+  </visual>
+
+  <asset>
+    <texture type="envhdr" colorspace="linear" name="empty_warehouse_2k" file="../../hdr/assets/empty_warehouse_2k.hdr"/>
+    <texture type="skybox" builtin="gradient" rgb1="0.6 0.6 0.6" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="motphys-ground" type="2d" file="motphys-ground.png"/>
+    <material name="motphys-ground" texture="motphys-ground" texuniform="true" rgba="0.5 0.5 0.5 1.0" texrepeat="0.4 0.4"/>
+    <model name="panda" file="../franka_emika_panda/panda.xml"/>
+    <model name="wide_table" file="../table30_props/work_table/wide_table.xml"/>
+    <model name="wire_book_rack" file="../table30_props/wire_book_rack/wire_book_rack.xml"/>
+    <model name="book_blue" file="../table30_props/books/book_blue.xml"/>
+    <model name="book_green" file="../table30_props/books/book_green.xml"/>
+    <model name="book_orange" file="../table30_props/books/book_orange.xml"/>
+    <model name="book_yellow" file="../table30_props/books/book_yellow.xml"/>
+    <model name="green_glass_bottle" file="../table30_props/green_glass_bottle/green_glass_bottle.xml"/>
+    <model name="white_glass_bottle_big" file="../table30_props/white_glass_bottle_big/white_glass_bottle_big.xml"/>
+    <model name="flower_toy" file="../table30_props/flower_toy/flower_toy.xml"/>
+    <model name="toy_orange" file="../table30_props/toy_orange/toy_orange.xml"/>
+    <model name="strawberry_toy" file="../table30_props/strawberry_toy/strawberry_toy.xml"/>
+    <model name="pineapple_toy" file="../table30_props/pineapple_toy/pineapple_toy.xml"/>
+    <!-- The colour_block package (table30_props/colour_block) ships its red and blue diffuse maps swapped, so the red-looking block is the "blue" XML. -->
+    <model name="colour_block_red" file="../table30_props/colour_block/colour_block_blue.xml"/>
+    <model name="colour_block_yellow" file="../table30_props/colour_block/colour_block_yellow.xml"/>
+    <model name="wooden_fruit_plate" file="../table30_props/wooden_fruit_plate/wooden_fruit_plate.xml"/>
+    <model name="bowl_green" file="../table30_props/bowl_green/bowl_green.xml"/>
+    <model name="bowl_yellow" file="../table30_props/bowl_yellow/bowl_yellow.xml"/>
+    <model name="bowl_purple" file="../table30_props/bowl_purple/bowl_purple.xml"/>
+    <model name="trash_can" file="../table30_props/trash_can/trash_can.xml"/>
+  </asset>
+
+  <worldbody>
+    <light name="LIT_Sun" pos="0.0 0.0 2.5" dir="0.509739 0.4656973 -0.7233894" type="directional" diffuse="1.0 1.0 1.0" intensity="6830.0" castshadow="true" mode="fixed"/>
+    <camera name="CAM_Camera" pos="1.4 -0.5 2.1" quat="0.710388 0.374637 0.277934 0.527019" fovy="40" mode="fixed"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="motphys-ground"/>
+
+    <!-- Table top is at z=0.7376; the Panda base sits level with it on a display pedestal. -->
+    <frame name="FRM_table" pos="0 0 0"><attach model="wide_table" prefix="table_"/></frame>
+    <body name="panda_pedestal" pos="-0.68 0 0.3688">
+      <geom type="box" size="0.14 0.14 0.3688" rgba="0.25 0.30 0.36 1"/>
+    </body>
+    <frame name="FRM_panda" pos="-0.68 0 0.7376">
+      <attach model="panda" prefix=""/>
+    </frame>
+
+    <!-- Obstacle wall between the pick side (y < 0) and the place side (y > 0): about 2 cm between neighbours,
+         too narrow for the hand or any carried item, so every transfer has to pass over the top. -->
+    <frame pos="-0.43 0.02 0.845"><attach model="green_glass_bottle" prefix="wall_green_glass_bottle_"/></frame>
+    <!-- Book rack with four upright books in the slots between its wire posts (slot pitch 0.032 m along x);
+         table_sort_panda_demo.py moves the books together with the rack when it reshuffles the wall. -->
+    <frame pos="-0.256 0 0.8124"><attach model="wire_book_rack" prefix="wall_wire_book_rack_"/></frame>
+    <frame pos="-0.320 0 0.8625" quat="0.7071068 0 0 0.7071068"><attach model="book_blue" prefix="wall_book_blue_"/></frame>
+    <frame pos="-0.288 0 0.8625" quat="0.7071068 0 0 0.7071068"><attach model="book_green" prefix="wall_book_green_"/></frame>
+    <frame pos="-0.256 0 0.8625" quat="0.7071068 0 0 0.7071068"><attach model="book_orange" prefix="wall_book_orange_"/></frame>
+    <frame pos="-0.224 0 0.8625" quat="0.7071068 0 0 0.7071068"><attach model="book_yellow" prefix="wall_book_yellow_"/></frame>
+    <frame pos="-0.096 -0.02 0.8619"><attach model="white_glass_bottle_big" prefix="wall_white_glass_bottle_big_"/></frame>
+    <frame pos="0.096 0 0.8958"><attach model="flower_toy" prefix="wall_flower_toy_"/></frame>
+
+    <!-- Pick side. -->
+    <frame pos="-0.32 -0.44 0.7667"><attach model="toy_orange" prefix="item_toy_orange_"/></frame>
+    <frame pos="-0.18 -0.44 0.7639"><attach model="strawberry_toy" prefix="item_strawberry_toy_"/></frame>
+    <frame pos="-0.06 -0.44 0.7640"><attach model="pineapple_toy" prefix="item_pineapple_toy_"/></frame>
+    <frame pos="-0.32 -0.31 0.7656"><attach model="colour_block_red" prefix="item_red_"/></frame>
+    <frame pos="-0.16 -0.31 0.7656"><attach model="colour_block_yellow" prefix="item_yellow_"/></frame>
+
+    <!-- Place side: containers, plus a trash can that only acts as an obstacle. -->
+    <frame pos="-0.20 0.34 0.7519"><attach model="wooden_fruit_plate" prefix="place_wooden_fruit_plate_"/></frame>
+    <frame pos="-0.02 0.24 0.7688"><attach model="bowl_green" prefix="place_bowl_green_"/></frame>
+    <frame pos="-0.02 0.42 0.7688"><attach model="bowl_yellow" prefix="place_bowl_yellow_"/></frame>
+    <frame pos="-0.38 0.36 0.7671"><attach model="bowl_purple" prefix="place_bowl_purple_"/></frame>
+    <frame pos="0.16 0.32 0.8077"><attach model="trash_can" prefix="wall_trash_can_"/></frame>
+
+    <!-- Release targets: site z is the support surface inside each container, read by table_sort_panda_demo.py. -->
+    <!-- Plate slots line up along x so the fingers (closing along y) never reach the neighbouring fruit. -->
+    <site name="slot_orange" pos="-0.235 0.34 0.765" size="0.01" rgba="0.2 0.5 1 1"/>
+    <site name="slot_strawberry" pos="-0.165 0.34 0.765" size="0.01" rgba="0.2 0.5 1 1"/>
+    <site name="slot_pineapple" pos="-0.38 0.36 0.765" size="0.01" rgba="0.2 0.5 1 1"/>
+    <site name="slot_red" pos="-0.02 0.24 0.765" size="0.01" rgba="0.2 0.5 1 1"/>
+    <site name="slot_yellow" pos="-0.02 0.42 0.765" size="0.01" rgba="0.2 0.5 1 1"/>
+  </worldbody>
+</mujoco>

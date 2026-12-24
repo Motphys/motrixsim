@@ -1,0 +1,20 @@
+<mujoco>
+    <asset>
+        <texture name="coating" type="2d" builtin="dynamic" width="128" height="128" _perinstance="true" />
+        <material name="servo_bob" texture="coating" metallic="0.32" roughness="0.26" />
+        <material name="servo_rod" rgba="0.66 0.72 0.78 1" metallic="0.8" roughness="0.32" />
+        <material name="graphite" rgba="0.12 0.15 0.19 1" metallic="0.55" roughness="0.44" />
+    </asset>
+    <worldbody>
+        <light type="directional" pos="0 0 3" dir="0 0 -1" />
+        <geom name="floor" size="0 0 0.01" type="plane" rgba="0.1 0.14 0.19 1" />
+        <light type="directional" pos="0 -2 4" dir="0.24 1 -0.4" diffuse="0.34 0.38 0.42" />
+        <light type="directional" pos="2 -2 2" dir="-0.8 1 -0.2" diffuse="0.32 0.35 0.4" castshadow="false" />
+        <!-- All fixtures are visual only. -->
+        <geom type="cylinder" fromto="0 0.37 2 0 0.07 2" size="0.135" material="graphite" contype="0" conaffinity="0" />
+        <geom type="cylinder" fromto="0 0.07 2 0 0.052 2" size="0.126" material="servo_rod" contype="0" conaffinity="0" />
+        <geom type="cylinder" fromto="0 0.052 2 0 0.04 2" size="0.108" material="servo_bob" contype="0" conaffinity="0" />
+        <geom type="cylinder" fromto="0 0.04 2 0 -0.076 2" size="0.075" material="servo_rod" contype="0" conaffinity="0" />
+        <geom type="cylinder" fromto="0 -0.076 2 0 -0.08 2" size="0.04" material="graphite" contype="0" conaffinity="0" />
+    </worldbody>
+</mujoco>

@@ -1,13 +1,20 @@
-# MotrixSim
+# 什么是 MotrixSim？
 
-MotrixSim 是一个高性能的多体动力学物理仿真引擎，为机器人仿真设计。它提供一个高效、稳定的物理仿真平台，适用于机器人控制算法开发、强化学习环境构建、工业实时仿真以及教学科研等场景。
+MotrixSim 是面向机器人的多体动力学仿真引擎。你可以用 Python 加载机器人模型，设置关节控制输入，读取连杆状态和传感器数据，也可以并行运行多个环境来训练和评估控制策略。
+
+## 快速开始
+
+1. [安装 Python SDK](user_guide/getting_started/installation.md)，选择 CPU 或 GPU 版本并验证安装。
+2. 按照[快速入门](user_guide/getting_started/hello_motrixsim.md)加载场景，运行第一次仿真。
+3. [浏览示例程序](user_guide/overview/examples.md)，尝试机械臂控制、传感器采样或多环境仿真。
+
+查找接口签名和参数时，请参阅 [Python API 参考](api_reference/index.md)；编写场景时，请参阅 [MJCF 模型参考](user_guide/getting_started/mjcf_reference.md)。
 
 ```{video} _static/videos/motrixsim-prom-10m.mp4
-:autoplay:
 :playsinline:
 :muted:
-:loop:
-:width: 80%
+:width: 85%
+:preload: metadata
 ```
 
 ## 主要特性
@@ -28,12 +35,14 @@ MotrixSim 是一个高性能的多体动力学物理仿真引擎，为机器人�
 
 ```{toctree}
 :maxdepth: 1
+:hidden:
 
 user_guide/index
 ```
 
 ```{toctree}
 :maxdepth: 1
+:hidden:
 
 api_reference/index
 user_guide/getting_started/mjcf_reference

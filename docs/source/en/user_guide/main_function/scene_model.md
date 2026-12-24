@@ -19,7 +19,7 @@ In MotrixSim, the model `SceneModel` and the data `SceneData` are essential comp
 
 ### Loading from File
 
-Use `motrixsim.load_model(path)` to load MJCF, URDF, or USD files into a `SceneModel`.
+Use `motrixsim.load_model(path)` to load MJCF, URDF, or USD files into a `SceneModel`. An MJCF file may be rooted at the standard `<mujoco>` tag or at MotrixSim's `<motrix>` tag; see {ref}`Root Tags in the MJCF Reference <mujoco>` for the difference.
 
 USD scenes use the same loading entry point, but require installing the optional `usd` extra:
 

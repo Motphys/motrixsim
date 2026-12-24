@@ -104,7 +104,7 @@ MJCF 可以用在线或离线两种方式接入 ACD。在线 ACD 可以直接让
 只额外加上 `acd="true"`；只有这个 mesh 被可碰撞 geom 引用时，加载或编译场景才会真正运行 CoACD：
 
 ```xml
-<mujoco>
+<motrix>
     <asset>
         <mesh name="cup" file="meshes/cup.obj" acd="true"/>
     </asset>
@@ -115,7 +115,7 @@ MJCF 可以用在线或离线两种方式接入 ACD。在线 ACD 可以直接让
             <geom name="cup" type="mesh" mesh="cup" mass="0.2"/>
         </body>
     </worldbody>
-</mujoco>
+</motrix>
 ```
 
 `examples/assets/acd/chair_online_acd.xml` 使用的就是在线管线，例如：

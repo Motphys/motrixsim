@@ -1,4 +1,4 @@
-<mujoco>
+<motrix>
   <compiler angle="radian" autolimits="true" />
   <asset>
     <texture type="2d" colorspace="sRGB" name="ceiling_color" file="ceiling_color.jpg" />
@@ -327,4 +327,4 @@
       <geom name="GEO_window-track" pos="2.3073971 -2.4394946 -0.634676" quat="0.7071069 0.0 0.0 -0.7071066" type="mesh" mesh="curtain_rod" material="MI_window_white" group="2" />
     </body>
   </worldbody>
-</mujoco>
+</motrix>

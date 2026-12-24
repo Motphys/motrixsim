@@ -1,6 +1,6 @@
 <!-- world.xml -->
 <!-- carDEMO的入口文件 -->
-<mujoco>
+<motrix>
     <visual>
         <!-- 可视距离 -->
         <map zfar="50"/>
@@ -48,4 +48,4 @@
 
     <!-- 重力设为标准9.81m/s² -->
     <option gravity="0 0 -9.81"/>
-</mujoco>
+</motrix>

@@ -32,13 +32,22 @@ For detailed differences, see [CPU vs. GPU API Differences](../../user_guide/gpu
 
 ### 🎛️ Per-Environment Overrides
 
-| API                                           | Description                     |
-| --------------------------------------------- | ------------------------------- |
-| `Geom.set_friction_override(data, ...)`       | Per-world sliding friction      |
-| `Link.set_mass_override(data, ...)`           | Per-world body mass             |
-| `Link.set_center_of_mass_override(data, ...)` | Per-world center-of-mass offset |
-| `Actuator.set_kp_override(data, ...)`         | Per-world position gain         |
-| `Actuator.set_damping_override(data, ...)`    | Per-world actuator damping      |
+| API                                              | Description                     |
+| ------------------------------------------------ | ------------------------------- |
+| `Geom.set_friction_override(data, ...)`          | Per-world `[slide, spin, roll]` friction |
+| `Geom.set_size_override(data, ...)`              | Per-world geom size             |
+| `Geom.set_contact_impedance_override(data, ...)` | Per-world contact impedance     |
+| `Geom.set_contact_response_override(data, ...)`  | Per-world contact response      |
+| `Link.set_mass_override(data, ...)`              | Per-world body mass             |
+| `Link.set_center_of_mass_override(data, ...)`    | Per-world center-of-mass offset |
+| `Joint.set_armature_override(data, ...)`         | Per-world joint armature        |
+| `Joint.set_frictionloss_override(data, ...)`     | Per-world joint friction loss   |
+| `Joint.set_damping_override(data, ...)`          | Per-world passive joint damping |
+| `Actuator.set_kp_override(data, ...)`            | Per-world position gain         |
+| `Actuator.set_damping_override(data, ...)`       | Per-world actuator damping      |
+| `SceneModel.set_gravity_override(data, ...)`     | Per-world gravity vector        |
+
+Use the corresponding `get_*_override(data)` method to read the effective values for each world. For example, `Geom.get_friction_override(data)`, `Geom.get_size_override(data)`, `Geom.get_contact_impedance_override(data)`, and `Geom.get_contact_response_override(data)` return Warp arrays of shape `(batch, 3)`, `(batch, N)`, `(batch, 5)`, and `(batch, 2)`, respectively. The number of size components `N` depends on the geom type. See [Parameter Randomization](../../user_guide/main_function/randomization.md).
 
 ### 🎮 GPU-Specific Methods
 

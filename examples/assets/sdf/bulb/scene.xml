@@ -1,0 +1,62 @@
+<motrix model="Threaded light bulb">
+  <compiler assetdir="assets"/>
+  <option timestep="0.0005" gravity="0 0 -9.81" iterations="500" tolerance="1e-8" sdf_initpoints="160" sdf_iterations="40"/>
+  <statistic center="0 0 .026" extent=".155"/>
+  <visual>
+    <global azimuth="90" elevation="-31"/>
+    <map envmapintensity="0.36"/>
+    <headlight ambient=".21 .23 .27" diffuse=".12 .14 .18"/>
+    <tonemapping method="aces"/>
+    <bloom threshold="1" thresholdsoftness="0.2" intensity="0.16"/>
+  </visual>
+  <asset>
+    <texture name="floor" type="2d" file="../../../common/motphys-ground-dark.png"/>
+    <material name="ground" texture="floor" texuniform="true" texrepeat="4 4" roughness=".94"/>
+    <material name="warm" rgba="1 .8 .45 1" emission="1 .48 .13 1" emissionintensity="6" castshadow="false"/>
+    <texture type="2d" colorspace="sRGB" name="base_diffuse" file="Plane_Bake1_PBR_Diffuse.png"/>
+    <texture type="2d" colorspace="linear" name="base_orm" file="light_base_ORM.png"/>
+    <texture type="2d" colorspace="sRGB" name="bulb_diffuse" file="GEO_light_bulb_Bake1_PBR_Diffuse_8bit.png"/>
+    <texture type="2d" colorspace="linear" name="bulb_orm" file="light_bulb_ORM.png"/>
+    <material name="MI_light_base" rgba="1 1 1 1" reflectance="0.5" roughness="1" metallic="1">
+      <layer texture="base_diffuse" role="rgb"/><layer texture="base_orm" role="orm"/>
+    </material>
+    <material name="MI_light_bulb" rgba="1 1 1 1" reflectance="0.5" roughness="1" metallic="1">
+      <layer texture="bulb_diffuse" role="rgb"/><layer texture="bulb_orm" role="orm"/>
+    </material>
+    <material name="window_glass" rgba=".65 .88 .96 .22" roughness=".18" metallic="0" alpha_mode="blend" castshadow="false"/>
+    <material name="window_lining" rgba=".23 .22 .19 1" roughness=".38" metallic=".48"/>
+    <mesh name="window_glass" file="window_glass.glb"/>
+    <mesh name="window_lining" file="window_lining.glb"/>
+    <mesh name="V_light_base_visual" file="V_light_base.glb"/>
+    <mesh name="V_light_bulb_visual" file="V_light_bulb.glb"/>
+    <mesh name="C_light_base_sdf" file="C_light_base_sdf.glb"/>
+    <mesh name="C_light_bulb_sdf" file="C_light_bulb_sdf.glb"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" type="plane" pos="-.051 -.04 -0.01356" size="0 0 .01" material="ground" contype="0" conaffinity="0"/>
+    <light type="directional" dir=".5 .65 -1" diffuse=".92 .96 1" intensity="1200" castshadow="true"/>
+    <light type="directional" dir="-.5 -.6 -.5" diffuse=".68 .8 1" intensity="900" castshadow="false"/>
+    <!-- The controller moves this non-colliding light and diffuser into the seated bulb. -->
+    <body name="glow" mocap="true" pos="0 0 -1">
+      <geom type="sphere" pos=".000064 .000021 .033563" size=".02295" material="warm" contype="0" conaffinity="0" density="0"/>
+      <light name="bulb_light" type="point" pos="0 0 .033" diffuse="1 .63 .26" intensity="90" range=".35" castshadow="false"/>
+    </body>
+    <body name="B_light_base" pos="0 0 0" quat="1 0 0 0">
+      <geom name="GEO_light_base" type="mesh" mesh="V_light_base_visual" material="MI_light_base" group="2" contype="0" conaffinity="0" density="0"/>
+      <!-- Only the visual shell is split. The full socket still participates in SDF contact. -->
+      <geom name="window_glass" type="mesh" mesh="window_glass" material="window_glass" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="window_lining" type="mesh" mesh="window_lining" material="window_lining" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="SDF_light_base" type="sdf" mesh="C_light_base_sdf" group="3" rgba="0 0 0 0" contype="1" conaffinity="1" margin="0.00005" solref="0.01 1.5" solimp="0.95 0.99 0.0005 0.5 2" friction="0.05 0.001 0.0001" density="0"/>
+    </body>
+    <body name="B_light_bulb" pos="0 0 0.0458423" quat="0.9999619 0 0 0.0087265">
+      <inertial pos="0 0 0.014313" quat="1 0 0 0" mass="0.05" diaginertia="3.5e-05 3.5e-05 1.7e-05"/>
+      <joint name="bulb_z_slide" axis="0 0 1" type="slide" range="-0.03 0.02" limited="true" damping="3" frictionloss="0.05" armature="0.001"/>
+      <joint name="bulb_z_hinge" axis="0 0 1" type="hinge" damping="0.02" frictionloss="0.0005" armature="0.0001"/>
+      <geom name="GEO_light_bulb" type="mesh" mesh="V_light_bulb_visual" material="MI_light_bulb" group="2" contype="0" conaffinity="0" density="0"/>
+      <geom name="SDF_light_bulb" type="sdf" mesh="C_light_bulb_sdf" group="3" rgba="0 0 0 0" contype="1" conaffinity="1" margin="0.00005" solref="0.01 1.5" solimp="0.95 0.99 0.0005 0.5 2" friction="0.05 0.001 0.0001" density="0"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="act_bulb_rotate" joint="bulb_z_hinge" kv="100" forcerange="-100 100" ctrlrange="-2 2" ctrllimited="true"/>
+  </actuator>
+</motrix>
