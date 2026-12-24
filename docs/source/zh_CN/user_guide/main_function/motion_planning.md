@@ -5,7 +5,7 @@
 MotrixSim 在 `motrixsim.planner` 模块中提供机械臂无碰撞运动规划器 [`MotionPlanner`]。规划器基于关节运动链 [`IkChain`]，结合多初值位姿逆运动学、两阶段 RRT-Connect 关节空间路径搜索、路径简化、速度/加速度/Jerk 限幅时间参数化以及最终路径碰撞校验，为关节目标或末端位姿目标生成无碰撞可执行轨迹。
 
 ```{video} /_static/videos/motion_planning_shelf.mp4
-:caption: Franka Panda 货架抓取与上架演示（2x 倍速，实际执行时长 25.80 s）：零中间路径点直达位姿规划（仅抓取与上架 2 个末端目标），青色线条为规划末端曲线，橙色线条为实际闭环轨迹。
+:caption: Franka Panda 货架抓取与上架演示：零中间路径点直达位姿规划（仅抓取与上架 2 个末端目标），青色线条为规划末端曲线，橙色线条为实际闭环轨迹。
 :autoplay:
 :playsinline:
 :muted:
@@ -374,7 +374,7 @@ uv run python examples/motion_planning/table_sort_panda_demo.py
 ```
 
 ```{video} /_static/videos/motion_planning_table_sort.mp4
-:caption: Franka Panda 桌面跨障碍分拣演示（8x 倍速，实际执行时长 176.42 s）：零中间路径点直达位姿规划，依次抓持 5 件物体并自动规划平滑弧线越过中间障碍墙放入目标容器。
+:caption: Franka Panda 桌面跨障碍分拣演示：零中间路径点直达位姿规划，依次抓持 5 件物体并自动规划平滑弧线越过中间障碍墙放入目标容器。
 :autoplay:
 :playsinline:
 :muted:
@@ -391,7 +391,7 @@ uv run python examples/motion_planning/washbasin_panda_demo.py
 ```
 
 ```{video} /_static/videos/motion_planning_washbasin.mp4
-:caption: Franka Panda 洗手池绕障收纳演示（5x 倍速，实际执行时长 126.96 s）：零中间路径点直达位姿规划，自动生成平滑曲线绕开旋转龙头将 3 只水杯竖直放入池底目标点。
+:caption: Franka Panda 洗手池绕障收纳演示：零中间路径点直达位姿规划，自动生成平滑曲线绕开旋转龙头将 3 只水杯竖直放入池底目标点。
 :autoplay:
 :playsinline:
 :muted:

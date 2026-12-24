@@ -5,7 +5,7 @@
 MotrixSim provides a collision-free robotic arm motion planner, [`MotionPlanner`], in the `motrixsim.planner` module. Built on top of [`IkChain`], it combines multi-seed pose inverse kinematics, two-stage RRT-Connect joint-space search, path simplification, velocity/acceleration/jerk-limited time parameterization, and final path collision validation to produce executable collision-free trajectories for joint or Cartesian goals.
 
 ```{video} /_static/videos/motion_planning_shelf.mp4
-:caption: Franka Panda shelf pick-and-place demo (2x speed, 25.80 s physical execution): zero-via-point direct-pose planning with only two Cartesian goals (grasp and shelf place); cyan lines show the planned end-effector arcs and orange lines trace the closed-loop trajectory.
+:caption: Franka Panda shelf pick-and-place demo: zero-via-point direct-pose planning with only two Cartesian goals (grasp and shelf place); cyan lines show the planned end-effector arcs and orange lines trace the closed-loop trajectory.
 :autoplay:
 :playsinline:
 :muted:
@@ -374,7 +374,7 @@ uv run python examples/motion_planning/table_sort_panda_demo.py
 ```
 
 ```{video} /_static/videos/motion_planning_table_sort.mp4
-:caption: Franka Panda tabletop sorting demo (8x speed, 176.42 s physical execution): zero-via-point direct-pose planning smoothly arcs five items over the central obstacle wall into their target containers.
+:caption: Franka Panda tabletop sorting demo: zero-via-point direct-pose planning smoothly arcs five items over the central obstacle wall into their target containers.
 :autoplay:
 :playsinline:
 :muted:
@@ -391,7 +391,7 @@ uv run python examples/motion_planning/washbasin_panda_demo.py
 ```
 
 ```{video} /_static/videos/motion_planning_washbasin.mp4
-:caption: Franka Panda washbasin cup placement demo (5x speed, 126.96 s physical execution): zero-via-point direct-pose planning generates smooth arcs around the articulated gooseneck taps to place three cups upright inside the sink.
+:caption: Franka Panda washbasin cup placement demo: zero-via-point direct-pose planning generates smooth arcs around the articulated gooseneck taps to place three cups upright inside the sink.
 :autoplay:
 :playsinline:
 :muted:

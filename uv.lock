@@ -425,13 +425,13 @@ wheels = [
 
 [[package]]
 name = "motrixsim"
-version = "1.1.0"
+version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "motrixsim-core" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/37/14/d8eef7540e4c186259985c5862a29ae5e642dc12dccd38f338e38011cb4e/motrixsim-1.1.0-py3-none-any.whl", hash = "sha256:197c1f1b8a56e21e5532c943097ff693534a66b5b4c92d00bb6fff08bfae6498", size = 2026, upload-time = "2026-12-24T02:45:08.978Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/35/c2a8db6c455b52077368be92b7241a41e7ee2b01cab07ae7d5a996d6ee3b/motrixsim-1.1.1-py3-none-any.whl", hash = "sha256:8177b614e90f233a9429f77b1777ef7a97ddc0a960bb0068349f1584a68df92d", size = 2023, upload-time = "2026-12-24T11:20:06.222Z" },
 ]
 
 [package.optional-dependencies]
@@ -441,22 +441,22 @@ gpu = [
 
 [[package]]
 name = "motrixsim-core"
-version = "1.1.0"
+version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "absl-py" },
     { name = "numpy" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/d2/8457b8d4eaf2a5b879dc90f686c2a715caf50edabbbbcd2b0f3e8a1a85bb/motrixsim_core-1.1.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:d2672bcf0a0d54ec672221eedb3527d8914b7196af62008a954a114e77da8c31", size = 85801262, upload-time = "2026-12-23T15:22:22.749Z" },
-    { url = "https://files.pythonhosted.org/packages/85/19/e4f90b33c06d8b208b9cd04acf0fa55d1b00a88193c4238218f02badaab9/motrixsim_core-1.1.0-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:46b0ee8908c7913b9836f96e99bd375cea696b8246f298834749b8d534db0f4c", size = 109570911, upload-time = "2026-12-23T15:25:59.59Z" },
-    { url = "https://files.pythonhosted.org/packages/91/ab/56b2611a014d397ddedfaf1c7288861fa8ba47af4e1d42a80173426b00fd/motrixsim_core-1.1.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:2bb7dad3e050b0360c095892e4f090e68b4f455b60261f408c0db02f7e1c3083", size = 97130775, upload-time = "2026-12-23T15:23:37.845Z" },
-    { url = "https://files.pythonhosted.org/packages/a1/60/f3c07677957898019fbddd6165f85a0719734cb0a9c29b33481c528960e5/motrixsim_core-1.1.0-cp313-cp313-win_amd64.whl", hash = "sha256:9c2b7956c89444b163e3dc83393f212d02e095c8ab99500e7af70a0621563a95", size = 77628770, upload-time = "2026-12-23T15:30:24.968Z" },
+    { url = "https://files.pythonhosted.org/packages/83/69/c44e648be82dd0e75a7027ac76d2695213ac67a81827aeb44f5528b903ad/motrixsim_core-1.1.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:6b3a26fda38f9014d8fa3c9e3a203a258927bdae363cee6e09289e1b998dcf02", size = 85907058, upload-time = "2026-12-24T10:52:09.433Z" },
+    { url = "https://files.pythonhosted.org/packages/4e/4f/2c69edace261aab82baf388aae805e7ae6af9fb99e5e70f61a2cdf0a5bf3/motrixsim_core-1.1.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:be754ee5f3eb7732c26c32ae3a43598f592700389a2d5a06b44a4882a2b83ccc", size = 109552441, upload-time = "2026-12-24T10:54:45.962Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/9b/d6281b034c15fdf17458e48e7a4a3ba899b28262867d7cef30a0530e764c/motrixsim_core-1.1.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:718155c03be7b14e77f50f05fd1c75b16292d5108dddc33dd46ea298f9e355e3", size = 97123177, upload-time = "2026-12-24T10:48:45.868Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/2a/54fc27df62e937256b5fc26e12f20c8402195d01bb159f57e7850a9ad16a/motrixsim_core-1.1.1-cp313-cp313-win_amd64.whl", hash = "sha256:41e304e2d48ca93d804c8e3c90a7351a05417b7e8b4aa3bb82f1853446c7d98b", size = 77634587, upload-time = "2026-12-24T10:53:06.986Z" },
 ]
 
 [[package]]
 name = "motrixsim-docs"
-version = "1.1.0"
+version = "1.1.1"
 source = { virtual = "." }
 dependencies = [
     { name = "imageio", extra = ["ffmpeg"] },
@@ -493,7 +493,7 @@ requires-dist = [
     { name = "autodocsumm", marker = "extra == 'docs'" },
     { name = "imageio", extras = ["ffmpeg"], specifier = ">=2.37.2" },
     { name = "matplotlib", specifier = ">=3.10.8" },
-    { name = "motrixsim", specifier = "==1.1.0" },
+    { name = "motrixsim", specifier = "==1.1.1" },
     { name = "motrixsim", extras = ["gpu"], marker = "extra == 'gpu'" },
     { name = "motrixsim-tactile", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'tactile'", specifier = ">=0.1.0b0" },
     { name = "mujoco", specifier = ">=4.0.0" },

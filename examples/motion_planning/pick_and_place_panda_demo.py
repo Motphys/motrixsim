@@ -61,18 +61,16 @@ HOME_Q = np.array(
     dtype=np.float32,
 )
 
-MAX_VELOCITY = 0.5
-MAX_ACCELERATION = 1.0
-MAX_JERK = 20.0
+MAX_VELOCITY = 1.5
+MAX_ACCELERATION = 4.0
+MAX_JERK = 50.0
 POS_TOL = 0.001
 ORI_TOL = 0.02
 SAMPLE_DT = 0.005
 PLANNING_TIMEOUT_S = 5.0
 PANDA_KP = np.array([4500.0, 4500.0, 3500.0, 3500.0, 2000.0, 2000.0, 2000.0], dtype=np.float64)
 
-MIN_EXEC_SCALE = 2.0
-MAX_EE_ANGULAR_RATE = 0.22
-MAX_EE_ACCEL = 0.35
+EXECUTION_SCALE = 1.0
 
 CAN_BODY = "props_LNK_Can_007"
 GRASP_Z_OFFSET = 0.015
@@ -114,26 +112,9 @@ def relative_pose(parent_pose: np.ndarray, child_pose: np.ndarray) -> np.ndarray
     return np.r_[rel_pos, rel_q]
 
 
-def quat_angle_rad(a: np.ndarray, b: np.ndarray) -> float:
-    return float(2.0 * math.acos(min(1.0, abs(float(np.dot(a, b))))))
-
-
-def compute_execution_scale(ee_poses: np.ndarray, dt: float) -> float:
-    """Scale playback duration to keep EE acceleration and angular rate gentle."""
-    scale = MIN_EXEC_SCALE
-    if len(ee_poses) >= 3 and dt > 1e-6:
-        pos = ee_poses[:, :3]
-        quats = ee_poses[:, 3:7]
-        v = np.gradient(pos, dt, axis=0)
-        a = np.gradient(v, dt, axis=0)
-        max_acc = float(np.max(np.linalg.norm(a, axis=1)))
-        if max_acc > MAX_EE_ACCEL:
-            scale = max(scale, math.sqrt(max_acc / MAX_EE_ACCEL))
-        omegas = [quat_angle_rad(quats[i], quats[i + 1]) / dt for i in range(len(quats) - 1)]
-        max_omega = max(omegas) if omegas else 0.0
-        if max_omega > MAX_EE_ANGULAR_RATE:
-            scale = max(scale, max_omega / MAX_EE_ANGULAR_RATE)
-    return float(scale)
+def compute_execution_scale(_ee_poses: np.ndarray, _dt: float) -> float:
+    """Execute planned trajectories at true 1.0x real-time speed."""
+    return EXECUTION_SCALE
 
 
 def _make_planner(chain: IkChain, seed: int) -> MotionPlanner:
