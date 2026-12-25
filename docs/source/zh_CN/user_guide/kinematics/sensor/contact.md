@@ -297,10 +297,12 @@ contact_data[10:13]         # 切向量0（全局坐标系，语义改变）
 
 ```{literalinclude} ../../../../../examples/assets/site_and_sensor.xml
 :language: xml
-:lines: 50-51
+:dedent:
+:start-after: "<!-- tag::contact_sensor_definition[] -->"
+:end-before:  "<!-- end::contact_sensor_definition[] -->"
 ```
 
-这个配置创建了一个名为 `box_floor_contact` 的接触传感器，监测 `bar` 和 `freebox` 两个几何体之间的接触，返回完整的接触信息（力、位置、法向量、切向量）。
+这个配置创建了一个名为 `box_floor_contact` 的接触传感器，监测 `GEO_bar_disc` 和 `GEO_free_cube` 两个几何体之间的接触，返回完整的接触信息（力、位置、法向量、切向量）。
 
 ### Python 代码
 
@@ -308,8 +310,9 @@ contact_data[10:13]         # 切向量0（全局坐标系，语义改变）
 
 ```{literalinclude} ../../../../../examples/physics/site_and_sensor.py
 :language: python
-:lines: 16-19
-:lines: 91-142
+:dedent:
+:start-after: "# tag::contact_sensor_gizmos[]"
+:end-before:  "# end::contact_sensor_gizmos[]"
 ```
 
 **注意**：这里只显示了接触传感器的相关部分，完整的示例代码还包括场景设置、其他传感器类型和渲染循环等内容。

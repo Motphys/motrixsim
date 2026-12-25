@@ -297,10 +297,12 @@ First, we define a scene containing a contact sensor:
 
 ```{literalinclude} ../../../../../examples/assets/site_and_sensor.xml
 :language: xml
-:lines: 50-51
+:dedent:
+:start-after: "<!-- tag::contact_sensor_definition[] -->"
+:end-before:  "<!-- end::contact_sensor_definition[] -->"
 ```
 
-This configuration creates a contact sensor named `box_floor_contact` that monitors contact between two geometries `bar` and `freebox`, returning complete contact information (force, position, normal vector, tangential vector).
+This configuration creates a contact sensor named `box_floor_contact` that monitors contact between two geometries `GEO_bar_disc` and `GEO_free_cube`, returning complete contact information (force, position, normal vector, tangential vector).
 
 ### Python Code
 
@@ -308,8 +310,9 @@ Below is the complete contact sensor visualization code:
 
 ```{literalinclude} ../../../../../examples/physics/site_and_sensor.py
 :language: python
-:lines: 16-19
-:lines: 91-142
+:dedent:
+:start-after: "# tag::contact_sensor_gizmos[]"
+:end-before:  "# end::contact_sensor_gizmos[]"
 ```
 
 **Note**: Only contact sensor related parts are shown here. The complete example code also includes scene setup, other sensor types, rendering loops, and other content.
